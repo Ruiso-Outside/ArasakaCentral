@@ -1943,7 +1943,7 @@
     {
       "id": "holo",
       "name": "Arasaka Holo",
-      "description": "Chat em salas, como um bate-papo aberto: salas públicas na lista, salas com senha, mensagens privadas, calls de voz e compartilhamento de tela. Sem cadastro e cifrado de ponta a ponta. O mesmo chat do site piphin.online (traz o seu nick do Holo antigo).",
+      "description": "Chat em salas, como um bate-papo aberto: salas públicas na lista, salas com senha, mensagens privadas, calls de voz e compartilhamento de tela. Entrada só com convite (nick e senha), o dono da sala escolhe o histórico e tudo é cifrado de ponta a ponta. O mesmo chat do site piphin.online (traz o seu nick do Holo antigo).",
       "category": "Comunicação",
       "icon": "https://raw.githubusercontent.com/Ruiso-Outside/ArasakaHolo/main/icons/holo.png",
       "accent": "#e3121f",
@@ -1954,11 +1954,11 @@
       },
       "t": {
         "en": {
-          "description": "Room chat, like an open chat room: public rooms in a list, password rooms, private messages, voice calls and screen sharing. No sign-up and end-to-end encrypted. The same chat as the piphin.online website (brings your nick from the old Holo).",
+          "description": "Room chat, like an open chat room: public rooms in a list, password rooms, private messages, voice calls and screen sharing. Invite-only sign-up (nick and password), the room owner chooses the history and everything is end-to-end encrypted. The same chat as the piphin.online website (brings your nick from the old Holo).",
           "category": "Communication"
         },
         "es": {
-          "description": "Chat en salas, como un chat abierto: salas públicas en una lista, salas con contraseña, mensajes privados, llamadas de voz y pantalla compartida. Sin registro y cifrado de extremo a extremo. El mismo chat del sitio piphin.online (trae tu nick del Holo antiguo).",
+          "description": "Chat en salas, como un chat abierto: salas públicas en una lista, salas con contraseña, mensajes privados, llamadas de voz y pantalla compartida. Registro solo por invitación (nick y contraseña), el dueño de la sala elige el historial y todo va cifrado de extremo a extremo. El mismo chat del sitio piphin.online (trae tu nick del Holo antiguo).",
           "category": "Comunicación"
         }
       }
