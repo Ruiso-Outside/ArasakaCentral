@@ -286,105 +286,6 @@
       }
     },
     {
-      "id": "arasaka-holo",
-      "name": "Arasaka Holo",
-      "description": "Chat com privacidade máxima: sem conta nem senha, nick fixo do seu PC, mensagens cifradas de ponta a ponta e nada guardado.",
-      "category": "Comunicação",
-      "icon": "icons/arasaka-holo.svg",
-      "accent": "#e3121f",
-      "source": {
-        "type": "github",
-        "repo": "Ruiso-Outside/ArasakaHolo",
-        "asset": "^ArasakaHolo-.*-linux\\.tar\\.gz$"
-      },
-      "install": {
-        "type": "script",
-        "script": "install.sh",
-        "args": [
-          "-y"
-        ],
-        "terminal": true,
-        "uninstall": "uninstall.sh",
-        "uninstallTerminal": false,
-        "folder": "ArasakaHolo",
-        "detect": "~/.local/bin/arasaka-holo",
-        "launch": "~/.local/bin/arasaka-holo",
-        "versionFile": "~/.local/share/arasaka-holo/app/arasaka_holo/app.py",
-        "versionPattern": "VERSION = \"([^\"]+)\""
-      },
-      "win": {
-        "source": {
-          "type": "github",
-          "repo": "Ruiso-Outside/ArasakaHolo",
-          "asset": "^ArasakaHolo-.*-windows\\.zip$"
-        },
-        "install": {
-          "type": "script",
-          "script": "install.ps1",
-          "uninstall": "uninstall.ps1",
-          "folder": "ArasakaHolo",
-          "detect": "%LOCALAPPDATA%\\arasaka-holo\\bin\\arasaka-holo.cmd",
-          "launch": "%LOCALAPPDATA%\\arasaka-holo\\bin\\arasaka-holo.cmd",
-          "versionFile": "%LOCALAPPDATA%\\arasaka-holo\\app\\arasaka_holo\\app.py",
-          "versionPattern": "VERSION = \"([^\"]+)\""
-        }
-      },
-      "platforms": [
-        "linux",
-        "win32"
-      ],
-      "t": {
-        "en": {
-          "description": "Maximum-privacy chat: no account or password, a fixed nickname tied to your PC, end-to-end encrypted messages and nothing stored.",
-          "category": "Communication"
-        },
-        "es": {
-          "description": "Chat con máxima privacidad: sin cuenta ni contraseña, apodo fijo de tu PC, mensajes cifrados de extremo a extremo y nada guardado.",
-          "category": "Comunicación"
-        },
-        "th": {
-          "description": "แชตความเป็นส่วนตัวสูงสุด: ไม่ต้องมีบัญชีหรือรหัสผ่าน ชื่อเล่นผูกกับพีซีของคุณ ข้อความเข้ารหัสต้นทางถึงปลายทาง และไม่เก็บอะไรไว้",
-          "category": "การสื่อสาร"
-        },
-        "zh": {
-          "description": "极致隐私的聊天：无需账号和密码，昵称固定绑定你的电脑，端到端加密，什么都不保存。",
-          "category": "通讯"
-        },
-        "ja": {
-          "description": "プライバシー最優先のチャット：アカウントもパスワードも不要、PC に固定されたニックネーム、エンドツーエンド暗号化で何も保存しません。",
-          "category": "コミュニケーション"
-        },
-        "ko": {
-          "description": "최고 수준의 개인정보 보호 채팅: 계정과 비밀번호 없이 PC에 고정된 닉네임, 종단 간 암호화, 아무것도 저장하지 않음.",
-          "category": "커뮤니케이션"
-        },
-        "id": {
-          "description": "Chat dengan privasi maksimal: tanpa akun atau kata sandi, nama tetap dari PC Anda, pesan terenkripsi end-to-end, dan tidak ada yang disimpan.",
-          "category": "Komunikasi"
-        },
-        "vi": {
-          "description": "Trò chuyện riêng tư tối đa: không tài khoản, không mật khẩu, biệt danh cố định theo máy, mã hóa đầu cuối và không lưu gì.",
-          "category": "Liên lạc"
-        },
-        "fr": {
-          "description": "Chat à confidentialité maximale : sans compte ni mot de passe, pseudo fixe lié à votre PC, messages chiffrés de bout en bout et rien n'est conservé.",
-          "category": "Communication"
-        },
-        "de": {
-          "description": "Chat mit maximaler Privatsphäre: kein Konto, kein Passwort, fester Spitzname deines PCs, Ende-zu-Ende-verschlüsselt und nichts wird gespeichert.",
-          "category": "Kommunikation"
-        },
-        "ru": {
-          "description": "Чат с максимальной приватностью: без аккаунта и пароля, постоянный ник вашего ПК, сквозное шифрование и ничего не сохраняется.",
-          "category": "Общение"
-        }
-      },
-      "dev": {
-        "versionFile": "arasaka_holo/app.py",
-        "versionPattern": "VERSION = \"([^\"]+)\""
-      }
-    },
-    {
       "id": "arasaka-bridge",
       "name": "Arasaka Bridge",
       "description": "Programas do Windows e Roblox Studio no Linux: Wine, Winetricks, DXVK e Vinegar num painel só, com um container isolado por programa.",
@@ -2036,6 +1937,29 @@
         "es": {
           "description": "Central de seguridad: clientes con nota general e informe mensual automático, backups verificados y señuelo contra ransomware, correos filtrados y dominios falsos, Firebase/Supabase/buckets probados desde fuera, este PC (antes ICE), programas, red, Android e iPhone, proyectos y sitios. Vigilancia automática.",
           "category": "Seguridad"
+        }
+      }
+    },
+    {
+      "id": "holo",
+      "name": "Arasaka Holo",
+      "description": "Chat em salas, como um bate-papo aberto: salas públicas na lista, salas com senha, mensagens privadas, calls de voz e compartilhamento de tela. Sem cadastro e cifrado de ponta a ponta. O mesmo chat do site piphin.online (traz o seu nick do Holo antigo).",
+      "category": "Comunicação",
+      "icon": "https://raw.githubusercontent.com/Ruiso-Outside/ArasakaHolo/main/icons/holo.png",
+      "accent": "#e3121f",
+      "source": {
+        "type": "github",
+        "repo": "Ruiso-Outside/ArasakaHolo",
+        "asset": "^piphin-module-holo-.*.zip$"
+      },
+      "t": {
+        "en": {
+          "description": "Room chat, like an open chat room: public rooms in a list, password rooms, private messages, voice calls and screen sharing. No sign-up and end-to-end encrypted. The same chat as the piphin.online website (brings your nick from the old Holo).",
+          "category": "Communication"
+        },
+        "es": {
+          "description": "Chat en salas, como un chat abierto: salas públicas en una lista, salas con contraseña, mensajes privados, llamadas de voz y pantalla compartida. Sin registro y cifrado de extremo a extremo. El mismo chat del sitio piphin.online (trae tu nick del Holo antiguo).",
+          "category": "Comunicación"
         }
       }
     }
