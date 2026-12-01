@@ -1929,7 +1929,7 @@
     {
       "id": "escudo",
       "name": "Arasaka ICE",
-      "description": "Verifica se o PC tem sinais de invasão ou brechas de segurança (programas escondidos, acesso remoto, hosts e proxy desviados, antivírus, firewall...), corrige com um clique e desfaz, vigia mudanças perigosas e confere se suas senhas vazaram. Roda dentro da Central (cerca de 120 KB).",
+      "description": "Agora faz parte do Arasaka Netwatch (aba Este PC), com os mesmos recursos e os seus dados. Continua funcionando para quem já tem, mas novas versões saem só no Netwatch.",
       "category": "Sistema",
       "icon": "https://raw.githubusercontent.com/Ruiso-Outside/ArasakaICE/main/icons/escudo.png",
       "accent": "#ff0000",
@@ -1940,37 +1940,10 @@
       },
       "t": {
         "en": {
-          "description": "Checks the PC for signs of intrusion or security holes (hidden programs, remote access, hijacked hosts and proxy, antivirus, firewall...), fixes them in one click with undo, watches for risky changes and checks whether your passwords leaked."
+          "description": "Now part of Arasaka Netwatch (This PC tab), with the same features and your data. Keeps working if installed; new versions ship only in Netwatch."
         },
         "es": {
-          "description": "Comprueba si el PC tiene señales de intrusión o brechas de seguridad (programas ocultos, acceso remoto, hosts y proxy desviados, antivirus, firewall...), lo corrige con un clic y se puede deshacer, vigila cambios peligrosos y revisa si tus contraseñas se filtraron."
-        },
-        "th": {
-          "description": "ตรวจว่าเครื่องมีร่องรอยการบุกรุกหรือช่องโหว่ด้านความปลอดภัยหรือไม่ (โปรแกรมซ่อนตัว การเข้าถึงระยะไกล hosts และ proxy ที่ถูกเปลี่ยน แอนติไวรัส ไฟร์วอลล์...) แก้ไขได้ในคลิกเดียวและย้อนกลับได้ เฝ้าดูการเปลี่ยนแปลงที่อันตราย และตรวจว่ารหัสผ่านของคุณรั่วไหลหรือไม่"
-        },
-        "zh": {
-          "description": "检查电脑是否有入侵迹象或安全漏洞（隐藏程序、远程访问、被篡改的 hosts 和代理、杀毒软件、防火墙等），一键修复并可撤销，监视危险变更，并检查你的密码是否泄露。"
-        },
-        "ja": {
-          "description": "PC に侵入の痕跡やセキュリティの穴がないかを確認し（隠れたプログラム、リモートアクセス、改ざんされた hosts やプロキシ、ウイルス対策、ファイアウォールなど）、ワンクリックで修正（元に戻せます）。危険な変更を見張り、パスワード流出も確認します。"
-        },
-        "ko": {
-          "description": "PC에 침입 흔적이나 보안 허점이 있는지 검사하고(숨은 프로그램, 원격 접속, 바뀐 hosts와 프록시, 백신, 방화벽...) 한 번에 고치고 되돌릴 수 있으며, 위험한 변경을 감시하고 비밀번호 유출 여부도 확인합니다."
-        },
-        "id": {
-          "description": "Memeriksa apakah PC punya tanda penyusupan atau celah keamanan (program tersembunyi, akses jarak jauh, hosts dan proxy yang dibelokkan, antivirus, firewall...), memperbaikinya sekali klik dan bisa dibatalkan, mengawasi perubahan berbahaya, serta mengecek apakah kata sandi Anda bocor."
-        },
-        "vi": {
-          "description": "Kiểm tra máy có dấu hiệu xâm nhập hay lỗ hổng bảo mật không (chương trình ẩn, truy cập từ xa, hosts và proxy bị chuyển hướng, diệt virus, tường lửa...), sửa bằng một cú bấm và hoàn tác được, theo dõi thay đổi nguy hiểm và kiểm tra mật khẩu có bị lộ không."
-        },
-        "fr": {
-          "description": "Vérifie si le PC présente des signes d'intrusion ou des failles (programmes cachés, accès à distance, hosts et proxy détournés, antivirus, pare-feu...), corrige en un clic avec annulation, surveille les changements dangereux et vérifie si vos mots de passe ont fuité."
-        },
-        "de": {
-          "description": "Prüft den PC auf Einbruchsspuren und Sicherheitslücken (versteckte Programme, Fernzugriff, umgeleitete Hosts und Proxy, Virenschutz, Firewall...), behebt sie mit einem Klick samt Rückgängig, überwacht riskante Änderungen und prüft, ob deine Passwörter geleakt sind."
-        },
-        "ru": {
-          "description": "Проверяет ПК на следы взлома и дыры в безопасности (скрытые программы, удалённый доступ, подменённые hosts и прокси, антивирус, брандмауэр...), исправляет в один клик с возможностью отмены, следит за опасными изменениями и проверяет, не утекли ли ваши пароли."
+          "description": "Ahora forma parte de Arasaka Netwatch (pestaña Este PC), con las mismas funciones y tus datos. Sigue funcionando si ya lo tienes; las nuevas versiones salen solo en Netwatch."
         }
       }
     },
@@ -2040,6 +2013,29 @@
         },
         "es": {
           "description": "Conversor de archivos: imágenes (HEIC, AVIF, SVG, TIFF...), videos, audios, objetos 3D (FBX, GLB, OBJ, STL, 3MF...), PDF, datos, subtítulos y fuentes, con vista previa y conversión por lotes. Nada va a internet. Funciona dentro de la Central (unos 3 MB)."
+        }
+      }
+    },
+    {
+      "id": "netwatch",
+      "name": "Arasaka Netwatch",
+      "description": "Central de segurança: clientes com nota geral e relatório mensal automático, backups verificados e isca contra ransomware, e-mails vazados e domínios falsos, Firebase/Supabase/buckets testados de fora, este PC (antigo ICE), programas, rede, celular Android e iPhone, projetos e sites. Vigia automático.",
+      "category": "Segurança",
+      "icon": "https://raw.githubusercontent.com/Ruiso-Outside/ArasakaNetwatch/main/icons/netwatch.png",
+      "accent": "#ff0000",
+      "source": {
+        "type": "github",
+        "repo": "Ruiso-Outside/ArasakaNetwatch",
+        "asset": "^piphin-module-netwatch-.*\\.zip$"
+      },
+      "t": {
+        "en": {
+          "description": "Security hub: clients with an overall grade and automatic monthly report, verified backups and ransomware bait files, leaked emails and lookalike domains, Firebase/Supabase/buckets tested from outside, this PC (formerly ICE), software, network, Android and iPhone, projects and sites. Automatic monitoring.",
+          "category": "Security"
+        },
+        "es": {
+          "description": "Central de seguridad: clientes con nota general e informe mensual automático, backups verificados y señuelo contra ransomware, correos filtrados y dominios falsos, Firebase/Supabase/buckets probados desde fuera, este PC (antes ICE), programas, red, Android e iPhone, proyectos y sitios. Vigilancia automática.",
+          "category": "Seguridad"
         }
       }
     }
