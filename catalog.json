@@ -1967,7 +1967,7 @@
     {
       "id": "audio",
       "name": "Arasaka Audio",
-      "description": "Guarda-costas do volume: você combina a altura certa de cada app (Spotify, navegador, jogo, Discord...) e de cada saída (fone, caixas, HDMI). Se algo estoura, ele baixa só aquele som até a altura combinada e devolve o volume de antes quando passa. Modo fino por app corta só o instante do estouro. Atalho para ligar e desligar, histórico e aviso discreto.",
+      "description": "Guarda-costas do volume: você combina a altura certa de cada app (Spotify, navegador, jogo, Discord...) e de cada saída (fone, caixas, HDMI). Se algo estoura, ele baixa só aquele som até a altura combinada e devolve o volume de antes quando passa. Modo fino por app corta só o instante do estouro, e som baixo demais sobe devagar até a altura mínima. Atalho para ligar e desligar, histórico e aviso discreto.",
       "category": "Sistema",
       "icon": "https://raw.githubusercontent.com/Ruiso-Outside/ArasakaAudio/main/icons/audio.png",
       "accent": "#ff0000",
@@ -1978,11 +1978,11 @@
       },
       "t": {
         "en": {
-          "description": "Volume bodyguard: set the right loudness for each app (Spotify, browser, game, Discord...) and each output (headphones, speakers, HDMI). When something blasts, only that sound is turned down to the agreed level, and your previous volume comes back when it passes. Per-app fine mode cuts only the blast itself. Hotkey on/off, history and a discreet notice.",
+          "description": "Volume bodyguard: set the right loudness for each app (Spotify, browser, game, Discord...) and each output (headphones, speakers, HDMI). When something blasts, only that sound is turned down to the agreed level, and your previous volume comes back when it passes. Per-app fine mode cuts only the blast itself, and sound that is too quiet is slowly raised to a minimum level. Hotkey on/off, history and a discreet notice.",
           "category": "System"
         },
         "es": {
-          "description": "Guardaespaldas del volumen: eliges la altura justa de cada app (Spotify, navegador, juego, Discord...) y de cada salida (auriculares, altavoces, HDMI). Si algo revienta, baja solo ese sonido hasta la altura acordada y devuelve el volumen de antes cuando pasa. El modo fino por app corta solo el instante del golpe. Atajo para encender y apagar, historial y aviso discreto.",
+          "description": "Guardaespaldas del volumen: eliges la altura justa de cada app (Spotify, navegador, juego, Discord...) y de cada salida (auriculares, altavoces, HDMI). Si algo revienta, baja solo ese sonido hasta la altura acordada y devuelve el volumen de antes cuando pasa. El modo fino por app corta solo el instante del golpe, y el sonido demasiado bajo sube despacio hasta la altura mínima. Atajo para encender y apagar, historial y aviso discreto.",
           "category": "Sistema"
         }
       }
