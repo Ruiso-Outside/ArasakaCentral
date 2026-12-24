@@ -363,69 +363,81 @@
       "platforms": [
         "linux"
       ],
-      "t": {
-        "en": {
-          "name": "Windows Apps",
-          "description": "Windows programs and Roblox Studio on Linux: Wine, Winetricks, DXVK and Vinegar in one panel, with an isolated container per program.",
-          "category": "System"
-        },
-        "es": {
-          "name": "Apps de Windows",
-          "description": "Programas de Windows y Roblox Studio en Linux: Wine, Winetricks, DXVK y Vinegar en un solo panel, con un contenedor aislado por programa.",
-          "category": "Sistema"
-        },
-        "th": {
-          "name": "แอป Windows",
-          "description": "โปรแกรม Windows และ Roblox Studio บน Linux: Wine, Winetricks, DXVK และ Vinegar ในแผงเดียว พร้อมคอนเทนเนอร์แยกต่อโปรแกรม",
-          "category": "ระบบ"
-        },
-        "zh": {
-          "name": "Windows 应用",
-          "description": "在 Linux 上运行 Windows 程序和 Roblox Studio：Wine、Winetricks、DXVK 和 Vinegar 集中在一个面板，每个程序一个独立容器。",
-          "category": "系统"
-        },
-        "ja": {
-          "name": "Windows アプリ",
-          "description": "Linux で Windows プログラムと Roblox Studio：Wine、Winetricks、DXVK、Vinegar をひとつのパネルで。プログラムごとに独立したコンテナ。",
-          "category": "システム"
-        },
-        "ko": {
-          "name": "Windows 앱",
-          "description": "Linux에서 Windows 프로그램과 Roblox Studio: Wine, Winetricks, DXVK, Vinegar를 한 패널에서, 프로그램마다 격리된 컨테이너.",
-          "category": "시스템"
-        },
-        "id": {
-          "name": "Aplikasi Windows",
-          "description": "Program Windows dan Roblox Studio di Linux: Wine, Winetricks, DXVK, dan Vinegar dalam satu panel, dengan kontainer terpisah per program.",
-          "category": "Sistem"
-        },
-        "vi": {
-          "name": "Ứng dụng Windows",
-          "description": "Chương trình Windows và Roblox Studio trên Linux: Wine, Winetricks, DXVK và Vinegar trong một bảng, mỗi chương trình một container riêng.",
-          "category": "Hệ thống"
-        },
-        "fr": {
-          "name": "Apps Windows",
-          "description": "Programmes Windows et Roblox Studio sous Linux : Wine, Winetricks, DXVK et Vinegar dans un seul panneau, avec un conteneur isolé par programme.",
-          "category": "Système"
-        },
-        "de": {
-          "name": "Windows-Apps",
-          "description": "Windows-Programme und Roblox Studio unter Linux: Wine, Winetricks, DXVK und Vinegar in einem Panel, mit einem isolierten Container pro Programm.",
-          "category": "System"
-        },
-        "ru": {
-          "name": "Приложения Windows",
-          "description": "Программы Windows и Roblox Studio в Linux: Wine, Winetricks, DXVK и Vinegar в одной панели, отдельный контейнер для каждой программы.",
-          "category": "Система"
-        }
-      },
       "logs": [
         "~/.local/share/arasaka-bridge/logs"
       ],
       "dev": {
         "versionFile": "arasaka_bridge/core.py",
         "versionPattern": "VERSION = \"([^\"]+)\""
+      },
+      "deprecated": "Só serve no Linux e não recebe mais versões. Continua funcionando para quem já tem.",
+      "t": {
+        "en": {
+          "name": "Windows Apps",
+          "description": "Windows programs and Roblox Studio on Linux: Wine, Winetricks, DXVK and Vinegar in one panel, with an isolated container per program.",
+          "category": "System",
+          "deprecated": "Only useful on Linux and no longer gets new versions. It keeps working if you already have it."
+        },
+        "es": {
+          "name": "Apps de Windows",
+          "description": "Programas de Windows y Roblox Studio en Linux: Wine, Winetricks, DXVK y Vinegar en un solo panel, con un contenedor aislado por programa.",
+          "category": "Sistema",
+          "deprecated": "Solo sirve en Linux y ya no recibe versiones. Sigue funcionando para quien ya lo tiene."
+        },
+        "th": {
+          "name": "แอป Windows",
+          "description": "โปรแกรม Windows และ Roblox Studio บน Linux: Wine, Winetricks, DXVK และ Vinegar ในแผงเดียว พร้อมคอนเทนเนอร์แยกต่อโปรแกรม",
+          "category": "ระบบ",
+          "deprecated": "ใช้ได้เฉพาะบน Linux และไม่มีเวอร์ชันใหม่อีก ผู้ที่มีอยู่ใช้ต่อได้"
+        },
+        "zh": {
+          "name": "Windows 应用",
+          "description": "在 Linux 上运行 Windows 程序和 Roblox Studio：Wine、Winetricks、DXVK 和 Vinegar 集中在一个面板，每个程序一个独立容器。",
+          "category": "系统",
+          "deprecated": "仅适用于 Linux，且不再发布新版本。已安装的用户可以继续使用。"
+        },
+        "ja": {
+          "name": "Windows アプリ",
+          "description": "Linux で Windows プログラムと Roblox Studio：Wine、Winetricks、DXVK、Vinegar をひとつのパネルで。プログラムごとに独立したコンテナ。",
+          "category": "システム",
+          "deprecated": "Linux 専用で、新しいバージョンは出ません。インストール済みの場合は引き続き動きます。"
+        },
+        "ko": {
+          "name": "Windows 앱",
+          "description": "Linux에서 Windows 프로그램과 Roblox Studio: Wine, Winetricks, DXVK, Vinegar를 한 패널에서, 프로그램마다 격리된 컨테이너.",
+          "category": "시스템",
+          "deprecated": "Linux에서만 쓸 수 있으며 새 버전은 나오지 않습니다. 이미 설치했다면 계속 작동합니다."
+        },
+        "id": {
+          "name": "Aplikasi Windows",
+          "description": "Program Windows dan Roblox Studio di Linux: Wine, Winetricks, DXVK, dan Vinegar dalam satu panel, dengan kontainer terpisah per program.",
+          "category": "Sistem",
+          "deprecated": "Hanya berguna di Linux dan tidak ada lagi versi baru. Tetap berfungsi bagi yang sudah punya."
+        },
+        "vi": {
+          "name": "Ứng dụng Windows",
+          "description": "Chương trình Windows và Roblox Studio trên Linux: Wine, Winetricks, DXVK và Vinegar trong một bảng, mỗi chương trình một container riêng.",
+          "category": "Hệ thống",
+          "deprecated": "Chỉ dùng được trên Linux và sẽ không có phiên bản mới. Ai đã cài vẫn dùng được."
+        },
+        "fr": {
+          "name": "Apps Windows",
+          "description": "Programmes Windows et Roblox Studio sous Linux : Wine, Winetricks, DXVK et Vinegar dans un seul panneau, avec un conteneur isolé par programme.",
+          "category": "Système",
+          "deprecated": "Il ne sert que sous Linux et ne reçoit plus de versions. Il continue de fonctionner si vous l'avez déjà."
+        },
+        "de": {
+          "name": "Windows-Apps",
+          "description": "Windows-Programme und Roblox Studio unter Linux: Wine, Winetricks, DXVK und Vinegar in einem Panel, mit einem isolierten Container pro Programm.",
+          "category": "System",
+          "deprecated": "Nur unter Linux nützlich, neue Versionen gibt es nicht mehr. Wer es schon hat, kann es weiter nutzen."
+        },
+        "ru": {
+          "name": "Приложения Windows",
+          "description": "Программы Windows и Roblox Studio в Linux: Wine, Winetricks, DXVK и Vinegar в одной панели, отдельный контейнер для каждой программы.",
+          "category": "Система",
+          "deprecated": "Работает только в Linux, новых версий больше не будет. Если программа уже установлена, она продолжит работать."
+        }
       }
     },
     {
@@ -887,61 +899,73 @@
         "versionFile": "arasaka_ripperdoc/core.py",
         "versionPattern": "VERSION = \"([^\"]+)\""
       },
+      "deprecated": "Só serve no Linux e não recebe mais versões. Continua funcionando para quem já tem.",
       "t": {
         "en": {
           "name": "Maintenance",
           "description": "Linux maintenance: video driver (NVIDIA .run or Ubuntu package, DKMS for every kernel), updates for apt, Flatpak, Snap and firmware, safe cleanup and startup apps. Shows every command before running it.",
-          "category": "System"
+          "category": "System",
+          "deprecated": "Only useful on Linux and no longer gets new versions. It keeps working if you already have it."
         },
         "es": {
           "name": "Mantenimiento",
           "description": "Mantenimiento de Linux: driver de video (NVIDIA .run o paquete de Ubuntu, DKMS para cada kernel), actualizaciones de apt, Flatpak, Snap y firmware, limpieza segura y programas de inicio. Muestra cada comando antes de ejecutarlo.",
-          "category": "Sistema"
+          "category": "Sistema",
+          "deprecated": "Solo sirve en Linux y ya no recibe versiones. Sigue funcionando para quien ya lo tiene."
         },
         "th": {
           "name": "บำรุงรักษา",
           "description": "ดูแล Linux: ไดรเวอร์การ์ดจอ (NVIDIA แบบ .run หรือแพ็กเกจ Ubuntu, DKMS ทุกเคอร์เนล) อัปเดต apt, Flatpak, Snap และเฟิร์มแวร์ ล้างข้อมูลอย่างปลอดภัย และโปรแกรมเริ่มต้น แสดงทุกคำสั่งก่อนรัน",
-          "category": "ระบบ"
+          "category": "ระบบ",
+          "deprecated": "ใช้ได้เฉพาะบน Linux และไม่มีเวอร์ชันใหม่อีก ผู้ที่มีอยู่ใช้ต่อได้"
         },
         "zh": {
           "name": "维护",
           "description": "Linux 维护：显卡驱动（NVIDIA .run 或 Ubuntu 软件包，为每个内核编译 DKMS）、apt/Flatpak/Snap/固件更新、安全清理和开机启动项。运行前会显示每条命令。",
-          "category": "系统"
+          "category": "系统",
+          "deprecated": "仅适用于 Linux，且不再发布新版本。已安装的用户可以继续使用。"
         },
         "ja": {
           "name": "メンテナンス",
           "description": "Linux のメンテナンス：ビデオドライバー（NVIDIA の .run か Ubuntu のパッケージ、全カーネルの DKMS）、apt・Flatpak・Snap・ファームウェアの更新、安全なクリーンアップ、自動起動。実行前にすべてのコマンドを表示します。",
-          "category": "システム"
+          "category": "システム",
+          "deprecated": "Linux 専用で、新しいバージョンは出ません。インストール済みの場合は引き続き動きます。"
         },
         "ko": {
           "name": "유지 관리",
           "description": "Linux 관리: 그래픽 드라이버(NVIDIA .run 또는 Ubuntu 패키지, 모든 커널의 DKMS), apt·Flatpak·Snap·펌웨어 업데이트, 안전한 정리, 시작 프로그램. 실행 전에 모든 명령을 보여 줍니다.",
-          "category": "시스템"
+          "category": "시스템",
+          "deprecated": "Linux에서만 쓸 수 있으며 새 버전은 나오지 않습니다. 이미 설치했다면 계속 작동합니다."
         },
         "id": {
           "name": "Perawatan",
           "description": "Perawatan Linux: driver video (NVIDIA .run atau paket Ubuntu, DKMS untuk setiap kernel), pembaruan apt, Flatpak, Snap, dan firmware, pembersihan aman, dan aplikasi startup. Menampilkan setiap perintah sebelum dijalankan.",
-          "category": "Sistem"
+          "category": "Sistem",
+          "deprecated": "Hanya berguna di Linux dan tidak ada lagi versi baru. Tetap berfungsi bagi yang sudah punya."
         },
         "vi": {
           "name": "Bảo trì",
           "description": "Bảo trì Linux: driver card đồ họa (NVIDIA .run hoặc gói Ubuntu, DKMS cho mọi kernel), cập nhật apt, Flatpak, Snap và firmware, dọn dẹp an toàn và ứng dụng khởi động. Hiện mọi lệnh trước khi chạy.",
-          "category": "Hệ thống"
+          "category": "Hệ thống",
+          "deprecated": "Chỉ dùng được trên Linux và sẽ không có phiên bản mới. Ai đã cài vẫn dùng được."
         },
         "fr": {
           "name": "Maintenance",
           "description": "Maintenance de Linux : pilote graphique (NVIDIA .run ou paquet Ubuntu, DKMS pour chaque noyau), mises à jour apt, Flatpak, Snap et firmware, nettoyage sûr et programmes au démarrage. Montre chaque commande avant de l'exécuter.",
-          "category": "Système"
+          "category": "Système",
+          "deprecated": "Il ne sert que sous Linux et ne reçoit plus de versions. Il continue de fonctionner si vous l'avez déjà."
         },
         "de": {
           "name": "Wartung",
           "description": "Linux-Wartung: Grafiktreiber (NVIDIA-.run oder Ubuntu-Paket, DKMS für jeden Kernel), Updates für apt, Flatpak, Snap und Firmware, sicheres Aufräumen und Autostart. Zeigt jeden Befehl vor dem Ausführen.",
-          "category": "System"
+          "category": "System",
+          "deprecated": "Nur unter Linux nützlich, neue Versionen gibt es nicht mehr. Wer es schon hat, kann es weiter nutzen."
         },
         "ru": {
           "name": "Обслуживание",
           "description": "Обслуживание Linux: видеодрайвер (NVIDIA .run или пакет Ubuntu, DKMS для каждого ядра), обновления apt, Flatpak, Snap и прошивок, безопасная очистка и автозапуск. Показывает каждую команду перед запуском.",
-          "category": "Система"
+          "category": "Система",
+          "deprecated": "Работает только в Linux, новых версий больше не будет. Если программа уже установлена, она продолжит работать."
         }
       }
     },
@@ -2118,41 +2142,54 @@
         "repo": "Ruiso-Outside/ArasakaICE",
         "asset": "^piphin-module-escudo-.*\\.zip$"
       },
+      "deprecated": "A Proteção virou a aba Este PC da Segurança. Quem já tem pode continuar usando, mas ela não recebe mais versões.",
+      "replacedBy": "netwatch",
       "t": {
         "en": {
           "name": "Protection",
-          "description": "Now part of Security (This PC tab), with the same features and your data. Keeps working if installed; new versions ship only in Security."
+          "description": "Now part of Security (This PC tab), with the same features and your data. Keeps working if installed; new versions ship only in Security.",
+          "deprecated": "Protection became the This PC tab in Security. If you already have it you can keep using it, but it no longer gets new versions."
         },
         "es": {
           "name": "Protección",
-          "description": "Ahora forma parte de Seguridad (pestaña Este PC), con las mismas funciones y tus datos. Sigue funcionando si ya lo tienes; las nuevas versiones salen solo en Seguridad."
+          "description": "Ahora forma parte de Seguridad (pestaña Este PC), con las mismas funciones y tus datos. Sigue funcionando si ya lo tienes; las nuevas versiones salen solo en Seguridad.",
+          "deprecated": "Protección pasó a ser la pestaña Este PC de Seguridad. Si ya la tienes puedes seguir usándola, pero no recibe más versiones."
         },
         "fr": {
-          "name": "Protection"
+          "name": "Protection",
+          "deprecated": "Protection est devenue l'onglet Ce PC de Sécurité. Si vous l'avez déjà, vous pouvez continuer à l'utiliser, mais elle ne reçoit plus de versions."
         },
         "de": {
-          "name": "Schutz"
+          "name": "Schutz",
+          "deprecated": "Schutz ist jetzt der Tab Dieser PC in Sicherheit. Wer es schon hat, kann es weiter nutzen, neue Versionen gibt es aber nicht mehr."
         },
         "id": {
-          "name": "Perlindungan"
+          "name": "Perlindungan",
+          "deprecated": "Perlindungan kini menjadi tab PC Ini di Keamanan. Yang sudah punya tetap bisa memakainya, tetapi tidak ada lagi versi baru."
         },
         "vi": {
-          "name": "Bảo vệ"
+          "name": "Bảo vệ",
+          "deprecated": "Bảo vệ đã trở thành thẻ PC này trong Bảo mật. Ai đã cài vẫn dùng được, nhưng sẽ không có phiên bản mới."
         },
         "ru": {
-          "name": "Защита"
+          "name": "Защита",
+          "deprecated": "Защита стала вкладкой «Этот ПК» в Безопасности. Если она уже установлена, ею можно пользоваться, но новых версий больше не будет."
         },
         "zh": {
-          "name": "防护"
+          "name": "防护",
+          "deprecated": "“防护”已并入“安全”的“本机”标签页。已安装的用户可以继续使用，但不再发布新版本。"
         },
         "ja": {
-          "name": "保護"
+          "name": "保護",
+          "deprecated": "「保護」は「セキュリティ」の「この PC」タブになりました。インストール済みの場合は引き続き使えますが、新しいバージョンは出ません。"
         },
         "ko": {
-          "name": "보호"
+          "name": "보호",
+          "deprecated": "보호는 보안의 '이 PC' 탭으로 통합되었습니다. 이미 설치했다면 계속 쓸 수 있지만 새 버전은 나오지 않습니다."
         },
         "th": {
-          "name": "การป้องกัน"
+          "name": "การป้องกัน",
+          "deprecated": "การป้องกันกลายเป็นแท็บ พีซีเครื่องนี้ ในความปลอดภัยแล้ว ผู้ที่มีอยู่ใช้ต่อได้ แต่จะไม่มีเวอร์ชันใหม่อีก"
         }
       }
     },

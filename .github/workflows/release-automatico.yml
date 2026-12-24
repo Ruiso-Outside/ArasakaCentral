@@ -1,0 +1,112 @@
+# Para os poucos repositórios que precisam de Release de verdade (a Segurança, que é privada, e os Servidores, cujo
+# agente é baixado do último Release pelas máquinas): cada mudança no main monta, testa e publica o Release sozinha.
+# O repositório chama este workflow; exemplo em docs/DEVELOPERS.md, "Canal de atualização".
+name: Release automático
+on:
+  workflow_call:
+    inputs:
+      nome:
+        description: "Nome do app, para o título do Release"
+        type: string
+        required: true
+      montar:
+        description: "Comandos que geram os pacotes em dist/"
+        type: string
+        default: node scripts/make-module.js
+      arquivos:
+        description: "Arquivos do Release, dentro de dist/"
+        type: string
+        default: piphin-module-*.zip
+      publicar:
+        description: "false = só monta e testa"
+        type: boolean
+        default: true
+      central:
+        description: "Branch da Central com as ferramentas"
+        type: string
+        default: main
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+# Cada etapa monta o pacote de novo, do mesmo commit, em vez de passar por artefatos: nos repositórios privados eles
+# gastam a cota de armazenamento da conta, e com a cota cheia nada sairia.
+jobs:
+  testar:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Ruiso-Outside/ArasakaCentral
+          ref: ${{ inputs.central }}
+          path: .central
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node .central/canal/versao.js package.json --notas "$RUNNER_TEMP/notas.md"
+      - run: ${{ inputs.montar }}
+      - name: Separa os arquivos
+        env:
+          ARQUIVOS: ${{ inputs.arquivos }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/pacotes"
+          for p in $ARQUIVOS; do cp dist/$p "$RUNNER_TEMP/pacotes/"; done
+          ls -la "$RUNNER_TEMP/pacotes"
+      - name: Abre o módulo na Central
+        working-directory: .central
+        run: |
+          npm ci
+          RUN=""; [ "$RUNNER_OS" = Linux ] && RUN="xvfb-run -a"
+          $RUN npx electron --no-sandbox test/modulos.js "$RUNNER_TEMP/pacotes"
+
+  publicar:
+    needs: testar
+    if: inputs.publicar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Ruiso-Outside/ArasakaCentral
+          ref: ${{ inputs.central }}
+          path: .central
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node .central/canal/versao.js package.json --notas "$RUNNER_TEMP/notas.md"
+      - run: ${{ inputs.montar }}
+      - name: Separa os arquivos
+        env:
+          ARQUIVOS: ${{ inputs.arquivos }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/pacotes"
+          for p in $ARQUIVOS; do cp dist/$p "$RUNNER_TEMP/pacotes/"; done
+          ls -la "$RUNNER_TEMP/pacotes"
+      - name: Publica (rascunho até todos os arquivos subirem)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOME: ${{ inputs.nome }}
+        run: |
+          V="$(node -p 'require("./package.json").version')"
+          gh release create "v$V" "$RUNNER_TEMP"/pacotes/* --draft --target "$GITHUB_SHA" --title "$NOME $V" --notes-file "$RUNNER_TEMP/notas.md"
+          gh release edit "v$V" --draft=false --latest
