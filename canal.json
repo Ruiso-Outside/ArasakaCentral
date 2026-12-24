@@ -2,22 +2,22 @@
  "schema": 1,
  "apps": {
   "ArasakaMikoshi": {
-   "version": "1.38.1",
-   "commit": "9f66ec396fd7c079fd3ace5b81b36d245f6309d4",
-   "impressao": "5392eabd1b9beeb049575a8946ba19db07691a002dc79fcad5c9fc6bea10eb24",
-   "publishedAt": "2026-12-24T03:10:11.871Z",
-   "notes": "- IA local: conversas e ajustes a salvo de desligamentos\n- IA local: nome direto e visual novo\n- Oráculo: novo nome e novo visual, sem o tema Arasaka",
-   "page": "https://github.com/Ruiso-Outside/ArasakaMikoshi/commits/9f66ec396fd7c079fd3ace5b81b36d245f6309d4",
+   "version": "1.39.1",
+   "commit": "73c4a289bcd2ce8fd61ed2b7e172281f14b133ac",
+   "impressao": "ac5dafc1550277bfab6ec59dbac597a048c1f99d14c7d021d7504faf5bc99ac8",
+   "publishedAt": "2026-12-24T09:32:23.313Z",
+   "notes": "- IA local 1.39.0\n- Interface nova: cada função em um lugar só, visual de terminal limpo",
+   "page": "https://github.com/Ruiso-Outside/ArasakaMikoshi/commits/73c4a289bcd2ce8fd61ed2b7e172281f14b133ac",
    "files": [
     {
-     "name": "piphin-module-llm-1.38.1.zip",
-     "url": "https://github.com/Ruiso-Outside/ArasakaCentral/releases/download/canal/piphin-module-llm-1.38.1.zip",
-     "size": 1421073,
-     "sha256": "1e130ee3c8734b3dbc8bf5e01279e1734218781982fba299961ba0a07054ad5d"
+     "name": "piphin-module-llm-1.39.1.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaCentral/releases/download/canal/piphin-module-llm-1.39.1.zip",
+     "size": 1475066,
+     "sha256": "541c7ead46604026d547d2927a43408083e9625a0f4007aae8525049a21079cc"
     }
    ],
    "anterior": [
-    "piphin-module-llm-1.38.0.zip"
+    "piphin-module-llm-1.38.1.zip"
    ]
   },
   "ArasakaSandevistan": {
@@ -553,5 +553,5 @@
   }
  },
  "falhas": {},
- "gerado": "2026-12-24T03:10:25.567Z"
+ "gerado": "2026-12-24T09:32:25.693Z"
 }
