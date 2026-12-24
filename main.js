@@ -200,7 +200,7 @@ function registerIpc() {
   handle("hub:snapshot", () => {
     const s = hub.snapshot();
     // descrição de cada app/módulo no idioma escolhido (campo "t" do catálogo)
-    for (const a of s.apps) { const tt = a.t && a.t[lang]; if (tt) { if (tt.description) a.description = tt.description; if (tt.category) a.category = tt.category; } }
+    for (const a of s.apps) { const tt = a.t && a.t[lang]; if (tt) { if (tt.name) a.name = tt.name; if (tt.description) a.description = tt.description; if (tt.category) a.category = tt.category; } }
     return { ...s, platform: process.platform, session: process.platform === "linux" ? (process.env.XDG_SESSION_TYPE || (process.env.WAYLAND_DISPLAY ? "wayland" : "x11")) : "", hubVersion: app.getVersion(), hubUpdate, modules: modules.status(), visibleModule: modules.visible, hubBlocked: hubBlocked(),
       lang, langs: Object.entries(i18n.LANGS).map(([code, l]) => ({ code, name: l.name })) };
   });
@@ -495,7 +495,7 @@ app.whenReady().then(async () => {
   tools = new ToolsServer({ modules, hubVersion: app.getVersion(), builtins: [{
     // a IA acha o que os módulos criaram ou baixaram (ex.: "coloque a música que eu baixei no vídeo")
     def: { name: "hub_media_library", title: "Central: Mídia", annotations: { readOnlyHint: true },
-      description: "[Central] Lista a mídia dos módulos num lugar só: músicas baixadas na Serenata, sons e músicas do Maestro, prints e gravações do Instante, imagens do Ateliê e vídeos da Película. Devolve o caminho de cada arquivo, para usar em outras ferramentas (ex.: video_import_media, som_import_audio, foto_open_image). can_use_in_videos=false: a licença não permite usar a música em vídeos.",
+      description: "[Central] Lista a mídia dos módulos num lugar só: músicas baixadas no Músicas, sons e músicas do Estúdio, prints e gravações da Captura, imagens do Imagens e vídeos do Vídeo. Devolve o caminho de cada arquivo, para usar em outras ferramentas (ex.: video_import_media, som_import_audio, foto_open_image). can_use_in_videos=false: a licença não permite usar a música em vídeos.",
       inputSchema: { type: "object", properties: { kind: { type: "string", enum: ["audio", "video", "image"] }, query: { type: "string", description: "Palavras do nome, artista ou jogo" },
         from_module: { type: "string", description: "id do módulo (musica, som, captura, foto, video)" }, limit: { type: "integer", minimum: 1, maximum: 100 } } } },
     run: (a = {}) => {
@@ -521,7 +521,7 @@ app.on("will-quit", () => {
   if (hubUpdate && hubUpdate.ready) { try { selfupdate.swap(app); } catch { /* tenta de novo na próxima vez */ } }
 });
 
-// --module=<id>: abre direto num módulo (usado pelo Estalo e por atalhos)
+// --module=<id>: abre direto num módulo (usado pelo Lançador e por atalhos)
 function openFromArgv(argv) {
   const a = (argv || []).find((x) => /^--module=/.test(x));
   const id = a && a.slice(9).replace(/[^\w-]/g, "");

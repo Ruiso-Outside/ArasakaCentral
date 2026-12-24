@@ -33,18 +33,18 @@
 
 | | Tool | What it does |
 |---|---|---|
-| 🎬 | **Película** | Video editor: multi-track timeline, cuts, text and captions, effects, transitions, speed and MP4 export |
-| 🖼️ | **Ateliê** | Image editor: layers, selections, brushes, text, adjustments and filters, PNG/JPG/WebP export |
-| 🎵 | **Maestro** | Music and sound effects studio: instruments, drums, piano roll, ready-made chords and rhythms, recording and mixing |
-| 🎧 | **Serenata** | Free Creative Commons and public-domain music, with license and credit info, ready for your videos |
-| 📸 | **Instante** | Screenshots with an editor to mark up and hide information, plus MP4 screen recording with PC audio |
-| 🎮 | **Recreio** | All your games from every store (Steam, Epic, Riot, GOG, Ubisoft, EA, Battle.net, Xbox...) in one library, with play time |
-| ⚡ | **Vento** | Speeds up your PC for gaming: health check-up, safe cleanup and Windows tweaks you can undo |
-| 🛡️ | **Escudo** | Checks your PC for intrusion signs and security holes. It only looks: nothing changes unless you say so |
-| 💰 | **Tesouro** | Personal and business finances in separate wallets: accounts, cards, bills with reminders, budgets, goals and reports |
-| ⌨️ | **Autômato** | Keyboard and mouse macros, recorder, autoclicker and an anti-macro analyzer to test your own games |
-| 🖥️ | **Pulso** | Hardware info, live sensors, a quick benchmark and an in-game FPS overlay |
-| 🤖 | **Oráculo** | Local AI on your PC: chat with attachments, a coding agent, image generation and quick questions. Nothing is sent online |
+| 🎬 | **Vídeo** | Video editor: multi-track timeline, cuts, text and captions, effects, transitions, speed and MP4 export |
+| 🖼️ | **Imagens** | Image editor: layers, selections, brushes, text, adjustments and filters, PNG/JPG/WebP export |
+| 🎵 | **Estúdio** | Music and sound effects studio: instruments, drums, piano roll, ready-made chords and rhythms, recording and mixing |
+| 🎧 | **Músicas** | Free Creative Commons and public-domain music, with license and credit info, ready for your videos |
+| 📸 | **Captura** | Screenshots with an editor to mark up and hide information, plus MP4 screen recording with PC audio |
+| 🎮 | **Jogos** | All your games from every store (Steam, Epic, Riot, GOG, Ubisoft, EA, Battle.net, Xbox...) in one library, with play time |
+| ⚡ | **Desempenho** | Speeds up your PC for gaming: health check-up, safe cleanup and Windows tweaks you can undo |
+| 🛡️ | **Proteção** | Checks your PC for intrusion signs and security holes. It only looks: nothing changes unless you say so |
+| 💰 | **Finanças** | Personal and business finances in separate wallets: accounts, cards, bills with reminders, budgets, goals and reports |
+| ⌨️ | **Macros** | Keyboard and mouse macros, recorder, autoclicker and an anti-macro analyzer to test your own games |
+| 🖥️ | **Hardware** | Hardware info, live sensors, a quick benchmark and an in-game FPS overlay |
+| 🤖 | **IA local** | Local AI on your PC: chat with attachments, a coding agent, image generation and quick questions. Nothing is sent online |
 
 Install the ones you want from the **Store** screen, with one click.
 
@@ -53,19 +53,19 @@ Install the ones you want from the **Store** screen, with one click.
 <table>
   <tr>
     <td><img src="docs/images/hub-store.png" alt="Store"><p align="center"><b>Store</b>: install any tool with one click</p></td>
-    <td><img src="docs/images/video.png" alt="Película"><p align="center"><b>Película</b></p></td>
+    <td><img src="docs/images/video.png" alt="Vídeo"><p align="center"><b>Vídeo</b></p></td>
   </tr>
   <tr>
-    <td><img src="docs/images/foto.png" alt="Ateliê"><p align="center"><b>Ateliê</b></p></td>
-    <td><img src="docs/images/som.png" alt="Maestro"><p align="center"><b>Maestro</b></p></td>
+    <td><img src="docs/images/foto.png" alt="Imagens"><p align="center"><b>Imagens</b></p></td>
+    <td><img src="docs/images/som.png" alt="Estúdio"><p align="center"><b>Estúdio</b></p></td>
   </tr>
   <tr>
-    <td><img src="docs/images/turbo.png" alt="Vento"><p align="center"><b>Vento</b></p></td>
-    <td><img src="docs/images/escudo.png" alt="Escudo"><p align="center"><b>Escudo</b></p></td>
+    <td><img src="docs/images/turbo.png" alt="Desempenho"><p align="center"><b>Desempenho</b></p></td>
+    <td><img src="docs/images/escudo.png" alt="Proteção"><p align="center"><b>Proteção</b></p></td>
   </tr>
   <tr>
-    <td><img src="docs/images/llm.png" alt="Oráculo"><p align="center"><b>Oráculo</b></p></td>
-    <td><img src="docs/images/macro.png" alt="Autômato"><p align="center"><b>Autômato</b></p></td>
+    <td><img src="docs/images/llm.png" alt="IA local"><p align="center"><b>IA local</b></p></td>
+    <td><img src="docs/images/macro.png" alt="Macros"><p align="center"><b>Macros</b></p></td>
   </tr>
 </table>
 
@@ -87,7 +87,7 @@ Choose in **Settings → General → Language**. *Automatic (Windows language)* 
 3. Extract it to a permanent folder (for example `C:\Central`) and open **`Central.exe`**.
 4. Open the **Store** and install the tools you want.
 
-**Requirements:** Windows 10 or 11, 64-bit. Oráculo needs Python 3.10+, and a graphics card is recommended for large AI models.
+**Requirements:** Windows 10 or 11, 64-bit. IA local needs Python 3.10+, and a graphics card is recommended for large AI models.
 
 **Your data** lives in `%APPDATA%\Arasaka Central`. Removing a tool keeps its data on your PC.
 
@@ -114,7 +114,7 @@ The Hub checks for new versions when it opens and regularly while it runs, downl
 <details>
 <summary><b>Some tools need administrator permission. Why?</b></summary>
 
-Reading CPU temperatures (InfoHardware), applying some Windows tweaks (Vento) and running a full security scan (Escudo) need it. Windows always asks first. If you say no, only that action is skipped; everything else keeps working.
+Reading CPU temperatures (InfoHardware), applying some Windows tweaks (Desempenho) and running a full security scan (Proteção) need it. Windows always asks first. If you say no, only that action is skipped; everything else keeps working.
 </details>
 
 ## 💬 Feedback

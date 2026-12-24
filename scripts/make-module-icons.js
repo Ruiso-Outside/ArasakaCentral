@@ -23,7 +23,7 @@ const OUT = {
   musica: ["ArasakaRadioport/icons/musica.png"], jogos: ["ArasakaArcade/icons/jogos.png"], captura: ["ArasakaScanner/icons/captura.png"],
   escudo: ["ArasakaICE/icons/escudo.png"], financas: ["ArasakaEurodolar/icons/financas.png"], conversor: ["ArasakaFaceplate/module/icons/conversor.png"],
   netwatch: ["ArasakaNetwatch/icons/netwatch.png"], audio: ["ArasakaAudio/icons/audio.png"],
-  holo: ["icons/holo.png", "web/assets/arasaka-holo.svg", "web/assets/holo-192.png", "web/assets/holo-512.png", "web/assets/holo-maskable-512.png"].map((f) => "ArasakaHolo/" + f),
+  holo: ["icons/holo.png", "web/assets/salas.svg", "web/assets/holo-192.png", "web/assets/holo-512.png", "web/assets/holo-maskable-512.png"].map((f) => "ArasakaHolo/" + f),
 };
 for (const n of ["daemon", "bridge", "blackwall", "relic", "cyberdeck", "ripperdoc", "shard", "uplink", "gigs", "techie"]) OUT["arasaka-" + n] = qt(n);
 const HUB_FILES = { "llm-local": ["llm-local.png"], macro: ["macro.png"], infohardware: ["infohardware.png"] };

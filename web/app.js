@@ -319,7 +319,7 @@ function waylandBanner() {
   if (hidden) return "";
   return `<div class="p-banner zone-banner"><i class="i i-triangle-alert"></i>
     <div class="grow"><b>Você está na sessão Wayland: alguns módulos ficam limitados</b><div class="muted">No Wayland o sistema não deixa programas usarem atalhos globais, enviar teclas e cliques
-      nem tirar print sem perguntar. Por isso o Autômato, os atalhos do Instante e do Oráculo e o overlay do Pulso só funcionam por completo na sessão <b>Xorg</b>.
+      nem tirar print sem perguntar. Por isso o Macros, os atalhos da Captura e da IA local e o overlay do Hardware só funcionam por completo na sessão <b>Xorg</b>.
       Para trocar: saia da sessão, clique no seu nome, use a engrenagem no canto da tela e escolha <b>Zorin Desktop on Xorg</b>.</div></div>
     <button class="btn sm" data-hidewayland="1"><i class="i i-x"></i>Entendi</button></div>`;
 }
