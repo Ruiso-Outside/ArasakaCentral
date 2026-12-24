@@ -1,0 +1,71 @@
+# A própria Central: cada mudança no main vira uma versão, que quem já a tem instalada recebe sozinho.
+# A versão do package.json vale quando é mais nova que a última; senão, sobe a correção (2.0.0 -> 2.0.1).
+name: Central
+on:
+  push:
+    branches: [main]
+    paths: ["main.js", "preload.js", "module-preload.js", "package.json", "package-lock.json", "lib/**", "web/**", "icons/**", "i18n/**", "linux/**"]
+  pull_request:
+    paths: [".github/workflows/central.yml", "package.json", "package-lock.json", "scripts/**", "canal/**", "lib/**", "test/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: central-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Escolhe a versão e as novidades
+        run: node canal/versao.js package.json --notas "$RUNNER_TEMP/notas.md"
+      - name: Monta os pacotes do Windows e do Linux
+        run: |
+          npx electron-builder --win --publish never
+          npm run dist:linux
+          ls -la dist
+      - name: Confere se a Central abre
+        run: timeout 180 xvfb-run -a npx electron --no-sandbox test/abre.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: central
+          path: |
+            dist/Central-*.zip
+            dist/Central-*.tar.gz
+            dist/hub-app-*.zip
+            package.json
+            ${{ runner.temp }}/notas.md
+          retention-days: 3
+
+  publicar:
+    needs: montar
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: central
+          path: ${{ runner.temp }}/central
+      - name: Publica
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          D="$RUNNER_TEMP/central"
+          find "$D" -type f
+          cp "$(find "$D" -name package.json)" package.json
+          mkdir -p dist && find "$D" \( -name 'Central-*' -o -name 'hub-app-*' \) -type f -exec mv {} dist/ \;
+          node scripts/release.js --no-actions "$(find "$D" -name notas.md)"

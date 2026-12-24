@@ -55,7 +55,7 @@ function mediaCard(x, { pick = false, selected = false } = {}) {
         ${x.license ? `<span class="badge" title="${esc(x.credit || "")}">${esc(x.license)}</span>` : ""}
         ${x.videoOk === false ? `<span class="badge warn" title="A licença desta música não permite usar em vídeos">não usar em vídeo</span>` : ""}
         ${pick ? "" : `<span class="faint">${esc(ago(x.addedAt))}</span>`}</div></div>
-    ${pick ? "" : `<div class="m-actions">${opens.map((o) => `<button class="btn sm" data-mopen="${esc(o.id)}" data-id="${esc(x.id)}" title="Abrir no ${esc(o.name)}"><i class="i i-square-arrow-out-up-right"></i>${esc(o.name.replace(/^Piphin /, ""))}</button>`).join("")}
+    ${pick ? "" : `<div class="m-actions">${opens.map((o) => `<button class="btn sm" data-mopen="${esc(o.id)}" data-id="${esc(x.id)}" title="Abrir no ${esc(o.name)}"><i class="i i-square-arrow-out-up-right"></i>${esc(o.name.replace(/^(Arasaka|Piphin) /, ""))}</button>`).join("")}
       <span class="grow"></span><button class="btn sm icon ghost" data-mfolder="${esc(x.id)}" title="Mostrar na pasta"><i class="i i-folder-open"></i></button></div>`}
   </div>`;
 }
@@ -82,7 +82,7 @@ function renderMedia(main) {
   const focused = document.activeElement && document.activeElement.id === "mediaSearch";
   const list = mediaList();
   const sources = [...new Map(media.items.map((x) => [x.by, x.byName])).entries()].sort((a, b) => a[1].localeCompare(b[1], "pt-BR"));
-  main.innerHTML = `<div class="p-page media-page">
+  main.innerHTML = `<div class="page media-page">
     <div class="p-head"><div><h1>Mídia</h1><p>O que você criou e baixou nos módulos, num lugar só. Abra em outro módulo ou arraste para qualquer programa.</p></div>
       ${media.items.length ? `<div class="actions"><label class="search"><i class="i i-search"></i><input id="mediaSearch" type="search" placeholder="Buscar" value="${esc(media.query)}" style="width:220px"></label>
         ${sources.length > 1 ? `<select id="mediaBy"><option value="">Todos os módulos</option>${sources.map(([id, n]) => `<option value="${esc(id)}" ${media.by === id ? "selected" : ""}>${esc(n)}</option>`).join("")}</select>` : ""}</div>` : ""}</div>
@@ -102,7 +102,7 @@ function mediaEmpty() {
     const a = app(id);
     if (!a) return "";
     const m = (snap.modules || []).find((x) => x.id === id);
-    return `<div class="list-item">${iconOf(a, m) ? `<img src="${esc(iconOf(a, m))}" alt="">` : ""}<div class="t"><b>${esc(a.name)}</b><span>${esc(what)}</span></div>${primaryButton(a, true)}</div>`;
+    return `<div class="list-item">${mark(a, m)}<div class="t"><b data-noi18n>${esc(a.name)}</b><span>${esc(what)}</span></div>${primaryButton(a, true)}</div>`;
   }).join("");
   return `<div class="card flat media-empty"><div class="row" style="gap:14px;margin-bottom:6px"><i class="i i-images" style="font-size:28px;color:var(--p-accent-2)"></i>
     <div><b>Ainda não tem nada aqui</b><div class="muted" style="font-size:13px">As músicas que você baixar, os sons que criar, os prints, as gravações e as imagens e vídeos que exportar aparecem aqui sozinhos, prontos para usar em qualquer módulo.</div></div></div>

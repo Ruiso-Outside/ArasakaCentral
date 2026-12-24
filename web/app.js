@@ -1,4 +1,4 @@
-// Interface da Arasaka Central: Início, Loja, Configurações, módulos e paleta de comandos (Ctrl+K). A tela Mídia fica em media.js.
+// Interface da Central: Início, Loja, Configurações, módulos e paleta de comandos (Ctrl+K). A tela Mídia fica em media.js.
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -37,8 +37,13 @@ hub.onShortcut((k) => shortcut(k));
 const app = (id) => snap.apps.find((a) => a.id === id);
 const st = (a) => a.status || {};
 const installedModules = () => (snap.modules || []).map((m) => ({ ...m, cat: app(m.id), name: (app(m.id) && app(m.id).name) || m.name })).filter((m) => m.cat || m.name);
-const accentOf = (a) => (a && a.accent) || "#ff0000";
 const iconOf = (a, m) => { const inst = m || (a && (snap.modules || []).find((x) => x.id === a.id)); return (inst && inst.icon) || (a && a.iconUrl) || null; };
+const metaOf = (a, m) => ModuleMeta.meta((a || m).id);
+// figura de um app ou módulo: a do catálogo da Central ou, nos que a pessoa adicionou, o ícone próprio (ou a inicial)
+function mark(a, m) {
+  const t = metaOf(a, m), img = t.glyph ? null : iconOf(a, m);
+  return `<span class="mi">${t.glyph ? `<i class="i i-${t.glyph}"></i>` : img ? `<img src="${esc(img)}" alt="">` : `<b data-noi18n>${esc(((a || m).name || "?")[0])}</b>`}</span>`;
+}
 
 const STORE_KIND = { module: ["puzzle", "Módulo"], app: ["app-window", "App"], theme: ["palette", "Tema"] };
 const kindBadge = (a) => { const [ic, n] = STORE_KIND[a.kind] || STORE_KIND.app; return `<i class="i i-${ic}"></i>${n}`; };
@@ -165,16 +170,14 @@ async function openModule(id) {
   const r = await hub.openModule(id);
   if (!r.ok) { toast(r.error, "err"); view = "home"; render(true); }
 }
-
+// a área do módulo acompanha a largura da barra lateral
 function setCollapsed(on) {
   collapsed = on;
   ls.set("collapsed", on);
   document.body.classList.toggle("collapsed", on);
-  $("#collapse").innerHTML = `<i class="i ${on ? "i-panel-left-open" : "i-panel-left-close"}"></i><span>Recolher</span>`;
+  $("#collapse").innerHTML = `<i class="i i-panel-left-${on ? "open" : "close"}"></i>`;
   $("#collapse").title = on ? "Expandir a barra lateral" : "Recolher a barra lateral";
-  // a área do módulo acompanha a largura da barra lateral (com a animação)
-  setTimeout(() => hub.layout({ left: $("#side").getBoundingClientRect().width }), 240);
-  hub.layout({ left: on ? 72 : 248 });
+  hub.layout({ left: on ? 60 : 236 });
 }
 
 function shortcut(k) {
@@ -190,11 +193,13 @@ function render(fresh) {
   renderSide();
   const main = $("#main");
   const mid = modOf();
+  if (view !== "home") Relief.stop();
+  document.body.classList.toggle("in-module", !!mid);
   if (mid) {
     const m = (snap.modules || []).find((x) => x.id === mid);
     const a = app(mid);
-    main.innerHTML = `<div class="mod-loading"><div class="box">${iconOf(a, m) ? `<img src="${esc(iconOf(a, m))}" alt="">` : `<div class="spin"></div>`}
-      <span>Abrindo ${esc((m && m.name) || (a && a.name) || "módulo")}...</span></div></div>`;
+    main.innerHTML = `<div class="mod-loading"><div class="box">${a || m ? mark(a, m) : ""}
+      <span>Abrindo ${esc((a && a.name) || (m && m.name) || "módulo")}...</span><div class="progress indet"><i></i></div></div></div>`;
     return;
   }
   const scroll = fresh ? 0 : main.scrollTop;
@@ -210,22 +215,22 @@ function render(fresh) {
 
 function renderSide() {
   $("#navDev").hidden = !(snap.settings && snap.settings.devMode);
-  $$(".side .nav-item[data-view]").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
+  $$(".side [data-view]").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
   const updates = snap.apps.filter((a) => st(a).updateAvailable).length;
   $("#updCount").hidden = !updates;
   $("#updCount").textContent = updates;
-  $("#hubVer").textContent = `v${snap.hubVersion || ""}`;
+  $("#hubVer").textContent = snap.hubVersion ? "v" + snap.hubVersion : "";
   const mods = installedModules();
-  const cur = modOf();
-  $("#modNav").innerHTML = mods.length ? mods.map((m, i) => {
-    const icon = iconOf(m.cat, m);
-    const stDot = { running: "ok", starting: "warn", crashed: "err" }[m.state] || "";
-    return `<button class="nav-item ${m.id === cur ? "active" : ""}" data-mod="${esc(m.id)}" style="--accent-c:${esc(accentOf(m.cat || m))}" title="${esc(m.name)}${i < 9 ? ` (Ctrl+${i + 1})` : ""}">
-      ${icon ? `<img class="mod-ico" src="${esc(icon)}" alt="">` : `<span class="mod-ico ph">${esc(m.name[0])}</span>`}<span data-noi18n>${esc(m.name.replace(/^Arasaka /, ""))}</span>
-      ${i < 9 ? `<span class="hk">^${i + 1}</span>` : ""}<i class="dot ${stDot}" title="${esc(m.error || m.state)}"></i></button>`;
-  }).join("") : `<div class="side-empty">Nenhum módulo ainda. <a data-goto="store">Abra a Loja</a> para instalar.</div>`;
+  const cur = modOf(), curMod = mods.find((m) => m.id === cur);
+  $("#tbTitle").textContent = curMod ? shortName(curMod.name) : "";
+  const STATE = { running: ["ok", "Funcionando"], starting: ["warn", "Iniciando"], crashed: ["err", "Parou"] };
+  $("#modNav").innerHTML = mods.length ? mods.map((m, i) => `<button class="nav-item ${m.id === cur ? "active" : ""}" data-mod="${esc(m.id)}" title="${esc(m.name)}${i < 9 ? ` (Ctrl+${i + 1})` : ""}" ${m.id === cur ? `aria-current="page"` : ""}>
+      ${mark(m.cat, m)}<span data-noi18n>${esc(shortName(m.name))}</span>${STATE[m.state] ? `<i class="dot ${STATE[m.state][0]}" title="${esc(m.error || STATE[m.state][1])}"></i>` : ""}</button>`).join("")
+    : `<div class="side-empty">Nenhum módulo instalado.</div>`;
   renderHubUpdate();
 }
+
+const shortName = (n) => String(n).replace(/^(Arasaka|Piphin) /, "");
 
 function renderHubUpdate() {
   const box = $("#hubUpdate");
@@ -235,21 +240,20 @@ function renderHubUpdate() {
   if (box.dataset.k === key) return;
   box.dataset.k = key;
   if (u.ready) {
-    box.innerHTML = `<div class="hub-update"><div class="row"><i class="i i-sparkles"></i><span class="hu-text"><b>Central v${esc(u.version)}</b> pronto</span></div>
+    box.innerHTML = `<div class="hub-update"><i class="i i-sparkles"></i><span class="hu-text"><b>Central v${esc(u.version)}</b> pronto</span>
       <button class="btn primary sm" id="btnSelf" title="Reiniciar e atualizar"><i class="i i-refresh-cw"></i><span>Reiniciar agora</span></button></div>`;
     $("#btnSelf").onclick = async () => { const r = await hub.selfRestart(); if (!r.ok) toast(r.error, "err"); };
   } else if (u.error) {
-    box.innerHTML = `<div class="hub-update"><div class="row"><i class="i i-triangle-alert"></i><span class="hu-text">Falha ao baixar a Central v${esc(u.version)}</span></div>
+    box.innerHTML = `<div class="hub-update"><i class="i i-triangle-alert"></i><span class="hu-text">Falha ao baixar a Central v${esc(u.version)}</span>
       <button class="btn sm" id="btnSelf"><i class="i i-rotate-ccw"></i><span>Tentar de novo</span></button></div>`;
     $("#btnSelf").onclick = () => { box.dataset.k = ""; hub.selfCheck().then(load); };
   } else {
-    box.innerHTML = `<div class="hub-update"><div class="row"><i class="i i-download"></i><span class="hu-text">Baixando a Central v${esc(u.version)}...</span></div>
+    box.innerHTML = `<div class="hub-update"><i class="i i-download"></i><span class="hu-text">Baixando a Central v${esc(u.version)}...</span>
       <div class="progress"><i style="width:${Math.round((u.pct || 0) * 100)}%"></i></div></div>`;
   }
 }
 
 // ------------------------------------------------------------------ Início
-const pulseHist = { cpu: [] };
 let pulseData = null;
 let pulseTimer = null;
 
@@ -260,55 +264,42 @@ function greeting() {
 
 function renderHome(main) {
   const mods = installedModules();
-  const notInstalled = snap.apps.filter((a) => a.kind === "module" && !st(a).installed && !jobs[a.id]);
+  const notInstalled = snap.apps.filter((a) => a.kind === "module" && !a.deprecated && !st(a).installed && !jobs[a.id]);
+  const busy = snap.apps.filter((a) => jobs[a.id]);
   const apps = snap.apps.filter((a) => a.kind === "app" && st(a).installed);
   const updates = snap.apps.filter((a) => st(a).updateAvailable);
   const date = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
   const p = pulseData;
-  main.innerHTML = `<div class="p-page home">
+  main.innerHTML = `<div class="home">
     ${blockedBanner()}
-    <section class="hero">
-      <div><div class="hello"><span>${greeting()}</span>${p ? `, <span data-noi18n>${esc(p.user)}</span>` : ""}</div><h1>O que vamos fazer hoje?</h1>
-        <p>${esc(date.charAt(0).toUpperCase() + date.slice(1))}${p ? ` · ${esc(p.host)}` : ""}</p></div>
-      <div class="pulse">
-        <div class="pulse-tile"><div class="k"><i class="i i-cpu"></i>CPU</div><div class="v" id="pCpu">${p && p.cpu != null ? Math.round(p.cpu) : "--"}<small>%</small></div><canvas id="pCpuChart"></canvas></div>
-        <div class="pulse-tile"><div class="k"><i class="i i-memory-stick"></i>Memória</div><div class="v" id="pRam">${p ? mb(p.ramUsed).replace(" GB", "") : "--"}<small>de ${p ? mb(p.ramTotal) : "--"}</small></div>
-          <div class="bar"><i id="pRamBar" style="width:${p ? Math.round((p.ramUsed / p.ramTotal) * 100) : 0}%"></i></div></div>
-        <div class="pulse-tile"><div class="k"><i class="i i-clock"></i>Ligado há</div><div class="v" id="pUp">${p ? uptime(p.uptime) : "--"}</div><div class="faint" style="font-size:12px">${p ? `${p.cores} threads` : ""}</div></div>
-      </div>
+    <section class="top"><canvas id="relief" aria-hidden="true"></canvas>
+      <p class="date">${esc(date.charAt(0).toUpperCase() + date.slice(1))}</p>
+      <h1><span>${greeting()}</span>${p ? `, <span data-noi18n>${esc(p.user)}</span>` : ""}</h1>
+      <button class="ask" data-ask="1"><i class="i i-search"></i><span>O que você quer abrir?</span><kbd>Ctrl K</kbd></button>
+      <dl class="pc"><div><dt>CPU</dt><dd id="pCpu"></dd></div><div><dt>Memória</dt><dd id="pRam"></dd></div><div><dt>Ligado há</dt><dd id="pUp"></dd></div></dl>
     </section>
-
-    <div class="p-section">Seus módulos</div>
-    ${mods.length ? `<div class="mod-grid">${mods.map((m, i) => modTile(m, i)).join("")}</div>`
-      : `<div class="card flat" style="display:flex;align-items:center;gap:16px"><i class="i i-puzzle" style="font-size:28px;color:var(--p-accent-2)"></i>
-          <div class="grow"><b>Monte a sua Central</b><div class="muted" style="font-size:13px">Cada ferramenta é um módulo que roda aqui dentro. Instale só o que você usa.</div></div>
-          <button class="btn primary" data-goto="store"><i class="i i-store"></i>Abrir a Loja</button></div>`}
+    ${busy.length ? `<div class="sec"><h2>Em andamento</h2></div><div class="goods">${busy.map(good).join("")}</div>` : ""}
+    ${mods.length ? `<div class="sec"><h2>Módulos<small>${mods.length}</small></h2>${updateBar(updates)}</div><div class="sheet">${mods.map(cell).join("")}</div>`
+      : `${updates.length ? `<div class="sec"><h2>Atualizações</h2>${updateBar(updates)}</div>` : ""}<div class="first"><h2>Monte a sua Central</h2><p>Cada ferramenta é um módulo que roda aqui dentro. Instale só o que você usa.</p><button class="btn primary lg" data-goto="store">Abrir a Loja</button></div>`}
+    ${apps.length ? `<div class="sec"><h2>Apps separados</h2></div>${apps.map((a) => `<div class="list-item">${mark(a)}<div class="t"><b data-noi18n>${esc(a.name)}</b><span>v${esc(st(a).version || "?")} · fora da Central</span></div>
+      <button class="btn sm" data-act="launch" data-id="${esc(a.id)}"><i class="i i-external-link"></i>Abrir</button></div>`).join("")}` : ""}
     ${homeRecent()}
-    ${notInstalled.length ? `<div class="p-section">Disponíveis para instalar</div><div class="mod-grid">${notInstalled.map(suggestTile).join("")}</div>` : ""}
-
-    <div class="home-cols">
-      <div class="card"><div class="card-title"><span><i class="i i-circle-arrow-up"></i> Atualizações</span>
-        ${updates.length ? `<button class="btn sm primary" data-act-all="1"><i class="i i-download"></i>Atualizar tudo</button>` : `<button class="btn sm ghost" data-check="1"><i class="i i-refresh-cw"></i>Verificar</button>`}</div>
-        ${updates.length ? updates.map((a) => `<div class="list-item">${iconOf(a) ? `<img src="${esc(iconOf(a))}" alt="">` : ""}<div class="t"><b>${esc(a.name)}</b>
-          <span>v${esc(st(a).version)} → v${esc(st(a).latest.version)}</span></div>${primaryButton(a, true)}</div>`).join("")
-          : `<div class="row muted" style="font-size:13px"><i class="i i-circle-check" style="color:var(--p-ok)"></i>Tudo em dia.${apps.length ? "" : ""}</div>`}
-        ${apps.length ? `<div class="p-section" style="margin-top:18px">Apps separados</div>${apps.map((a) => `<div class="list-item">${iconOf(a) ? `<img src="${esc(iconOf(a))}" alt="">` : ""}
-          <div class="t"><b>${esc(a.name)}</b><span>v${esc(st(a).version || "?")} · fora da Central</span></div><button class="btn sm" data-act="launch" data-id="${esc(a.id)}"><i class="i i-external-link"></i>Abrir</button></div>`).join("")}` : ""}
-      </div>
-      <div class="card"><div class="card-title"><span><i class="i i-keyboard"></i> Atalhos</span></div>
-        <div class="tips">
-          <div><span>Pesquisar e executar</span><span><kbd>Ctrl</kbd><kbd>K</kbd></span></div>
-          <div><span>Ir para um módulo</span><span><kbd>Ctrl</kbd><kbd>1</kbd>…<kbd>9</kbd></span></div>
-          <div><span>Configurações</span><span><kbd>Ctrl</kbd><kbd>,</kbd></span></div>
-          ${mods.some((m) => m.id === "llm-local") ? `<div><span>Pergunta rápida da IA</span><span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Espaço</kbd></span></div>` : ""}
-          ${mods.some((m) => m.id === "infohardware") ? `<div><span>Overlay de jogo</span><span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>O</kbd></span></div>` : ""}
-          ${mods.some((m) => m.id === "macro") ? `<div><span>Parar todas as macros</span><span><kbd>F12</kbd></span></div>` : ""}
-        </div></div>
-    </div>
+    ${notInstalled.length ? `<div class="sec"><h2>Disponíveis para instalar</h2></div><div class="goods">${notInstalled.map(good).join("")}</div>` : ""}
   </div>`;
-  drawPulse();
+  Relief.mount($("#relief"));
+  showPulse();
   startPulse();
   watchThumbs(main);
+}
+
+const updateBar = (list) => list.length ? `<div class="row"><a class="link" data-updates="1">${list.length === 1 ? `<span data-noi18n>${esc(shortName(list[0].name))} ${esc(st(list[0]).latest.version)}</span>` : `${list.length} atualizações`}</a><button class="btn sm primary" data-act-all="1">${list.length === 1 ? "Atualizar" : "Atualizar tudo"}</button></div>`
+  : `<button class="btn sm ghost" data-check="1">Verificar atualizações</button>`;
+
+function cell(m, i) {
+  const meta = metaOf(m.cat, m), upd = m.cat && st(m.cat).updateAvailable;
+  const tag = m.state === "crashed" ? `<span class="tag err">Parou</span>` : m.state === "starting" ? `<span class="tag">Iniciando</span>` : upd ? `<span class="tag new">Versão nova</span>`
+    : `<span class="tag">${i < 9 ? `<span class="key" data-noi18n>Ctrl ${i + 1}</span>` : ""}${m.state === "running" ? `<i class="dot ok" title="Funcionando"></i>` : ""}</span>`;
+  return `<button class="cell" data-mod="${esc(m.id)}" title="${esc(m.error || (m.keepAlive ? "Continua funcionando com a janela fechada" : ""))}">${mark(m.cat, m)}${tag}<b data-noi18n>${esc(shortName(m.name))}</b><small>${esc(meta.what || shortDesc((m.cat || {}).description))}</small></button>`;
 }
 
 // Hub extraído de um .zip baixado: com o Controle Inteligente de Aplicativos, o Windows bloqueia os atalhos
@@ -328,7 +319,7 @@ function waylandBanner() {
   if (hidden) return "";
   return `<div class="p-banner zone-banner"><i class="i i-triangle-alert"></i>
     <div class="grow"><b>Você está na sessão Wayland: alguns módulos ficam limitados</b><div class="muted">No Wayland o sistema não deixa programas usarem atalhos globais, enviar teclas e cliques
-      nem tirar print sem perguntar. Por isso a Macro, os atalhos da Captura e do LLM e o overlay do InfoHardware só funcionam por completo na sessão <b>Xorg</b>.
+      nem tirar print sem perguntar. Por isso o Macros, os atalhos da Captura e da IA local e o overlay do Hardware só funcionam por completo na sessão <b>Xorg</b>.
       Para trocar: saia da sessão, clique no seu nome, use a engrenagem no canto da tela e escolha <b>Zorin Desktop on Xorg</b>.</div></div>
     <button class="btn sm" data-hidewayland="1"><i class="i i-x"></i>Entendi</button></div>`;
 }
@@ -346,22 +337,6 @@ async function unblockHub(btn) {
   load();
 }
 
-function modTile(m, i) {
-  const a = m.cat || {};
-  const icon = iconOf(m.cat, m);
-  const state = { running: ["ok", "Rodando"], starting: ["warn", "Iniciando"], crashed: ["err", "Parou"], stopped: ["", "Parado"] }[m.state] || ["", m.state];
-  const keep = m.keepAlive ? ` · <span title="Continua funcionando com a janela fechada">ativo em segundo plano</span>` : "";
-  return `<div class="mod-tile" data-mod="${esc(m.id)}" style="--accent-c:${esc(accentOf(a))}">
-    <div class="top"><div class="ico">${icon ? `<img src="${esc(icon)}" alt="">` : ""}</div>${i < 9 ? `<span class="hint faint"><kbd>Ctrl</kbd> <kbd>${i + 1}</kbd></span>` : ""}</div>
-    <div><h3>${esc(m.name)}</h3><p>${esc(shortDesc(a.description))}</p></div>
-    <div class="foot"><span class="state"><i class="dot ${state[0]}"></i>${state[1]}${keep}</span><span class="go">Abrir<i class="i i-arrow-right"></i></span></div></div>`;
-}
-function suggestTile(a) {
-  return `<div class="mod-tile suggest" style="--accent-c:${esc(accentOf(a))}">
-    <div class="top"><div class="ico">${iconOf(a) ? `<img src="${esc(iconOf(a))}" alt="">` : ""}</div><span class="badge accent">${esc(a.category || "Módulo")}</span></div>
-    <div><h3>${esc(a.name)}</h3><p>${esc(shortDesc(a.description))}</p></div>
-    <div class="foot"><span class="faint" style="font-size:12px">${st(a).latest ? "v" + esc(st(a).latest.version) + (st(a).latest.size ? " · " + mb(st(a).latest.size) : "") : ""}</span>${primaryButton(a, true)}</div></div>`;
-}
 const shortDesc = (d) => String(d || "").replace(/\s*Roda dentro (do Hub|da Central).*$/, "");
 const uptime = (s) => { const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60); return d ? `${d}d ${h}h` : h ? `${h}h ${m}min` : `${m} min`; };
 
@@ -369,48 +344,30 @@ async function pulseTick() {
   if (view !== "home") return stopPulse();
   const r = await hub.pulse();
   if (!r.ok) return;
+  const first = !pulseData;
   pulseData = r.data;
-  if (pulseData.cpu != null) { pulseHist.cpu.push(pulseData.cpu); if (pulseHist.cpu.length > 40) pulseHist.cpu.shift(); }
+  if (pulseData.cpu != null) Relief.load(pulseData.cpu);
+  if ($("#pCpu") && first) render(); // chegou o nome da pessoa
+  else showPulse();
+}
+function showPulse() {
   const p = pulseData;
-  if ($("#pCpu")) {
-    $("#pCpu").innerHTML = `${p.cpu != null ? Math.round(p.cpu) : "--"}<small>%</small>`;
-    $("#pRam").innerHTML = `${mb(p.ramUsed).replace(" GB", "")}<small>de ${mb(p.ramTotal)}</small>`;
-    $("#pRamBar").style.width = Math.round((p.ramUsed / p.ramTotal) * 100) + "%";
-    $("#pUp").textContent = uptime(p.uptime);
-    drawPulse();
-  } else if (view === "home") render();
+  if (!$("#pCpu")) return;
+  $("#pCpu").innerHTML = `${p && p.cpu != null ? Math.round(p.cpu) : "--"}<small>%</small>`;
+  $("#pRam").innerHTML = p ? `${mb(p.ramUsed).replace(" GB", "")}<small>de ${mb(p.ramTotal)}</small>` : "--";
+  $("#pUp").textContent = p ? uptime(p.uptime) : "--";
 }
 function startPulse() { if (!pulseTimer) { pulseTick(); pulseTimer = setInterval(pulseTick, 1500); } }
 function stopPulse() { clearInterval(pulseTimer); pulseTimer = null; }
-function drawPulse() {
-  const c = $("#pCpuChart");
-  if (!c) return;
-  const dpr = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
-  if (!w) return;
-  c.width = w * dpr; c.height = h * dpr;
-  const g = c.getContext("2d");
-  g.scale(dpr, dpr);
-  const d = pulseHist.cpu;
-  if (d.length < 2) return;
-  const top = Math.max(10, Math.max(...d) * 1.3); // escala automática: a linha não fica colada no fundo
-  const x = (i) => (i / 39) * w, y = (v) => h - 2 - (Math.min(v, top) / top) * (h - 4);
-  const off = 40 - d.length;
-  g.beginPath();
-  d.forEach((v, i) => (i ? g.lineTo(x(i + off), y(v)) : g.moveTo(x(i + off), y(v))));
-  const grad = g.createLinearGradient(0, 0, w, 0); grad.addColorStop(0, "#7a0000"); grad.addColorStop(1, "#ff0000");
-  g.strokeStyle = grad; g.lineWidth = 2; g.lineJoin = "round"; g.stroke();
-  g.lineTo(x(39), h); g.lineTo(x(off), h); g.closePath();
-  const fill = g.createLinearGradient(0, 0, 0, h); fill.addColorStop(0, "rgba(255,0,0,.3)"); fill.addColorStop(1, "rgba(255,0,0,0)");
-  g.fillStyle = fill; g.fill();
-}
-
 // ------------------------------------------------------------------ Loja
-const FILTERS = [["all", "Tudo"], ["modules", "Módulos"], ["apps", "Apps"], ["themes", "Temas"], ["installed", "Instalados"], ["updates", "Atualizações"]];
+const FILTERS = [["all", "Tudo"], ["modules", "Módulos"], ["apps", "Apps"], ["themes", "Temas"], ["installed", "Instalados"], ["updates", "Atualizações"], ["old", "Descontinuados"]];
+const OPTIONAL_FILTERS = { themes: (a) => a.kind === "theme", old: (a) => !!a.deprecated }; // só aparecem quando têm o que mostrar
 const KIND_ORDER = { module: 0, app: 1, theme: 2 };
 function storeList(f = storeFilter) {
   const q = norm(storeQuery);
   return snap.apps.filter((a) => {
     const s = st(a);
+    if (f === "old" ? !a.deprecated : a.deprecated && !s.installed) return false; // descontinuado: só no filtro próprio ou para quem já tem
     if (f === "modules" && a.kind !== "module") return false;
     if (f === "apps" && a.kind !== "app") return false;
     if (f === "themes" && a.kind !== "theme") return false;
@@ -423,14 +380,14 @@ function storeList(f = storeFilter) {
 function renderStore(main) {
   const focused = document.activeElement && document.activeElement.id === "storeSearch";
   const list = storeList();
-  main.innerHTML = `<div class="p-page">
-    <div class="p-head"><div><h1>Loja</h1><p>Módulos rodam dentro da Central; apps abrem separados; temas mudam o visual do sistema. Tudo vem dos Releases do GitHub.</p></div>
+  main.innerHTML = `<div class="page">
+    <div class="p-head"><div><h1>Loja</h1><p>Módulos rodam dentro da Central; apps abrem separados; temas mudam o visual do sistema. Tudo vem do GitHub.</p></div>
       <div class="actions"><label class="search"><i class="i i-search"></i><input id="storeSearch" type="search" placeholder="Buscar" value="${esc(storeQuery)}" style="width:220px"></label>
         <button class="btn" data-check="1"><i class="i i-refresh-cw"></i>Verificar</button>
         ${snap.apps.some((a) => st(a).updateAvailable) ? `<button class="btn primary" data-act-all="1"><i class="i i-download"></i>Atualizar tudo</button>` : ""}</div></div>
-    <div class="chips" style="margin-bottom:18px">${FILTERS.filter(([k]) => k !== "themes" || snap.apps.some((a) => a.kind === "theme")).map(([k, n]) => { const c = storeList(k).length;
+    <div class="chips" style="margin-bottom:18px">${FILTERS.filter(([k]) => !OPTIONAL_FILTERS[k] || snap.apps.some(OPTIONAL_FILTERS[k])).map(([k, n]) => { const c = storeList(k).length;
       return `<button class="chip ${storeFilter === k ? "active" : ""}" data-filter="${k}">${n}<span class="count">${c}</span></button>`; }).join("")}</div>
-    ${list.length ? `<div class="store-grid">${list.map(storeCard).join("")}${storeFilter === "all" || storeFilter === "apps" ? addTile() : ""}</div>`
+    ${list.length ? `${shelves(list)}`
       : `<div class="p-empty"><i class="i i-${storeFilter === "updates" ? "circle-check" : "search"}"></i><h3>${storeFilter === "updates" ? "Tudo em dia" : "Nada encontrado"}</h3>
          <span>${storeFilter === "updates" ? "Nenhuma atualização pendente." : "Tente outro termo ou filtro."}</span></div>`}
   </div>`;
@@ -449,15 +406,23 @@ function statusBadge(a) {
   return "";
 }
 
+const oldBadge = (a) => a.deprecated ? `<span class="badge warn">descontinuado</span>` : "";
+// explica por que o app foi descontinuado e leva para o que ficou no lugar (se a pessoa tem acesso a ele)
+function oldBox(a) {
+  if (!a.deprecated) return "";
+  const next = a.replacedBy && app(a.replacedBy);
+  return `<div class="info-box" style="margin-bottom:12px">${esc(a.deprecated)}${next ? ` <a href="#" data-open="${esc(next.id)}"><span>Ver</span> <span data-noi18n>${esc(shortName(next.name))}</span></a>` : ""}</div>`;
+}
+
 function primaryButton(a, sm) {
   const s = st(a), cls = sm ? " sm" : "";
   switch (stateOf(a)) {
     case "busy": return jobs[a.id].phase === "download" || jobs[a.id].phase === "terminal" ? `<button class="btn${cls}" data-act="cancel" data-id="${a.id}"><i class="i i-x"></i>Cancelar</button>` : `<button class="btn${cls}" disabled><span class="spin" style="width:14px;height:14px"></span>Aguarde</button>`;
     case "update": return `<button class="btn primary${cls}" data-act="update" data-id="${a.id}"><i class="i i-download"></i>Atualizar</button>`;
-    case "installed": return canOpen(a) ? `<button class="btn primary${cls}" data-act="launch" data-id="${a.id}"><i class="i i-${a.kind === "module" ? "arrow-right" : "external-link"}"></i>Abrir</button>`
+    case "installed": return canOpen(a) ? `<button class="btn${sm ? "" : " primary"}${cls}" data-act="launch" data-id="${a.id}">${a.kind === "module" ? "" : `<i class="i i-external-link"></i>`}Abrir</button>`
       : `<button class="btn${cls}" data-act="install" data-id="${a.id}" title="Roda o instalador de novo"><i class="i i-refresh-cw"></i>Reaplicar</button>`;
     case "loading": return `<button class="btn${cls}" disabled>...</button>`;
-    default: return `<button class="btn primary${cls}" data-act="install" data-id="${a.id}" ${s.latest ? "" : "disabled"}><i class="i i-download"></i>Instalar</button>`;
+    default: return `<button class="btn${sm || a.deprecated ? "" : " primary"}${cls}" data-act="install" data-id="${a.id}" ${s.latest ? "" : "disabled"}><i class="i i-download"></i>Instalar</button>`;
   }
 }
 
@@ -469,21 +434,26 @@ function jobHtml(a) {
     <div class="job-text"><span class="jt">${esc(j.text || "")}</span><span class="jp">${pct == null ? "" : pct + "%"}</span></div></div>`;
 }
 
-function storeCard(a) {
-  const s = st(a);
-  const ver = s.installed ? `v<b>${esc(s.version || "?")}</b>${s.updateAvailable ? ` → <b>${esc(s.latest.version)}</b>` : ""}`
-    : s.latest ? `v<b>${esc(s.latest.version)}</b>${s.latest.size ? " · " + mb(s.latest.size) : ""}` : "";
-  return `<div class="store-card" data-open="${a.id}" style="--accent-c:${esc(accentOf(a))}">
-    <div class="cover"><div class="tags"><span class="badge">${kindBadge(a)}</span>${a.origin === "custom" ? `<span class="badge info">seu</span>` : ""}</div>
-      <div class="ico">${iconOf(a) ? `<img src="${esc(iconOf(a))}" alt="">` : `<span class="ph">${esc(a.name[0])}</span>`}</div></div>
-    <div class="body"><div class="row" style="justify-content:space-between"><h3>${esc(a.name)}</h3>${statusBadge(a)}</div>
-      <div class="cat">${esc(a.category || "Outros")}</div>
-      <p class="desc">${esc(shortDesc(a.description))}</p>
-      ${a.supports ? `<div class="row" style="gap:6px;flex-wrap:wrap;font-size:12px;margin-top:6px"><span class="faint"><span>Para</span> <span data-noi18n>${esc(supportsText(a))}</span></span>${compatBadge(a)}</div>` : ""}
-      ${jobHtml(a)}
-      <div class="foot"><span class="ver">${ver}</span>${primaryButton(a, true)}</div></div></div>`;
+// a Loja mostra tudo separado por assunto; com busca ou filtro, uma lista só
+function shelves(list) {
+  const add = storeFilter === "all" || storeFilter === "apps" ? addTile() : "";
+  if (storeQuery || storeFilter !== "all") return `<div class="goods">${list.map(good).join("")}${add}</div>`;
+  const by = new Map();
+  for (const a of list) { const c = a.category || "Outros"; if (!by.has(c)) by.set(c, []); by.get(c).push(a); }
+  return [...by].map(([c, l]) => `<div class="p-section">${esc(c)}</div><div class="goods">${l.map(good).join("")}</div>`).join("") + `<div class="p-section">Seus</div><div class="goods">${add}</div>`;
 }
-const addTile = () => `<div class="add-tile" data-add="1"><div><i class="i i-plus"></i><div><b>Adicionar app</b></div><div style="font-size:12px;margin-top:4px">De um repositório do GitHub ou de uma pasta</div></div></div>`;
+
+function good(a) {
+  const s = st(a), t = metaOf(a);
+  const ver = s.installed ? `v${esc(s.version || "?")}${s.updateAvailable ? ` → ${esc(s.latest.version)}` : ""}`
+    : s.latest ? `v${esc(s.latest.version)}${s.latest.size ? "<br>" + mb(s.latest.size) : ""}` : "";
+  return `<div class="good ${s.installed ? "on" : ""}" data-open="${a.id}">${mark(a)}
+    <div><h3 data-noi18n>${esc(shortName(a.name))}</h3>${t.what ? `<div class="what">${esc(t.what)}</div>` : ""}</div>
+    <div class="mid"><p class="desc">${esc(shortDesc(a.description))}</p>${jobHtml(a)}
+      <div class="tags">${a.kind === "module" ? "" : `<span class="badge">${kindBadge(a)}</span>`}${a.origin === "custom" ? `<span class="badge info">seu</span>` : ""}${oldBadge(a)}${s.installed && s.moduleState !== "crashed" ? "" : statusBadge(a)}${a.supports ? `<span class="faint"><span>Para</span> <span data-noi18n>${esc(supportsText(a))}</span></span>${compatBadge(a)}` : ""}</div></div>
+    <span class="ver">${ver}</span><div class="foot">${primaryButton(a, true)}</div></div>`;
+}
+const addTile = () => `<div class="good add" data-add="1"><span class="mi"><i class="i i-plus"></i></span><div><h3>Adicionar app</h3></div><div class="mid"><p class="desc">De um repositório do GitHub ou de uma pasta</p></div></div>`;
 
 // atualiza só a barra de progresso (sem redesenhar a tela inteira)
 function updateJobUi(id) {
@@ -513,7 +483,6 @@ async function renderDrawer() {
   if (!a) return closeDrawer();
   const s = st(a), d = $("#drawer");
   d.hidden = false;
-  d.style.setProperty("--accent-c", accentOf(a));
   const src = a.source.type === "github" ? `<a href="https://github.com/${esc(a.source.repo)}" target="_blank">${esc(a.source.repo)}</a>` : esc(a.source.path);
   const more = [];
   if (s.installed) {
@@ -529,12 +498,12 @@ async function renderDrawer() {
   if (a.source.type === "github" && (s.installed || s.latestError)) more.push(`<button class="btn ghost" data-act="report" data-id="${a.id}" title="Monta um relatório para abrir uma issue no GitHub"><i class="i i-triangle-alert"></i>Relatar problema</button>`);
   if (a.origin === "custom") more.push(`<button class="btn danger" data-act="removeCustom" data-id="${a.id}"><i class="i i-x"></i>Remover da Loja</button>`);
 
-  d.innerHTML = `<div class="cover"><button class="btn icon sm close" data-close="1" title="Fechar"><i class="i i-x"></i></button></div>
-    <div class="head"><div class="ico">${iconOf(a) ? `<img src="${esc(iconOf(a))}" alt="">` : ""}</div>
-      <div style="padding-bottom:6px"><h2>${esc(a.name)}</h2><div class="row" style="margin-top:6px"><span class="badge">${kindBadge(a)}</span>${a.private ? `<span class="badge info"><i class="i i-lock"></i>acesso restrito</span>` : ""}
-      ${a.kind === "theme" && a.category === "Tema" ? "" : `<span class="badge">${esc(a.category || "Outros")}</span>`}${statusBadge(a)}</div></div></div>
+  d.innerHTML = `<button class="btn icon sm ghost close" data-close="1" title="Fechar"><i class="i i-x"></i></button>
+    <div class="head">${mark(a)}
+      <div><h2 data-noi18n>${esc(a.name)}</h2>${metaOf(a).what ? `<div class="what">${esc(metaOf(a).what)}</div>` : ""}<div class="row" style="margin-top:10px;flex-wrap:wrap"><span class="badge">${kindBadge(a)}</span>${a.private ? `<span class="badge info"><i class="i i-lock"></i>acesso restrito</span>` : ""}
+      ${a.kind === "theme" && a.category === "Tema" ? "" : `<span class="badge">${esc(a.category || "Outros")}</span>`}${oldBadge(a)}${statusBadge(a)}</div></div></div>
     <div class="inner">
-      <p class="desc">${esc(a.description || "")}</p>
+      ${oldBox(a)}<p class="desc">${esc(a.description || "")}</p>
       ${jobHtml(a)}
       <div class="actions" style="margin-top:12px"><span data-main>${primaryButton(a)}</span>${more.join("")}</div>
       ${s.skippedVersion ? `<div class="info-box" style="margin-bottom:16px">Você voltou de versão, então a v${esc(s.skippedVersion)} não é oferecida. <a href="#" data-act="install" data-id="${a.id}">Atualizar mesmo assim</a></div>` : ""}
@@ -559,19 +528,19 @@ function renderSettings(main) {
   const s = snap.settings;
   const sw = (id, on) => `<label class="switch"><input type="checkbox" id="${id}" ${on ? "checked" : ""}><span></span></label>`;
   const row = (icon, title, text, ctrl) => `<div class="set"><div class="ico-left"><i class="i i-${icon}"></i><div><h4>${title}</h4><p>${text}</p></div></div><div class="ctrl">${ctrl}</div></div>`;
-  main.innerHTML = `<div class="p-page"><div class="p-head"><div><h1>Configurações</h1><p>Preferências da Arasaka Central.</p></div></div>
-    <div class="p-settings">
+  main.innerHTML = `<div class="page prefs"><div class="p-head"><div><h1>Configurações</h1></div></div>
+    <div>
       <div class="p-section">Geral</div>
       ${row("globe", "Idioma", "A Central e os módulos aparecem neste idioma.", `<select id="sLang"><option value="auto">${LINUX ? "Automático (idioma do sistema)" : "Automático (idioma do Windows)"}</option>${(snap.langs || []).map((l) => `<option value="${esc(l.code)}" data-noi18n>${esc(l.name)}</option>`).join("")}</select>`)}
       ${LINUX ? row("power", "Iniciar ao entrar no Linux", "Abre a Central escondida no ícone da barra quando você entra na sessão, para os atalhos dos módulos funcionarem desde o início.", sw("sBoot", s.startWithWindows))
         : row("power", "Iniciar com o Windows", "Abre a Central escondida perto do relógio quando o PC liga, para os atalhos dos módulos funcionarem desde o início.", sw("sBoot", s.startWithWindows))}
-      ${LINUX ? row("app-window", "Atalhos da Arasaka Central", "Cria ou recria a Central no menu de aplicativos e na Área de Trabalho.", `<button class="btn" id="sHubLnk">Criar atalhos</button>`)
-        : row("app-window", "Atalhos da Arasaka Central", "Cria ou recria os atalhos da Central na Área de Trabalho e no Menu Iniciar.", `<button class="btn" id="sHubLnk">Criar atalhos</button>`)}
+      ${LINUX ? row("app-window", "Atalhos da Central", "Cria ou recria a Central no menu de aplicativos e na Área de Trabalho.", `<button class="btn" id="sHubLnk">Criar atalhos</button>`)
+        : row("app-window", "Atalhos da Central", "Cria ou recria os atalhos da Central na Área de Trabalho e no Menu Iniciar.", `<button class="btn" id="sHubLnk">Criar atalhos</button>`)}
       ${row("monitor", "Atalho dos apps na Área de Trabalho", "Ao instalar um app portátil, cria também um atalho na Área de Trabalho.", sw("sDesk", s.desktopShortcuts))}
 
       <div class="p-section">Atualizações</div>
-      ${row("sparkles", `Arasaka Central v${esc(snap.hubVersion)}`, "A Central se atualiza sozinha: consulta o GitHub ao abrir e a cada hora e pergunta se pode reiniciar.", `<button class="btn" id="sSelf"><i class="i i-refresh-cw"></i>Verificar agora</button>`)}
-      ${row("bell", "Verificar módulos e apps ao abrir", "Consulta o GitHub ao abrir a Central e a cada 6 horas.", sw("sCheck", s.checkOnStart))}
+      ${row("sparkles", `Central v${esc(snap.hubVersion)}`, "A Central se atualiza sozinha: consulta o GitHub ao abrir e a cada hora e pergunta se pode reiniciar.", `<button class="btn" id="sSelf"><i class="i i-refresh-cw"></i>Verificar agora</button>`)}
+      ${row("bell", "Verificar módulos e apps ao abrir", "Consulta o GitHub ao abrir a Central e a cada hora.", sw("sCheck", s.checkOnStart))}
       ${row("download", "Atualizar automaticamente", "Instala as versões novas sozinho. Apps abertos ficam para a próxima verificação.", sw("sAuto", s.autoUpdate))}
 
       <div class="p-section">Apps</div>
@@ -677,7 +646,7 @@ function renderDev(main) {
         <a class="btn icon sm" href="https://github.com/${esc(r.repo)}/actions" target="_blank" title="GitHub Actions"><i class="i i-external-link"></i></a>
       </div></div>`;
   }).join("");
-  main.innerHTML = `<div class="p-page"><div class="p-head"><div><h1>Desenvolvedor</h1><p>Os seus repositórios clonados no PC: a versão no código, a publicada e o que mudou. Publicar troca a versão, faz o commit, envia e publica o Release.</p></div>
+  main.innerHTML = `<div class="page"><div class="p-head"><div><h1>Desenvolvedor</h1><p>Os seus repositórios clonados no PC: a versão no código, a publicada e o que mudou. Os apps do canal saem sozinhos quando a mudança entra no main.</p></div>
       <div class="actions"><button class="btn" data-dev-scan="1"><i class="i i-refresh-cw"></i>Atualizar</button></div></div>
     ${devLoading && !devList ? `<div class="p-empty"><div class="spin"></div><span>Lendo os repositórios...</span></div>`
       : devList && !devList.length ? `<div class="p-empty"><i class="i i-code"></i><h3>Nenhum repositório encontrado</h3><span>Clone os repositórios dos seus apps na pasta escolhida em Configurações (padrão: ~/piphin).</span></div>`
@@ -795,7 +764,7 @@ async function reportBox(id) {
     let b = text(), copied = false;
     if (encodeURIComponent(b).length > 6000) { // link longo demais: o texto vai pela área de transferência
       try { await navigator.clipboard.writeText(b); copied = true; } catch { /* segue com o texto cortado */ }
-      b = copied ? "<!-- O relatório completo foi copiado pela Arasaka Central: cole aqui (Ctrl+V) -->\n\n" : b.slice(0, 4000);
+      b = copied ? "<!-- O relatório completo foi copiado pela Central: cole aqui (Ctrl+V) -->\n\n" : b.slice(0, 4000);
     }
     await hub.openUrl(`https://github.com/${repo}/issues/new?title=${encodeURIComponent(t)}&body=${encodeURIComponent(b)}`);
     closeModal(true);
@@ -820,7 +789,7 @@ function toast(msg, kind = "") {
 let palItems = [], palSel = 0;
 function paletteCommands() {
   const cmds = [];
-  installedModules().forEach((m, i) => cmds.push({ group: "Módulos", label: m.name, sub: "abrir", icon: iconOf(m.cat, m), hint: i < 9 ? `Ctrl ${i + 1}` : "", run: () => openModule(m.id), keys: "abrir modulo " + m.id }));
+  installedModules().forEach((m, i) => cmds.push({ group: "Módulos", label: m.name, sub: metaOf(m.cat, m).what, icon: mark(m.cat, m), hint: i < 9 ? `Ctrl ${i + 1}` : "", run: () => openModule(m.id), keys: "abrir modulo " + m.id }));
   cmds.push({ group: "Ir para", label: "Início", ico: "house", run: () => go("home") });
   cmds.push({ group: "Ir para", label: "Loja", ico: "store", run: () => go("store"), keys: "explorar instalar baixar" });
   cmds.push({ group: "Ir para", label: "Mídia", ico: "images", run: () => go("media"), keys: "musicas sons prints gravacoes imagens videos arquivos biblioteca" });
@@ -829,14 +798,14 @@ function paletteCommands() {
   const upd = snap.apps.filter((a) => st(a).updateAvailable);
   if (upd.length) cmds.push({ group: "Ações", label: `Atualizar tudo (${upd.length})`, ico: "download", run: updateAll });
   cmds.push({ group: "Ações", label: "Verificar atualizações", ico: "refresh-cw", run: checkUpdates, keys: "update" });
-  cmds.push({ group: "Ações", label: collapsed ? "Expandir a barra lateral" : "Recolher a barra lateral", ico: collapsed ? "panel-left-open" : "panel-left-close", run: () => setCollapsed(!collapsed) });
+  cmds.push({ group: "Ações", label: collapsed ? "Expandir a barra lateral" : "Recolher a barra lateral", ico: "panel-left-close", run: () => setCollapsed(!collapsed) });
   cmds.push({ group: "Ações", label: "Adicionar app à Loja", ico: "plus", run: () => { go("store"); openAddForm(); } });
   if (snap.hubUpdate && snap.hubUpdate.ready) cmds.push({ group: "Ações", label: `Reiniciar e atualizar a Central (v${snap.hubUpdate.version})`, ico: "sparkles", run: () => hub.selfRestart() });
   for (const a of snap.apps) {
     const s = st(a);
-    if (a.kind === "app" && canOpen(a) && s.installed) cmds.push({ group: "Apps", label: a.name, sub: "abrir", icon: iconOf(a), run: () => act("launch", a.id) });
-    if (!s.installed && s.latest && !jobs[a.id]) cmds.push({ group: "Instalar", label: a.name, sub: a.kind === "module" ? "módulo" : a.kind === "theme" ? "tema" : "app", icon: iconOf(a), run: () => act("install", a.id) });
-    if (s.updateAvailable) cmds.push({ group: "Atualizar", label: a.name, sub: `v${s.version} → v${s.latest.version}`, icon: iconOf(a), run: () => act("update", a.id) });
+    if (a.kind === "app" && canOpen(a) && s.installed) cmds.push({ group: "Apps", label: a.name, sub: "abrir", icon: mark(a), run: () => act("launch", a.id) });
+    if (!s.installed && s.latest && !jobs[a.id] && !a.deprecated) cmds.push({ group: "Instalar", label: a.name, sub: a.kind === "module" ? "módulo" : a.kind === "theme" ? "tema" : "app", icon: mark(a), run: () => act("install", a.id) });
+    if (s.updateAvailable) cmds.push({ group: "Atualizar", label: a.name, sub: `v${s.version} → v${s.latest.version}`, icon: mark(a), run: () => act("update", a.id) });
   }
   return cmds;
 }
@@ -868,7 +837,7 @@ function renderPalette() {
   let html = "", group = null;
   palItems.forEach((c, i) => {
     if (c.group !== group) { group = c.group; html += `<div class="palette-group">${esc(group)}</div>`; }
-    html += `<div class="palette-item ${i === palSel ? "sel" : ""}" data-pi="${i}"><span class="pi-ico">${c.icon ? `<img src="${esc(c.icon)}" alt="">` : `<i class="i i-${c.ico || "arrow-right"}"></i>`}</span>
+    html += `<div class="palette-item ${i === palSel ? "sel" : ""}" data-pi="${i}"><span class="pi-ico">${c.icon ? c.icon : `<i class="i i-${c.ico || "arrow-right"}"></i>`}</span>
       <span class="label">${esc(c.label)}${c.sub ? `<small>${esc(c.sub)}</small>` : ""}</span>${c.hint ? `<span class="hint">${c.hint.split(" ").map((k) => `<kbd>${esc(k)}</kbd>`).join("")}</span>` : ""}</div>`;
   });
   list.innerHTML = html;
@@ -900,6 +869,7 @@ document.addEventListener("click", (e) => {
   if (btn) { e.stopPropagation(); act(btn.dataset.act, btn.dataset.id); return; }
   if (e.target.closest("[data-act-all]")) return updateAll();
   if (e.target.closest("[data-check]")) return checkUpdates();
+  if (e.target.closest("[data-updates]")) { storeFilter = "updates"; return go("store"); }
   const unb = e.target.closest("[data-unblock]");
   if (unb) return unblockHub(unb);
   const nav = e.target.closest("[data-view]");
@@ -908,6 +878,7 @@ document.addEventListener("click", (e) => {
   if (goto) return go(goto.dataset.goto);
   const mod = e.target.closest("[data-mod]");
   if (mod) return openModule(mod.dataset.mod);
+  if (e.target.closest("[data-ask]")) return openPalette();
   const filt = e.target.closest("[data-filter]");
   if (filt) { storeFilter = filt.dataset.filter; return render(); }
   if (e.target.closest("[data-add]")) return openAddForm();
@@ -924,7 +895,6 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") { if (!$("#modal").hidden) closeModal(false); else closeDrawer(); }
 });
 $("#collapse").onclick = () => setCollapsed(!collapsed);
-window.addEventListener("resize", () => { if (view === "home") drawPulse(); });
 
 setCollapsed(collapsed);
 load();

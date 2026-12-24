@@ -3,11 +3,11 @@
   "apps": [
     {
       "id": "infohardware",
-      "name": "InfoHardware",
+      "name": "Hardware",
       "description": "Informações completas do hardware, sensores e monitoramento em tempo real com overlay de FPS para jogos.",
       "category": "Sistema",
       "icon": "icons/infohardware.png",
-      "accent": "#a855f7",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaBiomonitor",
@@ -24,36 +24,47 @@
       },
       "t": {
         "en": {
+          "name": "Hardware",
           "description": "Hardware details, sensors and real-time monitoring with an FPS overlay for games."
         },
         "es": {
+          "name": "Hardware",
           "description": "Información del hardware, sensores y monitoreo en tiempo real con overlay de FPS para juegos."
         },
         "th": {
+          "name": "ฮาร์ดแวร์",
           "description": "ข้อมูลฮาร์ดแวร์ เซ็นเซอร์ และการตรวจสอบแบบเรียลไทม์ พร้อมโอเวอร์เลย์ FPS สำหรับเกม"
         },
         "zh": {
+          "name": "硬件",
           "description": "硬件信息、传感器和实时监控，并提供游戏 FPS 叠加层。"
         },
         "ja": {
+          "name": "ハードウェア",
           "description": "ハードウェア情報、センサー、リアルタイム監視。ゲーム用の FPS オーバーレイ付き。"
         },
         "ko": {
+          "name": "하드웨어",
           "description": "하드웨어 정보, 센서, 실시간 모니터링과 게임용 FPS 오버레이."
         },
         "id": {
+          "name": "Perangkat keras",
           "description": "Info perangkat keras, sensor, dan pemantauan real-time dengan overlay FPS untuk game."
         },
         "vi": {
+          "name": "Phần cứng",
           "description": "Thông tin phần cứng, cảm biến và giám sát thời gian thực với lớp phủ FPS cho game."
         },
         "fr": {
+          "name": "Matériel",
           "description": "Infos matériel, capteurs et surveillance en temps réel avec overlay FPS pour les jeux."
         },
         "de": {
+          "name": "Hardware",
           "description": "Hardware-Infos, Sensoren und Echtzeit-Überwachung mit FPS-Overlay für Spiele."
         },
         "ru": {
+          "name": "Железо",
           "description": "Сведения о железе, датчики и мониторинг в реальном времени с FPS-оверлеем для игр."
         }
       },
@@ -63,11 +74,11 @@
     },
     {
       "id": "llm-local",
-      "name": "Arasaka Mikoshi",
+      "name": "IA local",
       "description": "Rode modelos de IA no seu PC: chat com anexos, Codex, geração de imagens e pergunta rápida. Sem conta e sem nada indo para a internet.",
       "category": "IA",
       "icon": "icons/llm-local.png",
-      "accent": "#22d3ee",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaMikoshi",
@@ -78,8 +89,9 @@
         "folder": "LLM Local",
         "exe": "LLM Local.exe",
         "versionFile": "resources/app/package.json",
-        "shortcutName": "Arasaka Mikoshi",
+        "shortcutName": "IA local",
         "shortcutAliases": [
+          "Arasaka Mikoshi",
           "Piphin LLM",
           "LLM Local"
         ],
@@ -91,36 +103,47 @@
       },
       "t": {
         "en": {
+          "name": "Local AI",
           "description": "Local AI on your PC: chat with attachments, Codex, images and quick questions. No account, nothing sent to the internet."
         },
         "es": {
+          "name": "IA local",
           "description": "IA local en tu PC: chat con adjuntos, Codex, imágenes y pregunta rápida. Sin cuenta y sin enviar nada a internet."
         },
         "th": {
+          "name": "AI ในเครื่อง",
           "description": "AI ในเครื่องของคุณ: แชตพร้อมไฟล์แนบ Codex สร้างรูปภาพ และถามแบบด่วน ไม่ต้องมีบัญชี ไม่ส่งข้อมูลออกอินเทอร์เน็ต"
         },
         "zh": {
+          "name": "本地 AI",
           "description": "在你的电脑上运行本地 AI：带附件的聊天、Codex、图片和快速提问。无需账号，数据不上网。"
         },
         "ja": {
+          "name": "ローカル AI",
           "description": "PC で動くローカル AI：添付ファイル付きチャット、Codex、画像生成、クイック質問。アカウント不要で、データはインターネットに送られません。"
         },
         "ko": {
+          "name": "로컬 AI",
           "description": "PC에서 돌아가는 로컬 AI: 첨부 파일 채팅, Codex, 이미지, 빠른 질문. 계정이 필요 없고 인터넷으로 아무것도 보내지 않습니다."
         },
         "id": {
+          "name": "AI lokal",
           "description": "AI lokal di PC Anda: chat dengan lampiran, Codex, gambar, dan tanya cepat. Tanpa akun, tidak ada yang dikirim ke internet."
         },
         "vi": {
+          "name": "AI cục bộ",
           "description": "AI chạy ngay trên máy bạn: trò chuyện kèm tệp, Codex, tạo ảnh và hỏi nhanh. Không cần tài khoản, không gửi gì lên mạng."
         },
         "fr": {
+          "name": "IA locale",
           "description": "IA locale sur votre PC : chat avec pièces jointes, Codex, images et question rapide. Sans compte, rien n'est envoyé sur Internet."
         },
         "de": {
+          "name": "Lokale KI",
           "description": "Lokale KI auf deinem PC: Chat mit Anhängen, Codex, Bilder und Schnellfrage. Ohne Konto, nichts geht ins Internet."
         },
         "ru": {
+          "name": "Локальный ИИ",
           "description": "Локальный ИИ на вашем ПК: чат с вложениями, Codex, изображения и быстрый вопрос. Без аккаунта, ничего не уходит в интернет."
         }
       },
@@ -130,11 +153,11 @@
     },
     {
       "id": "macro",
-      "name": "Piphin Macro",
+      "name": "Macros",
       "description": "Macros de teclado e mouse, gravador, autoclicker e analisador anti-macro para testar seus jogos. Sem programas de terceiros.",
       "category": "Jogos",
       "icon": "icons/macro.png",
-      "accent": "#e879f9",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaSandevistan",
@@ -145,40 +168,54 @@
         "folder": "Piphin Macro",
         "exe": "Piphin Macro.exe",
         "versionFile": "resources/app/package.json",
-        "shortcutName": "Piphin Macro"
+        "shortcutName": "Macros",
+        "shortcutAliases": [
+          "Piphin Macro"
+        ]
       },
       "t": {
         "en": {
+          "name": "Macros",
           "description": "Keyboard and mouse macros, recorder, autoclicker and an anti-macro analyzer to test your games."
         },
         "es": {
+          "name": "Macros",
           "description": "Macros de teclado y ratón, grabador, autoclicker y analizador anti-macro para probar tus juegos."
         },
         "th": {
+          "name": "มาโคร",
           "description": "มาโครคีย์บอร์ดและเมาส์ ตัวบันทึก ออโต้คลิก และตัววิเคราะห์ป้องกันมาโครสำหรับทดสอบเกมของคุณ"
         },
         "zh": {
+          "name": "宏",
           "description": "键盘和鼠标宏、录制器、连点器，以及用于测试游戏的反宏分析器。"
         },
         "ja": {
+          "name": "マクロ",
           "description": "キーボードとマウスのマクロ、レコーダー、オートクリッカー、ゲームをテストするアンチマクロ分析。"
         },
         "ko": {
+          "name": "매크로",
           "description": "키보드·마우스 매크로, 녹화기, 오토클리커, 게임 테스트용 매크로 탐지 분석기."
         },
         "id": {
+          "name": "Makro",
           "description": "Makro keyboard dan mouse, perekam, autoclicker, dan penganalisis anti-makro untuk menguji game Anda."
         },
         "vi": {
+          "name": "Macro",
           "description": "Macro bàn phím và chuột, trình ghi, autoclicker và bộ phân tích chống macro để thử game của bạn."
         },
         "fr": {
+          "name": "Macros",
           "description": "Macros clavier et souris, enregistreur, autoclicker et analyseur anti-macro pour tester vos jeux."
         },
         "de": {
+          "name": "Makros",
           "description": "Tastatur- und Maus-Makros, Rekorder, Autoclicker und Anti-Makro-Analyse zum Testen deiner Spiele."
         },
         "ru": {
+          "name": "Макросы",
           "description": "Макросы клавиатуры и мыши, запись, автокликер и анализатор антимакросов для проверки ваших игр."
         }
       },
@@ -188,11 +225,11 @@
     },
     {
       "id": "arasaka-daemon",
-      "name": "Arasaka Daemon",
-      "description": "IDE de programação com tema Arasaka: 28 linguagens, autocompletar e erros em tempo real (LSP), depurador e profiler de Python, git e cliente HTTP.",
+      "name": "Código",
+      "description": "IDE de programação: 28 linguagens, autocompletar e erros em tempo real (LSP), depurador e profiler de Python, git e cliente HTTP.",
       "category": "Programação",
       "icon": "icons/arasaka-daemon.svg",
-      "accent": "#e3121f",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaDaemon",
@@ -236,47 +273,58 @@
       ],
       "t": {
         "en": {
-          "description": "Arasaka-themed code editor: 28 languages, autocomplete and live errors (LSP), Python debugger and profiler, git and an HTTP client.",
+          "name": "Code",
+          "description": "Code editor: 28 languages, autocomplete and live errors (LSP), Python debugger and profiler, git and an HTTP client.",
           "category": "Programming"
         },
         "es": {
-          "description": "IDE con tema Arasaka: 28 lenguajes, autocompletado y errores en tiempo real (LSP), depurador y profiler de Python, git y cliente HTTP.",
+          "name": "Código",
+          "description": "IDE de programación: 28 lenguajes, autocompletado y errores en tiempo real (LSP), depurador y profiler de Python, git y cliente HTTP.",
           "category": "Programación"
         },
         "th": {
-          "description": "IDE ธีม Arasaka: 28 ภาษา เติมโค้ดอัตโนมัติและแจ้งข้อผิดพลาดแบบเรียลไทม์ (LSP) ดีบักเกอร์และโปรไฟเลอร์ Python, git และไคลเอนต์ HTTP",
+          "name": "โค้ด",
+          "description": "IDE สำหรับเขียนโปรแกรม: 28 ภาษา เติมโค้ดอัตโนมัติและแจ้งข้อผิดพลาดแบบเรียลไทม์ (LSP) ดีบักเกอร์และโปรไฟเลอร์ Python, git และไคลเอนต์ HTTP",
           "category": "การเขียนโปรแกรม"
         },
         "zh": {
-          "description": "Arasaka 主题的编程 IDE：28 种语言、自动补全和实时报错（LSP）、Python 调试器和性能分析、git 和 HTTP 客户端。",
+          "name": "代码",
+          "description": "编程 IDE：28 种语言、自动补全和实时报错（LSP）、Python 调试器和性能分析、git 和 HTTP 客户端。",
           "category": "编程"
         },
         "ja": {
-          "description": "Arasaka テーマのプログラミング IDE：28 言語、補完とリアルタイムのエラー表示（LSP）、Python デバッガーとプロファイラー、git、HTTP クライアント。",
+          "name": "コード",
+          "description": "プログラミング IDE：28 言語、補完とリアルタイムのエラー表示（LSP）、Python デバッガーとプロファイラー、git、HTTP クライアント。",
           "category": "プログラミング"
         },
         "ko": {
-          "description": "Arasaka 테마 프로그래밍 IDE: 28개 언어, 자동 완성과 실시간 오류(LSP), Python 디버거와 프로파일러, git, HTTP 클라이언트.",
+          "name": "코드",
+          "description": "프로그래밍 IDE: 28개 언어, 자동 완성과 실시간 오류(LSP), Python 디버거와 프로파일러, git, HTTP 클라이언트.",
           "category": "프로그래밍"
         },
         "id": {
-          "description": "IDE bertema Arasaka: 28 bahasa, pelengkapan otomatis dan error real-time (LSP), debugger dan profiler Python, git, dan klien HTTP.",
+          "name": "Kode",
+          "description": "IDE pemrograman: 28 bahasa, pelengkapan otomatis dan error real-time (LSP), debugger dan profiler Python, git, dan klien HTTP.",
           "category": "Pemrograman"
         },
         "vi": {
-          "description": "IDE giao diện Arasaka: 28 ngôn ngữ, tự hoàn thành và báo lỗi tức thì (LSP), trình gỡ lỗi và profiler Python, git và trình khách HTTP.",
+          "name": "Mã nguồn",
+          "description": "IDE lập trình: 28 ngôn ngữ, tự hoàn thành và báo lỗi tức thì (LSP), trình gỡ lỗi và profiler Python, git và trình khách HTTP.",
           "category": "Lập trình"
         },
         "fr": {
-          "description": "IDE au thème Arasaka : 28 langages, autocomplétion et erreurs en temps réel (LSP), débogueur et profileur Python, git et client HTTP.",
+          "name": "Code",
+          "description": "IDE de programmation : 28 langages, autocomplétion et erreurs en temps réel (LSP), débogueur et profileur Python, git et client HTTP.",
           "category": "Programmation"
         },
         "de": {
-          "description": "Programmier-IDE im Arasaka-Look: 28 Sprachen, Autovervollständigung und Fehler in Echtzeit (LSP), Python-Debugger und -Profiler, Git und HTTP-Client.",
+          "name": "Code",
+          "description": "Programmier-IDE: 28 Sprachen, Autovervollständigung und Fehler in Echtzeit (LSP), Python-Debugger und -Profiler, Git und HTTP-Client.",
           "category": "Programmierung"
         },
         "ru": {
-          "description": "IDE в стиле Arasaka: 28 языков, автодополнение и ошибки в реальном времени (LSP), отладчик и профайлер Python, git и HTTP-клиент.",
+          "name": "Код",
+          "description": "IDE для программирования: 28 языков, автодополнение и ошибки в реальном времени (LSP), отладчик и профайлер Python, git и HTTP-клиент.",
           "category": "Программирование"
         }
       },
@@ -287,11 +335,11 @@
     },
     {
       "id": "arasaka-bridge",
-      "name": "Arasaka Bridge",
+      "name": "Apps do Windows",
       "description": "Programas do Windows e Roblox Studio no Linux: Wine, Winetricks, DXVK e Vinegar num painel só, com um container isolado por programa.",
       "category": "Sistema",
       "icon": "icons/arasaka-bridge.svg",
-      "accent": "#e3121f",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaBridge",
@@ -315,67 +363,90 @@
       "platforms": [
         "linux"
       ],
-      "t": {
-        "en": {
-          "description": "Windows programs and Roblox Studio on Linux: Wine, Winetricks, DXVK and Vinegar in one panel, with an isolated container per program.",
-          "category": "System"
-        },
-        "es": {
-          "description": "Programas de Windows y Roblox Studio en Linux: Wine, Winetricks, DXVK y Vinegar en un solo panel, con un contenedor aislado por programa.",
-          "category": "Sistema"
-        },
-        "th": {
-          "description": "โปรแกรม Windows และ Roblox Studio บน Linux: Wine, Winetricks, DXVK และ Vinegar ในแผงเดียว พร้อมคอนเทนเนอร์แยกต่อโปรแกรม",
-          "category": "ระบบ"
-        },
-        "zh": {
-          "description": "在 Linux 上运行 Windows 程序和 Roblox Studio：Wine、Winetricks、DXVK 和 Vinegar 集中在一个面板，每个程序一个独立容器。",
-          "category": "系统"
-        },
-        "ja": {
-          "description": "Linux で Windows プログラムと Roblox Studio：Wine、Winetricks、DXVK、Vinegar をひとつのパネルで。プログラムごとに独立したコンテナ。",
-          "category": "システム"
-        },
-        "ko": {
-          "description": "Linux에서 Windows 프로그램과 Roblox Studio: Wine, Winetricks, DXVK, Vinegar를 한 패널에서, 프로그램마다 격리된 컨테이너.",
-          "category": "시스템"
-        },
-        "id": {
-          "description": "Program Windows dan Roblox Studio di Linux: Wine, Winetricks, DXVK, dan Vinegar dalam satu panel, dengan kontainer terpisah per program.",
-          "category": "Sistem"
-        },
-        "vi": {
-          "description": "Chương trình Windows và Roblox Studio trên Linux: Wine, Winetricks, DXVK và Vinegar trong một bảng, mỗi chương trình một container riêng.",
-          "category": "Hệ thống"
-        },
-        "fr": {
-          "description": "Programmes Windows et Roblox Studio sous Linux : Wine, Winetricks, DXVK et Vinegar dans un seul panneau, avec un conteneur isolé par programme.",
-          "category": "Système"
-        },
-        "de": {
-          "description": "Windows-Programme und Roblox Studio unter Linux: Wine, Winetricks, DXVK und Vinegar in einem Panel, mit einem isolierten Container pro Programm.",
-          "category": "System"
-        },
-        "ru": {
-          "description": "Программы Windows и Roblox Studio в Linux: Wine, Winetricks, DXVK и Vinegar в одной панели, отдельный контейнер для каждой программы.",
-          "category": "Система"
-        }
-      },
       "logs": [
         "~/.local/share/arasaka-bridge/logs"
       ],
       "dev": {
         "versionFile": "arasaka_bridge/core.py",
         "versionPattern": "VERSION = \"([^\"]+)\""
+      },
+      "deprecated": "Só serve no Linux e não recebe mais versões. Continua funcionando para quem já tem.",
+      "t": {
+        "en": {
+          "name": "Windows Apps",
+          "description": "Windows programs and Roblox Studio on Linux: Wine, Winetricks, DXVK and Vinegar in one panel, with an isolated container per program.",
+          "category": "System",
+          "deprecated": "Only useful on Linux and no longer gets new versions. It keeps working if you already have it."
+        },
+        "es": {
+          "name": "Apps de Windows",
+          "description": "Programas de Windows y Roblox Studio en Linux: Wine, Winetricks, DXVK y Vinegar en un solo panel, con un contenedor aislado por programa.",
+          "category": "Sistema",
+          "deprecated": "Solo sirve en Linux y ya no recibe versiones. Sigue funcionando para quien ya lo tiene."
+        },
+        "th": {
+          "name": "แอป Windows",
+          "description": "โปรแกรม Windows และ Roblox Studio บน Linux: Wine, Winetricks, DXVK และ Vinegar ในแผงเดียว พร้อมคอนเทนเนอร์แยกต่อโปรแกรม",
+          "category": "ระบบ",
+          "deprecated": "ใช้ได้เฉพาะบน Linux และไม่มีเวอร์ชันใหม่อีก ผู้ที่มีอยู่ใช้ต่อได้"
+        },
+        "zh": {
+          "name": "Windows 应用",
+          "description": "在 Linux 上运行 Windows 程序和 Roblox Studio：Wine、Winetricks、DXVK 和 Vinegar 集中在一个面板，每个程序一个独立容器。",
+          "category": "系统",
+          "deprecated": "仅适用于 Linux，且不再发布新版本。已安装的用户可以继续使用。"
+        },
+        "ja": {
+          "name": "Windows アプリ",
+          "description": "Linux で Windows プログラムと Roblox Studio：Wine、Winetricks、DXVK、Vinegar をひとつのパネルで。プログラムごとに独立したコンテナ。",
+          "category": "システム",
+          "deprecated": "Linux 専用で、新しいバージョンは出ません。インストール済みの場合は引き続き動きます。"
+        },
+        "ko": {
+          "name": "Windows 앱",
+          "description": "Linux에서 Windows 프로그램과 Roblox Studio: Wine, Winetricks, DXVK, Vinegar를 한 패널에서, 프로그램마다 격리된 컨테이너.",
+          "category": "시스템",
+          "deprecated": "Linux에서만 쓸 수 있으며 새 버전은 나오지 않습니다. 이미 설치했다면 계속 작동합니다."
+        },
+        "id": {
+          "name": "Aplikasi Windows",
+          "description": "Program Windows dan Roblox Studio di Linux: Wine, Winetricks, DXVK, dan Vinegar dalam satu panel, dengan kontainer terpisah per program.",
+          "category": "Sistem",
+          "deprecated": "Hanya berguna di Linux dan tidak ada lagi versi baru. Tetap berfungsi bagi yang sudah punya."
+        },
+        "vi": {
+          "name": "Ứng dụng Windows",
+          "description": "Chương trình Windows và Roblox Studio trên Linux: Wine, Winetricks, DXVK và Vinegar trong một bảng, mỗi chương trình một container riêng.",
+          "category": "Hệ thống",
+          "deprecated": "Chỉ dùng được trên Linux và sẽ không có phiên bản mới. Ai đã cài vẫn dùng được."
+        },
+        "fr": {
+          "name": "Apps Windows",
+          "description": "Programmes Windows et Roblox Studio sous Linux : Wine, Winetricks, DXVK et Vinegar dans un seul panneau, avec un conteneur isolé par programme.",
+          "category": "Système",
+          "deprecated": "Il ne sert que sous Linux et ne reçoit plus de versions. Il continue de fonctionner si vous l'avez déjà."
+        },
+        "de": {
+          "name": "Windows-Apps",
+          "description": "Windows-Programme und Roblox Studio unter Linux: Wine, Winetricks, DXVK und Vinegar in einem Panel, mit einem isolierten Container pro Programm.",
+          "category": "System",
+          "deprecated": "Nur unter Linux nützlich, neue Versionen gibt es nicht mehr. Wer es schon hat, kann es weiter nutzen."
+        },
+        "ru": {
+          "name": "Приложения Windows",
+          "description": "Программы Windows и Roblox Studio в Linux: Wine, Winetricks, DXVK и Vinegar в одной панели, отдельный контейнер для каждой программы.",
+          "category": "Система",
+          "deprecated": "Работает только в Linux, новых версий больше не будет. Если программа уже установлена, она продолжит работать."
+        }
       }
     },
     {
       "id": "arasaka-blackwall",
-      "name": "Arasaka Blackwall",
+      "name": "Máquinas virtuais",
       "description": "Máquinas virtuais Windows 10, Windows 11 e Linux com QEMU/KVM: perfis prontos, UEFI, Secure Boot, TPM 2.0, snapshots e tela ao vivo.",
       "category": "Sistema",
       "icon": "icons/arasaka-blackwall.svg",
-      "accent": "#e3121f",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaBlackwall",
@@ -419,46 +490,57 @@
       ],
       "t": {
         "en": {
+          "name": "Virtual Machines",
           "description": "Windows 10, Windows 11 and Linux virtual machines with QEMU/KVM: ready-made profiles, UEFI, Secure Boot, TPM 2.0, snapshots and a live screen.",
           "category": "System"
         },
         "es": {
+          "name": "Máquinas virtuales",
           "description": "Máquinas virtuales Windows 10, Windows 11 y Linux con QEMU/KVM: perfiles listos, UEFI, Secure Boot, TPM 2.0, snapshots y pantalla en vivo.",
           "category": "Sistema"
         },
         "th": {
+          "name": "เครื่องเสมือน",
           "description": "เครื่องเสมือน Windows 10, Windows 11 และ Linux ด้วย QEMU/KVM: โปรไฟล์สำเร็จรูป UEFI, Secure Boot, TPM 2.0, สแนปช็อต และหน้าจอสด",
           "category": "ระบบ"
         },
         "zh": {
+          "name": "虚拟机",
           "description": "用 QEMU/KVM 运行 Windows 10、Windows 11 和 Linux 虚拟机：现成配置、UEFI、安全启动、TPM 2.0、快照和实时画面。",
           "category": "系统"
         },
         "ja": {
+          "name": "仮想マシン",
           "description": "QEMU/KVM で Windows 10、Windows 11、Linux の仮想マシン：既定プロファイル、UEFI、セキュアブート、TPM 2.0、スナップショット、ライブ画面。",
           "category": "システム"
         },
         "ko": {
+          "name": "가상 머신",
           "description": "QEMU/KVM로 Windows 10, Windows 11, Linux 가상 머신: 기본 프로필, UEFI, 보안 부팅, TPM 2.0, 스냅샷, 실시간 화면.",
           "category": "시스템"
         },
         "id": {
+          "name": "Mesin virtual",
           "description": "Mesin virtual Windows 10, Windows 11, dan Linux dengan QEMU/KVM: profil siap pakai, UEFI, Secure Boot, TPM 2.0, snapshot, dan layar langsung.",
           "category": "Sistem"
         },
         "vi": {
+          "name": "Máy ảo",
           "description": "Máy ảo Windows 10, Windows 11 và Linux với QEMU/KVM: cấu hình sẵn, UEFI, Secure Boot, TPM 2.0, snapshot và màn hình trực tiếp.",
           "category": "Hệ thống"
         },
         "fr": {
+          "name": "Machines virtuelles",
           "description": "Machines virtuelles Windows 10, Windows 11 et Linux avec QEMU/KVM : profils prêts, UEFI, Secure Boot, TPM 2.0, snapshots et écran en direct.",
           "category": "Système"
         },
         "de": {
+          "name": "Virtuelle Maschinen",
           "description": "Virtuelle Maschinen mit Windows 10, Windows 11 und Linux über QEMU/KVM: fertige Profile, UEFI, Secure Boot, TPM 2.0, Snapshots und Live-Bild.",
           "category": "System"
         },
         "ru": {
+          "name": "Виртуальные машины",
           "description": "Виртуальные машины Windows 10, Windows 11 и Linux на QEMU/KVM: готовые профили, UEFI, Secure Boot, TPM 2.0, снимки и экран в реальном времени.",
           "category": "Система"
         }
@@ -565,11 +647,11 @@
     },
     {
       "id": "arasaka-relic",
-      "name": "Arasaka Relic",
-      "description": "Backups com fotos diárias num HD externo ou pasta: só o que mudou ocupa espaço novo. Salva a chave do Holo e os dados dos apps Arasaka, restaura o que você precisar e pode rodar todo dia sozinho.",
+      "name": "Backup",
+      "description": "Backups com fotos diárias num HD externo ou pasta: só o que mudou ocupa espaço novo. Salva a chave do Salas e os dados dos apps da Central, restaura o que você precisar e pode rodar todo dia sozinho.",
       "category": "Sistema",
       "icon": "icons/arasaka-relic.svg",
-      "accent": "#e3121f",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaRelic",
@@ -617,58 +699,69 @@
       },
       "t": {
         "en": {
-          "description": "Daily snapshot backups to an external drive or folder: only what changed takes new space. Saves the Holo key and Arasaka app data, restores what you need and can run every day on its own.",
+          "name": "Backup",
+          "description": "Daily snapshot backups to an external drive or folder: only what changed takes new space. Saves the Rooms key and Central app data, restores what you need and can run every day on its own.",
           "category": "System"
         },
         "es": {
-          "description": "Copias de seguridad diarias en un disco externo o carpeta: solo lo que cambió ocupa espacio nuevo. Guarda la clave de Holo y los datos de las apps Arasaka, restaura lo que necesites y puede ejecutarse solo cada día.",
+          "name": "Copias de seguridad",
+          "description": "Copias de seguridad diarias en un disco externo o carpeta: solo lo que cambió ocupa espacio nuevo. Guarda la clave de Salas y los datos de las apps de la Central, restaura lo que necesites y puede ejecutarse solo cada día.",
           "category": "Sistema"
         },
         "th": {
-          "description": "สำรองข้อมูลแบบสแนปช็อตรายวันลงไดรฟ์ภายนอกหรือโฟลเดอร์ ใช้พื้นที่เพิ่มเฉพาะส่วนที่เปลี่ยน บันทึกคีย์ Holo และข้อมูลแอป Arasaka กู้คืนสิ่งที่ต้องการ และตั้งให้ทำงานเองทุกวันได้",
+          "name": "สำรองข้อมูล",
+          "description": "สำรองข้อมูลแบบสแนปช็อตรายวันลงไดรฟ์ภายนอกหรือโฟลเดอร์ ใช้พื้นที่เพิ่มเฉพาะส่วนที่เปลี่ยน บันทึกคีย์ ห้องแชต และข้อมูลแอป Central กู้คืนสิ่งที่ต้องการ และตั้งให้ทำงานเองทุกวันได้",
           "category": "ระบบ"
         },
         "zh": {
-          "description": "每日快照备份到外置硬盘或文件夹：只有改动的部分占用新空间。保存 Holo 密钥和 Arasaka 应用数据，按需恢复，还能每天自动运行。",
+          "name": "备份",
+          "description": "每日快照备份到外置硬盘或文件夹：只有改动的部分占用新空间。保存 聊天室 密钥和 Central 应用数据，按需恢复，还能每天自动运行。",
           "category": "系统"
         },
         "ja": {
-          "description": "外付けドライブやフォルダーへの毎日のスナップショットバックアップ。変更分だけが容量を使います。Holo の鍵や Arasaka アプリのデータを保存し、必要なものを復元でき、毎日自動で実行できます。",
+          "name": "バックアップ",
+          "description": "外付けドライブやフォルダーへの毎日のスナップショットバックアップ。変更分だけが容量を使います。ルーム の鍵や Central アプリのデータを保存し、必要なものを復元でき、毎日自動で実行できます。",
           "category": "システム"
         },
         "ko": {
-          "description": "외장 드라이브나 폴더에 매일 스냅샷 백업: 바뀐 부분만 새 공간을 씁니다. Holo 키와 Arasaka 앱 데이터를 저장하고, 필요한 것을 복원하며, 매일 자동으로 실행할 수 있습니다.",
+          "name": "백업",
+          "description": "외장 드라이브나 폴더에 매일 스냅샷 백업: 바뀐 부분만 새 공간을 씁니다. 채팅방 키와 Central 앱 데이터를 저장하고, 필요한 것을 복원하며, 매일 자동으로 실행할 수 있습니다.",
           "category": "시스템"
         },
         "id": {
-          "description": "Cadangan snapshot harian ke drive eksternal atau folder: hanya yang berubah memakai ruang baru. Menyimpan kunci Holo dan data aplikasi Arasaka, memulihkan yang Anda perlukan, dan bisa berjalan sendiri setiap hari.",
+          "name": "Cadangan",
+          "description": "Cadangan snapshot harian ke drive eksternal atau folder: hanya yang berubah memakai ruang baru. Menyimpan kunci Ruang dan data aplikasi Central, memulihkan yang Anda perlukan, dan bisa berjalan sendiri setiap hari.",
           "category": "Sistem"
         },
         "vi": {
-          "description": "Sao lưu dạng ảnh chụp hằng ngày vào ổ ngoài hoặc thư mục: chỉ phần thay đổi mới tốn thêm dung lượng. Lưu khóa Holo và dữ liệu ứng dụng Arasaka, khôi phục thứ bạn cần và có thể tự chạy mỗi ngày.",
+          "name": "Sao lưu",
+          "description": "Sao lưu dạng ảnh chụp hằng ngày vào ổ ngoài hoặc thư mục: chỉ phần thay đổi mới tốn thêm dung lượng. Lưu khóa Phòng chat và dữ liệu ứng dụng Central, khôi phục thứ bạn cần và có thể tự chạy mỗi ngày.",
           "category": "Hệ thống"
         },
         "fr": {
-          "description": "Sauvegardes quotidiennes en instantanés sur un disque externe ou un dossier : seul ce qui a changé prend de la place. Sauvegarde la clé Holo et les données des apps Arasaka, restaure ce dont vous avez besoin et peut tourner seule chaque jour.",
+          "name": "Sauvegarde",
+          "description": "Sauvegardes quotidiennes en instantanés sur un disque externe ou un dossier : seul ce qui a changé prend de la place. Sauvegarde la clé Salons et les données des apps de la Central, restaure ce dont vous avez besoin et peut tourner seule chaque jour.",
           "category": "Système"
         },
         "de": {
-          "description": "Tägliche Snapshot-Backups auf eine externe Festplatte oder einen Ordner: Nur Geändertes belegt neuen Platz. Sichert den Holo-Schlüssel und die Daten der Arasaka-Apps, stellt Benötigtes wieder her und läuft auf Wunsch täglich von selbst.",
+          "name": "Backup",
+          "description": "Tägliche Snapshot-Backups auf eine externe Festplatte oder einen Ordner: Nur Geändertes belegt neuen Platz. Sichert den Räume-Schlüssel und die Daten der Central-Apps, stellt Benötigtes wieder her und läuft auf Wunsch täglich von selbst.",
           "category": "System"
         },
         "ru": {
-          "description": "Ежедневные резервные копии-снимки на внешний диск или в папку: новое место занимает только изменённое. Сохраняет ключ Holo и данные приложений Arasaka, восстанавливает нужное и может запускаться сам каждый день.",
+          "name": "Резервные копии",
+          "description": "Ежедневные резервные копии-снимки на внешний диск или в папку: новое место занимает только изменённое. Сохраняет ключ Комнаты и данные приложений Central, восстанавливает нужное и может запускаться сам каждый день.",
           "category": "Система"
         }
       }
     },
     {
       "id": "arasaka-cyberdeck",
-      "name": "Arasaka Cyberdeck",
-      "description": "Lançador rápido: aperte Ctrl+Alt+Espaço e abra apps, jogos da Steam, VMs do Blackwall, módulos da Central, pastas e ações do sistema, ou faça uma conta.",
+      "name": "Lançador",
+      "description": "Lançador rápido: aperte Ctrl+Alt+Espaço e abra apps, jogos da Steam, VMs do Máquinas virtuais, módulos da Central, pastas e ações do sistema, ou faça uma conta.",
       "category": "Produtividade",
       "icon": "icons/arasaka-cyberdeck.svg",
-      "accent": "#e3121f",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaCyberdeck",
@@ -716,58 +809,69 @@
       },
       "t": {
         "en": {
-          "description": "Quick launcher: press Ctrl+Alt+Space and open apps, Steam games, Blackwall VMs, Central modules, folders and system actions, or do a quick calculation.",
+          "name": "Launcher",
+          "description": "Quick launcher: press Ctrl+Alt+Space and open apps, Steam games, Virtual Machines VMs, Central modules, folders and system actions, or do a quick calculation.",
           "category": "Productivity"
         },
         "es": {
-          "description": "Lanzador rápido: pulsa Ctrl+Alt+Espacio y abre apps, juegos de Steam, VMs de Blackwall, módulos de la Central, carpetas y acciones del sistema, o haz una cuenta.",
+          "name": "Lanzador",
+          "description": "Lanzador rápido: pulsa Ctrl+Alt+Espacio y abre apps, juegos de Steam, VMs de Máquinas virtuales, módulos de la Central, carpetas y acciones del sistema, o haz una cuenta.",
           "category": "Productividad"
         },
         "th": {
-          "description": "ตัวเปิดด่วน: กด Ctrl+Alt+Space แล้วเปิดแอป เกม Steam VM ของ Blackwall โมดูลของ Central โฟลเดอร์ และคำสั่งระบบ หรือคิดเลข",
+          "name": "ตัวเปิดแอป",
+          "description": "ตัวเปิดด่วน: กด Ctrl+Alt+Space แล้วเปิดแอป เกม Steam VM ของ เครื่องเสมือน โมดูลของ Central โฟลเดอร์ และคำสั่งระบบ หรือคิดเลข",
           "category": "ประสิทธิภาพ"
         },
         "zh": {
-          "description": "快速启动器：按 Ctrl+Alt+空格，打开应用、Steam 游戏、Blackwall 虚拟机、Central 模块、文件夹和系统操作，或者算一笔账。",
+          "name": "启动器",
+          "description": "快速启动器：按 Ctrl+Alt+空格，打开应用、Steam 游戏、虚拟机 虚拟机、Central 模块、文件夹和系统操作，或者算一笔账。",
           "category": "效率"
         },
         "ja": {
-          "description": "クイックランチャー：Ctrl+Alt+Space を押して、アプリ、Steam のゲーム、Blackwall の VM、Central のモジュール、フォルダー、システム操作を開いたり、計算したりできます。",
+          "name": "ランチャー",
+          "description": "クイックランチャー：Ctrl+Alt+Space を押して、アプリ、Steam のゲーム、仮想マシン の VM、Central のモジュール、フォルダー、システム操作を開いたり、計算したりできます。",
           "category": "生産性"
         },
         "ko": {
-          "description": "빠른 실행기: Ctrl+Alt+Space를 눌러 앱, Steam 게임, Blackwall VM, Central 모듈, 폴더, 시스템 작업을 열거나 계산을 하세요.",
+          "name": "런처",
+          "description": "빠른 실행기: Ctrl+Alt+Space를 눌러 앱, Steam 게임, 가상 머신 VM, Central 모듈, 폴더, 시스템 작업을 열거나 계산을 하세요.",
           "category": "생산성"
         },
         "id": {
-          "description": "Peluncur cepat: tekan Ctrl+Alt+Spasi lalu buka aplikasi, game Steam, VM Blackwall, modul Central, folder, dan aksi sistem, atau berhitung.",
+          "name": "Peluncur",
+          "description": "Peluncur cepat: tekan Ctrl+Alt+Spasi lalu buka aplikasi, game Steam, VM Mesin virtual, modul Central, folder, dan aksi sistem, atau berhitung.",
           "category": "Produktivitas"
         },
         "vi": {
-          "description": "Trình khởi chạy nhanh: nhấn Ctrl+Alt+Space để mở ứng dụng, game Steam, máy ảo Blackwall, mô-đun Central, thư mục và thao tác hệ thống, hoặc tính nhanh.",
+          "name": "Trình khởi chạy",
+          "description": "Trình khởi chạy nhanh: nhấn Ctrl+Alt+Space để mở ứng dụng, game Steam, máy ảo Máy ảo, mô-đun Central, thư mục và thao tác hệ thống, hoặc tính nhanh.",
           "category": "Năng suất"
         },
         "fr": {
-          "description": "Lanceur rapide : appuyez sur Ctrl+Alt+Espace et ouvrez apps, jeux Steam, VM Blackwall, modules de la Central, dossiers et actions système, ou faites un calcul.",
+          "name": "Lanceur",
+          "description": "Lanceur rapide : appuyez sur Ctrl+Alt+Espace et ouvrez apps, jeux Steam, VM Machines virtuelles, modules de la Central, dossiers et actions système, ou faites un calcul.",
           "category": "Productivité"
         },
         "de": {
-          "description": "Schnellstarter: Strg+Alt+Leertaste drücken und Apps, Steam-Spiele, Blackwall-VMs, Central-Module, Ordner und Systemaktionen öffnen oder schnell rechnen.",
+          "name": "Starter",
+          "description": "Schnellstarter: Strg+Alt+Leertaste drücken und Apps, Steam-Spiele, Virtuelle Maschinen-VMs, Central-Module, Ordner und Systemaktionen öffnen oder schnell rechnen.",
           "category": "Produktivität"
         },
         "ru": {
-          "description": "Быстрый запуск: нажмите Ctrl+Alt+Пробел и открывайте приложения, игры Steam, ВМ Blackwall, модули Central, папки и системные действия или считайте.",
+          "name": "Лаунчер",
+          "description": "Быстрый запуск: нажмите Ctrl+Alt+Пробел и открывайте приложения, игры Steam, ВМ Виртуальные машины, модули Central, папки и системные действия или считайте.",
           "category": "Продуктивность"
         }
       }
     },
     {
       "id": "arasaka-ripperdoc",
-      "name": "Arasaka Ripperdoc",
+      "name": "Manutenção",
       "description": "Manutenção do Linux: driver de vídeo (NVIDIA pelo .run ou pacote do Ubuntu, DKMS para todos os kernels), atualizações do apt, Flatpak, Snap e firmware, limpeza segura e o que abre com a sessão. Mostra cada comando antes de rodar.",
       "category": "Sistema",
       "icon": "icons/arasaka-ripperdoc.svg",
-      "accent": "#e3121f",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaRipperdoc",
@@ -795,60 +899,83 @@
         "versionFile": "arasaka_ripperdoc/core.py",
         "versionPattern": "VERSION = \"([^\"]+)\""
       },
+      "deprecated": "Só serve no Linux e não recebe mais versões. Continua funcionando para quem já tem.",
       "t": {
         "en": {
+          "name": "Maintenance",
           "description": "Linux maintenance: video driver (NVIDIA .run or Ubuntu package, DKMS for every kernel), updates for apt, Flatpak, Snap and firmware, safe cleanup and startup apps. Shows every command before running it.",
-          "category": "System"
+          "category": "System",
+          "deprecated": "Only useful on Linux and no longer gets new versions. It keeps working if you already have it."
         },
         "es": {
+          "name": "Mantenimiento",
           "description": "Mantenimiento de Linux: driver de video (NVIDIA .run o paquete de Ubuntu, DKMS para cada kernel), actualizaciones de apt, Flatpak, Snap y firmware, limpieza segura y programas de inicio. Muestra cada comando antes de ejecutarlo.",
-          "category": "Sistema"
+          "category": "Sistema",
+          "deprecated": "Solo sirve en Linux y ya no recibe versiones. Sigue funcionando para quien ya lo tiene."
         },
         "th": {
+          "name": "บำรุงรักษา",
           "description": "ดูแล Linux: ไดรเวอร์การ์ดจอ (NVIDIA แบบ .run หรือแพ็กเกจ Ubuntu, DKMS ทุกเคอร์เนล) อัปเดต apt, Flatpak, Snap และเฟิร์มแวร์ ล้างข้อมูลอย่างปลอดภัย และโปรแกรมเริ่มต้น แสดงทุกคำสั่งก่อนรัน",
-          "category": "ระบบ"
+          "category": "ระบบ",
+          "deprecated": "ใช้ได้เฉพาะบน Linux และไม่มีเวอร์ชันใหม่อีก ผู้ที่มีอยู่ใช้ต่อได้"
         },
         "zh": {
+          "name": "维护",
           "description": "Linux 维护：显卡驱动（NVIDIA .run 或 Ubuntu 软件包，为每个内核编译 DKMS）、apt/Flatpak/Snap/固件更新、安全清理和开机启动项。运行前会显示每条命令。",
-          "category": "系统"
+          "category": "系统",
+          "deprecated": "仅适用于 Linux，且不再发布新版本。已安装的用户可以继续使用。"
         },
         "ja": {
+          "name": "メンテナンス",
           "description": "Linux のメンテナンス：ビデオドライバー（NVIDIA の .run か Ubuntu のパッケージ、全カーネルの DKMS）、apt・Flatpak・Snap・ファームウェアの更新、安全なクリーンアップ、自動起動。実行前にすべてのコマンドを表示します。",
-          "category": "システム"
+          "category": "システム",
+          "deprecated": "Linux 専用で、新しいバージョンは出ません。インストール済みの場合は引き続き動きます。"
         },
         "ko": {
+          "name": "유지 관리",
           "description": "Linux 관리: 그래픽 드라이버(NVIDIA .run 또는 Ubuntu 패키지, 모든 커널의 DKMS), apt·Flatpak·Snap·펌웨어 업데이트, 안전한 정리, 시작 프로그램. 실행 전에 모든 명령을 보여 줍니다.",
-          "category": "시스템"
+          "category": "시스템",
+          "deprecated": "Linux에서만 쓸 수 있으며 새 버전은 나오지 않습니다. 이미 설치했다면 계속 작동합니다."
         },
         "id": {
+          "name": "Perawatan",
           "description": "Perawatan Linux: driver video (NVIDIA .run atau paket Ubuntu, DKMS untuk setiap kernel), pembaruan apt, Flatpak, Snap, dan firmware, pembersihan aman, dan aplikasi startup. Menampilkan setiap perintah sebelum dijalankan.",
-          "category": "Sistem"
+          "category": "Sistem",
+          "deprecated": "Hanya berguna di Linux dan tidak ada lagi versi baru. Tetap berfungsi bagi yang sudah punya."
         },
         "vi": {
+          "name": "Bảo trì",
           "description": "Bảo trì Linux: driver card đồ họa (NVIDIA .run hoặc gói Ubuntu, DKMS cho mọi kernel), cập nhật apt, Flatpak, Snap và firmware, dọn dẹp an toàn và ứng dụng khởi động. Hiện mọi lệnh trước khi chạy.",
-          "category": "Hệ thống"
+          "category": "Hệ thống",
+          "deprecated": "Chỉ dùng được trên Linux và sẽ không có phiên bản mới. Ai đã cài vẫn dùng được."
         },
         "fr": {
+          "name": "Maintenance",
           "description": "Maintenance de Linux : pilote graphique (NVIDIA .run ou paquet Ubuntu, DKMS pour chaque noyau), mises à jour apt, Flatpak, Snap et firmware, nettoyage sûr et programmes au démarrage. Montre chaque commande avant de l'exécuter.",
-          "category": "Système"
+          "category": "Système",
+          "deprecated": "Il ne sert que sous Linux et ne reçoit plus de versions. Il continue de fonctionner si vous l'avez déjà."
         },
         "de": {
+          "name": "Wartung",
           "description": "Linux-Wartung: Grafiktreiber (NVIDIA-.run oder Ubuntu-Paket, DKMS für jeden Kernel), Updates für apt, Flatpak, Snap und Firmware, sicheres Aufräumen und Autostart. Zeigt jeden Befehl vor dem Ausführen.",
-          "category": "System"
+          "category": "System",
+          "deprecated": "Nur unter Linux nützlich, neue Versionen gibt es nicht mehr. Wer es schon hat, kann es weiter nutzen."
         },
         "ru": {
+          "name": "Обслуживание",
           "description": "Обслуживание Linux: видеодрайвер (NVIDIA .run или пакет Ubuntu, DKMS для каждого ядра), обновления apt, Flatpak, Snap и прошивок, безопасная очистка и автозапуск. Показывает каждую команду перед запуском.",
-          "category": "Система"
+          "category": "Система",
+          "deprecated": "Работает только в Linux, новых версий больше не будет. Если программа уже установлена, она продолжит работать."
         }
       }
     },
     {
       "id": "arasaka-shard",
-      "name": "Arasaka Shard",
+      "name": "Senhas",
       "description": "Cofre de senhas cifrado no seu PC com uma senha mestra: logins, notas, chaves, códigos do autenticador (2FA), gerador de senhas, aviso de senhas fracas ou repetidas e importação do navegador.",
       "category": "Segurança",
       "icon": "icons/arasaka-shard.svg",
-      "accent": "#e3121f",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaShard",
@@ -896,46 +1023,57 @@
       },
       "t": {
         "en": {
+          "name": "Passwords",
           "description": "Password vault encrypted on your PC with a master password: logins, notes, keys, authenticator (2FA) codes, password generator, weak or reused password warnings and browser import.",
           "category": "Security"
         },
         "es": {
+          "name": "Contraseñas",
           "description": "Bóveda de contraseñas cifrada en tu PC con una contraseña maestra: inicios de sesión, notas, claves, códigos del autenticador (2FA), generador, aviso de contraseñas débiles o repetidas e importación del navegador.",
           "category": "Seguridad"
         },
         "th": {
+          "name": "รหัสผ่าน",
           "description": "ตู้เก็บรหัสผ่านที่เข้ารหัสในพีซีด้วยรหัสผ่านหลัก: บัญชี โน้ต คีย์ รหัสยืนยันสองขั้น (2FA) ตัวสร้างรหัสผ่าน เตือนรหัสผ่านอ่อนหรือซ้ำ และนำเข้าจากเบราว์เซอร์",
           "category": "ความปลอดภัย"
         },
         "zh": {
+          "name": "密码",
           "description": "在你电脑上用主密码加密的密码库：登录信息、笔记、密钥、验证器（2FA）代码、密码生成器、弱密码或重复密码提醒，以及从浏览器导入。",
           "category": "安全"
         },
         "ja": {
+          "name": "パスワード",
           "description": "マスターパスワードで PC 内に暗号化するパスワード保管庫：ログイン、メモ、鍵、認証アプリ（2FA）のコード、パスワード生成、弱い・使い回しのパスワード警告、ブラウザーからの取り込み。",
           "category": "セキュリティ"
         },
         "ko": {
+          "name": "비밀번호",
           "description": "마스터 비밀번호로 PC에 암호화되는 비밀번호 금고: 로그인, 메모, 키, 인증기(2FA) 코드, 비밀번호 생성기, 약하거나 중복된 비밀번호 경고, 브라우저에서 가져오기.",
           "category": "보안"
         },
         "id": {
+          "name": "Kata sandi",
           "description": "Brankas kata sandi terenkripsi di PC dengan kata sandi utama: login, catatan, kunci, kode autentikator (2FA), pembuat kata sandi, peringatan kata sandi lemah atau berulang, dan impor dari peramban.",
           "category": "Keamanan"
         },
         "vi": {
+          "name": "Mật khẩu",
           "description": "Kho mật khẩu mã hóa trên máy bằng mật khẩu chính: đăng nhập, ghi chú, khóa, mã xác thực (2FA), trình tạo mật khẩu, cảnh báo mật khẩu yếu hoặc trùng và nhập từ trình duyệt.",
           "category": "Bảo mật"
         },
         "fr": {
+          "name": "Mots de passe",
           "description": "Coffre de mots de passe chiffré sur votre PC avec un mot de passe maître : identifiants, notes, clés, codes d'authentification (2FA), générateur, alerte de mots de passe faibles ou réutilisés et import du navigateur.",
           "category": "Sécurité"
         },
         "de": {
+          "name": "Passwörter",
           "description": "Passwort-Tresor, auf deinem PC mit einem Master-Passwort verschlüsselt: Logins, Notizen, Schlüssel, Authenticator-Codes (2FA), Passwortgenerator, Warnung bei schwachen oder doppelten Passwörtern und Import aus dem Browser.",
           "category": "Sicherheit"
         },
         "ru": {
+          "name": "Пароли",
           "description": "Хранилище паролей, зашифрованное на вашем ПК мастер-паролем: логины, заметки, ключи, коды аутентификатора (2FA), генератор паролей, предупреждения о слабых и повторяющихся паролях и импорт из браузера.",
           "category": "Безопасность"
         }
@@ -943,11 +1081,11 @@
     },
     {
       "id": "arasaka-uplink",
-      "name": "Arasaka Uplink",
+      "name": "Transferência",
       "description": "Arquivos e textos entre o PC e o celular pela rede de casa: o celular lê um QR code e abre uma página, sem instalar app e sem nuvem. Cada aparelho novo precisa ser aceito no PC.",
       "category": "Comunicação",
       "icon": "icons/arasaka-uplink.svg",
-      "accent": "#e3121f",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaUplink",
@@ -995,46 +1133,57 @@
       },
       "t": {
         "en": {
+          "name": "Transfer",
           "description": "Files and text between your PC and phone over your home network: the phone scans a QR code and opens a page, no app to install and no cloud. Each new device must be accepted on the PC.",
           "category": "Communication"
         },
         "es": {
+          "name": "Transferencia",
           "description": "Archivos y textos entre el PC y el móvil por la red de casa: el móvil lee un código QR y abre una página, sin instalar apps ni nube. Cada aparato nuevo debe aceptarse en el PC.",
           "category": "Comunicación"
         },
         "th": {
+          "name": "โอนไฟล์",
           "description": "ส่งไฟล์และข้อความระหว่างพีซีกับมือถือผ่านเครือข่ายในบ้าน มือถือสแกน QR แล้วเปิดหน้าเว็บ ไม่ต้องติดตั้งแอปและไม่ใช้คลาวด์ อุปกรณ์ใหม่ต้องได้รับอนุญาตบนพีซี",
           "category": "การสื่อสาร"
         },
         "zh": {
+          "name": "传输",
           "description": "通过家庭网络在电脑和手机之间传文件和文字：手机扫二维码打开网页，无需安装应用，也不用云。每台新设备都需要在电脑上同意。",
           "category": "通讯"
         },
         "ja": {
+          "name": "転送",
           "description": "家のネットワークで PC とスマホの間でファイルとテキストをやり取り：スマホで QR コードを読んでページを開くだけ。アプリもクラウドも不要。新しい端末は PC で許可が必要です。",
           "category": "コミュニケーション"
         },
         "ko": {
+          "name": "전송",
           "description": "집 네트워크로 PC와 휴대폰 사이에 파일과 텍스트 전송: 휴대폰으로 QR 코드를 찍어 페이지를 열면 끝, 앱 설치나 클라우드 없음. 새 기기는 PC에서 승인해야 합니다.",
           "category": "커뮤니케이션"
         },
         "id": {
+          "name": "Transfer",
           "description": "File dan teks antara PC dan ponsel lewat jaringan rumah: ponsel memindai kode QR dan membuka halaman, tanpa instal aplikasi dan tanpa cloud. Setiap perangkat baru harus disetujui di PC.",
           "category": "Komunikasi"
         },
         "vi": {
+          "name": "Truyền tệp",
           "description": "Gửi tệp và văn bản giữa máy tính và điện thoại qua mạng nhà: điện thoại quét mã QR và mở trang, không cần cài ứng dụng, không dùng đám mây. Thiết bị mới phải được chấp nhận trên máy tính.",
           "category": "Liên lạc"
         },
         "fr": {
+          "name": "Transfert",
           "description": "Fichiers et textes entre le PC et le téléphone par le réseau de la maison : le téléphone scanne un QR code et ouvre une page, sans app ni cloud. Chaque nouvel appareil doit être accepté sur le PC.",
           "category": "Communication"
         },
         "de": {
+          "name": "Übertragung",
           "description": "Dateien und Texte zwischen PC und Handy über das Heimnetz: Das Handy scannt einen QR-Code und öffnet eine Seite, ohne App und ohne Cloud. Jedes neue Gerät muss am PC bestätigt werden.",
           "category": "Kommunikation"
         },
         "ru": {
+          "name": "Передача",
           "description": "Файлы и тексты между ПК и телефоном по домашней сети: телефон сканирует QR-код и открывает страницу, без приложений и облака. Каждое новое устройство нужно разрешить на ПК.",
           "category": "Общение"
         }
@@ -1042,11 +1191,11 @@
     },
     {
       "id": "arasaka-gigs",
-      "name": "Arasaka Gigs",
+      "name": "Tarefas",
       "description": "Quadro de tarefas (A fazer, Fazendo, Feito) com as issues abertas de todos os seus repositórios do GitHub. Levar uma issue para Feito oferece fechar no GitHub; um gig novo pode virar issue.",
       "category": "Produtividade",
       "icon": "icons/arasaka-gigs.svg",
-      "accent": "#e3121f",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaGigs",
@@ -1094,46 +1243,57 @@
       },
       "t": {
         "en": {
+          "name": "Tasks",
           "description": "Task board (To do, Doing, Done) with the open issues from all your GitHub repositories. Moving an issue to Done offers to close it on GitHub; a new gig can become an issue.",
           "category": "Productivity"
         },
         "es": {
+          "name": "Tareas",
           "description": "Tablero de tareas (Por hacer, Haciendo, Hecho) con los issues abiertos de todos tus repositorios de GitHub. Mover un issue a Hecho ofrece cerrarlo en GitHub; una tarea nueva puede convertirse en issue.",
           "category": "Productividad"
         },
         "th": {
+          "name": "งาน",
           "description": "บอร์ดงาน (ต้องทำ กำลังทำ เสร็จ) พร้อม issue ที่เปิดอยู่จากทุกรีโพ GitHub ของคุณ ย้าย issue ไปเสร็จจะถามว่าปิดบน GitHub ไหม งานใหม่สร้างเป็น issue ได้",
           "category": "ประสิทธิภาพ"
         },
         "zh": {
+          "name": "任务",
           "description": "任务看板（待办、进行中、完成），包含你所有 GitHub 仓库中未关闭的 issue。把 issue 移到“完成”时可选择在 GitHub 上关闭；新任务也能直接建成 issue。",
           "category": "效率"
         },
         "ja": {
+          "name": "タスク",
           "description": "タスクボード（やること・作業中・完了）に、すべての GitHub リポジトリの未解決 issue を表示。issue を完了に移すと GitHub で閉じるか確認し、新しいタスクを issue にもできます。",
           "category": "生産性"
         },
         "ko": {
+          "name": "할 일",
           "description": "작업 보드(할 일, 진행 중, 완료)에 모든 GitHub 저장소의 열린 이슈를 모읍니다. 이슈를 완료로 옮기면 GitHub에서 닫을지 묻고, 새 작업을 이슈로 만들 수 있습니다.",
           "category": "생산성"
         },
         "id": {
+          "name": "Tugas",
           "description": "Papan tugas (Akan dikerjakan, Dikerjakan, Selesai) dengan issue terbuka dari semua repositori GitHub Anda. Memindahkan issue ke Selesai menawarkan menutupnya di GitHub; tugas baru bisa jadi issue.",
           "category": "Produktivitas"
         },
         "vi": {
+          "name": "Công việc",
           "description": "Bảng công việc (Cần làm, Đang làm, Xong) với các issue đang mở từ mọi kho GitHub của bạn. Chuyển issue sang Xong sẽ hỏi có đóng trên GitHub không; việc mới có thể tạo thành issue.",
           "category": "Năng suất"
         },
         "fr": {
+          "name": "Tâches",
           "description": "Tableau de tâches (À faire, En cours, Terminé) avec les tickets ouverts de tous vos dépôts GitHub. Passer un ticket en Terminé propose de le fermer sur GitHub ; une nouvelle tâche peut devenir un ticket.",
           "category": "Productivité"
         },
         "de": {
+          "name": "Aufgaben",
           "description": "Aufgabenboard (Zu tun, In Arbeit, Erledigt) mit den offenen Issues aller deiner GitHub-Repositories. Ein Issue nach Erledigt zu ziehen bietet an, es auf GitHub zu schließen; eine neue Aufgabe kann ein Issue werden.",
           "category": "Produktivität"
         },
         "ru": {
+          "name": "Задачи",
           "description": "Доска задач (Сделать, В работе, Готово) с открытыми issue из всех ваших репозиториев GitHub. При переносе issue в «Готово» предлагается закрыть его на GitHub; новую задачу можно сделать issue.",
           "category": "Продуктивность"
         }
@@ -1141,11 +1301,11 @@
     },
     {
       "id": "arasaka-techie",
-      "name": "Arasaka Techie",
+      "name": "Montagem de PC",
       "description": "Simulador de montagem de PC, do PC antigo e dos kits Xeon X99 ao topo de linha: escolha passo a passo só com peças compatíveis, FPS esperado e gargalo em jogos populares, airflow do gabinete com temperaturas, fonte recomendada, upgrade com as trocas obrigatórias e preços com histórico e a loja mais barata. É estimativa.",
       "category": "Hardware",
       "icon": "icons/arasaka-techie.svg",
-      "accent": "#e3121f",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaTechie",
@@ -1193,46 +1353,57 @@
       },
       "t": {
         "en": {
+          "name": "PC Builder",
           "description": "PC build simulator, from old PCs and Xeon X99 kits to high end: step-by-step picking with only compatible parts, expected FPS and bottleneck in popular games, case airflow with temperatures, recommended power supply, upgrades with the swaps they force, and prices with history and the cheapest store. It is an estimate.",
           "category": "Hardware"
         },
         "es": {
+          "name": "Montaje de PC",
           "description": "Simulador de armado de PC, desde PCs antiguas y kits Xeon X99 hasta la gama alta: elección paso a paso solo con piezas compatibles, FPS esperados y cuello de botella en juegos populares, flujo de aire con temperaturas, fuente recomendada, mejoras con los cambios que obligan y precios con historial y la tienda más barata. Es una estimación.",
           "category": "Hardware"
         },
         "th": {
+          "name": "ประกอบคอม",
           "description": "จำลองการประกอบพีซี: เลือกชิ้นส่วนแล้วดู FPS ที่คาดว่าจะได้ในเกมยอดนิยมและคอขวด การไหลของอากาศในเคสพร้อมแรงดันและอุณหภูมิ พาวเวอร์ซัพพลายที่แนะนำ และการอัปเกรดได้ผลแค่ไหนพร้อมชิ้นที่ต้องเปลี่ยนตาม เป็นค่าประมาณ",
           "category": "ฮาร์ดแวร์"
         },
         "zh": {
+          "name": "装机",
           "description": "电脑装机模拟器：选择配件，查看热门游戏的预计帧数和瓶颈、机箱风道（正负压和温度）、推荐电源，以及升级能带来多少提升和必须一起更换的配件。结果为估算。",
           "category": "硬件"
         },
         "ja": {
+          "name": "PC 自作",
           "description": "PC 自作シミュレーター：パーツを選ぶと、人気ゲームの予想 FPS とボトルネック、ケースのエアフロー（正圧・負圧と温度）、推奨電源、アップグレードの効果と一緒に交換が必要なパーツがわかります。数値は推定です。",
           "category": "ハードウェア"
         },
         "ko": {
+          "name": "PC 조립",
           "description": "PC 조립 시뮬레이터: 부품을 고르면 인기 게임의 예상 FPS와 병목, 케이스 에어플로(정압·부압과 온도), 권장 파워, 업그레이드 효과와 함께 바꿔야 하는 부품을 보여 줍니다. 추정치입니다.",
           "category": "하드웨어"
         },
         "id": {
+          "name": "Rakit PC",
           "description": "Simulator rakit PC: pilih komponen dan lihat perkiraan FPS di game populer serta bottleneck, aliran udara casing dengan tekanan dan suhu, PSU yang disarankan, dan seberapa besar hasil upgrade beserta komponen yang wajib ikut diganti. Ini perkiraan.",
           "category": "Perangkat keras"
         },
         "vi": {
+          "name": "Lắp ráp PC",
           "description": "Mô phỏng lắp ráp PC: chọn linh kiện và xem FPS dự kiến trong các game phổ biến cùng điểm nghẽn, luồng gió của vỏ máy với áp suất và nhiệt độ, nguồn được khuyên dùng và mức tăng khi nâng cấp kèm các linh kiện bắt buộc phải thay. Đây là ước tính.",
           "category": "Phần cứng"
         },
         "fr": {
+          "name": "Montage PC",
           "description": "Simulateur de montage de PC : choisissez les pièces et voyez les FPS attendus dans des jeux populaires et le goulot d'étranglement, le flux d'air du boîtier avec pression et températures, l'alimentation conseillée et le gain d'une mise à niveau, avec les changements qu'elle impose. C'est une estimation.",
           "category": "Matériel"
         },
         "de": {
+          "name": "PC-Bau",
           "description": "PC-Bau-Simulator: Teile wählen und erwartete FPS in beliebten Spielen samt Flaschenhals sehen, den Airflow im Gehäuse mit Druck und Temperaturen, das empfohlene Netzteil und was ein Upgrade bringt, inklusive der nötigen Folgetausche. Es ist eine Schätzung.",
           "category": "Hardware"
         },
         "ru": {
+          "name": "Сборка ПК",
           "description": "Симулятор сборки ПК: выберите комплектующие и смотрите ожидаемый FPS в популярных играх и узкое место, воздушный поток в корпусе с давлением и температурами, рекомендуемый блок питания и прирост от апгрейда с обязательными заменами. Это оценка.",
           "category": "Железо"
         }
@@ -1242,11 +1413,11 @@
   "modules": [
     {
       "id": "macro",
-      "name": "Arasaka Sandevistan",
+      "name": "Macros",
       "description": "Macros de teclado e mouse, gravador, autoclicker e analisador anti-macro para testar seus jogos. Roda dentro da Central (120 KB em vez de um app de 146 MB).",
       "category": "Jogos",
       "icon": "icons/macro.png",
-      "accent": "#ff0000",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaSandevistan",
@@ -1254,47 +1425,58 @@
       },
       "t": {
         "en": {
+          "name": "Macros",
           "description": "Keyboard and mouse macros, recorder, autoclicker and an anti-macro analyzer to test your games."
         },
         "es": {
+          "name": "Macros",
           "description": "Macros de teclado y ratón, grabador, autoclicker y analizador anti-macro para probar tus juegos."
         },
         "th": {
+          "name": "มาโคร",
           "description": "มาโครคีย์บอร์ดและเมาส์ ตัวบันทึก ออโต้คลิก และตัววิเคราะห์ป้องกันมาโครสำหรับทดสอบเกมของคุณ"
         },
         "zh": {
+          "name": "宏",
           "description": "键盘和鼠标宏、录制器、连点器，以及用于测试游戏的反宏分析器。"
         },
         "ja": {
+          "name": "マクロ",
           "description": "キーボードとマウスのマクロ、レコーダー、オートクリッカー、ゲームをテストするアンチマクロ分析。"
         },
         "ko": {
+          "name": "매크로",
           "description": "키보드·마우스 매크로, 녹화기, 오토클리커, 게임 테스트용 매크로 탐지 분석기."
         },
         "id": {
+          "name": "Makro",
           "description": "Makro keyboard dan mouse, perekam, autoclicker, dan penganalisis anti-makro untuk menguji game Anda."
         },
         "vi": {
+          "name": "Macro",
           "description": "Macro bàn phím và chuột, trình ghi, autoclicker và bộ phân tích chống macro để thử game của bạn."
         },
         "fr": {
+          "name": "Macros",
           "description": "Macros clavier et souris, enregistreur, autoclicker et analyseur anti-macro pour tester vos jeux."
         },
         "de": {
+          "name": "Makros",
           "description": "Tastatur- und Maus-Makros, Rekorder, Autoclicker und Anti-Makro-Analyse zum Testen deiner Spiele."
         },
         "ru": {
+          "name": "Макросы",
           "description": "Макросы клавиатуры и мыши, запись, автокликер и анализатор антимакросов для проверки ваших игр."
         }
       }
     },
     {
       "id": "llm-local",
-      "name": "Arasaka Mikoshi",
+      "name": "IA local",
       "description": "IA local no seu PC: chat com anexos, Codex, imagens e pergunta rápida. Roda dentro da Central (cerca de 1 MB em vez de um app de 147 MB). Precisa do Python 3.10+.",
       "category": "IA",
       "icon": "icons/llm-local.png",
-      "accent": "#ff0000",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaMikoshi",
@@ -1302,36 +1484,47 @@
       },
       "t": {
         "en": {
+          "name": "Local AI",
           "description": "Local AI on your PC: chat with attachments, Codex, images and quick questions. No account, nothing sent to the internet."
         },
         "es": {
+          "name": "IA local",
           "description": "IA local en tu PC: chat con adjuntos, Codex, imágenes y pregunta rápida. Sin cuenta y sin enviar nada a internet."
         },
         "th": {
+          "name": "AI ในเครื่อง",
           "description": "AI ในเครื่องของคุณ: แชตพร้อมไฟล์แนบ Codex สร้างรูปภาพ และถามแบบด่วน ไม่ต้องมีบัญชี ไม่ส่งข้อมูลออกอินเทอร์เน็ต"
         },
         "zh": {
+          "name": "本地 AI",
           "description": "在你的电脑上运行本地 AI：带附件的聊天、Codex、图片和快速提问。无需账号，数据不上网。"
         },
         "ja": {
+          "name": "ローカル AI",
           "description": "PC で動くローカル AI：添付ファイル付きチャット、Codex、画像生成、クイック質問。アカウント不要で、データはインターネットに送られません。"
         },
         "ko": {
+          "name": "로컬 AI",
           "description": "PC에서 돌아가는 로컬 AI: 첨부 파일 채팅, Codex, 이미지, 빠른 질문. 계정이 필요 없고 인터넷으로 아무것도 보내지 않습니다."
         },
         "id": {
+          "name": "AI lokal",
           "description": "AI lokal di PC Anda: chat dengan lampiran, Codex, gambar, dan tanya cepat. Tanpa akun, tidak ada yang dikirim ke internet."
         },
         "vi": {
+          "name": "AI cục bộ",
           "description": "AI chạy ngay trên máy bạn: trò chuyện kèm tệp, Codex, tạo ảnh và hỏi nhanh. Không cần tài khoản, không gửi gì lên mạng."
         },
         "fr": {
+          "name": "IA locale",
           "description": "IA locale sur votre PC : chat avec pièces jointes, Codex, images et question rapide. Sans compte, rien n'est envoyé sur Internet."
         },
         "de": {
+          "name": "Lokale KI",
           "description": "Lokale KI auf deinem PC: Chat mit Anhängen, Codex, Bilder und Schnellfrage. Ohne Konto, nichts geht ins Internet."
         },
         "ru": {
+          "name": "Локальный ИИ",
           "description": "Локальный ИИ на вашем ПК: чат с вложениями, Codex, изображения и быстрый вопрос. Без аккаунта, ничего не уходит в интернет."
         }
       },
@@ -1343,11 +1536,11 @@
     },
     {
       "id": "infohardware",
-      "name": "Arasaka Biomonitor",
+      "name": "Hardware",
       "description": "Informações do hardware, sensores e monitoramento em tempo real com overlay de FPS para jogos. Roda dentro da Central (4,5 MB em vez de um instalador de 63 MB).",
       "category": "Sistema",
       "icon": "icons/infohardware.png",
-      "accent": "#ff0000",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaBiomonitor",
@@ -1355,36 +1548,47 @@
       },
       "t": {
         "en": {
+          "name": "Hardware",
           "description": "Hardware details, sensors and real-time monitoring with an FPS overlay for games."
         },
         "es": {
+          "name": "Hardware",
           "description": "Información del hardware, sensores y monitoreo en tiempo real con overlay de FPS para juegos."
         },
         "th": {
+          "name": "ฮาร์ดแวร์",
           "description": "ข้อมูลฮาร์ดแวร์ เซ็นเซอร์ และการตรวจสอบแบบเรียลไทม์ พร้อมโอเวอร์เลย์ FPS สำหรับเกม"
         },
         "zh": {
+          "name": "硬件",
           "description": "硬件信息、传感器和实时监控，并提供游戏 FPS 叠加层。"
         },
         "ja": {
+          "name": "ハードウェア",
           "description": "ハードウェア情報、センサー、リアルタイム監視。ゲーム用の FPS オーバーレイ付き。"
         },
         "ko": {
+          "name": "하드웨어",
           "description": "하드웨어 정보, 센서, 실시간 모니터링과 게임용 FPS 오버레이."
         },
         "id": {
+          "name": "Perangkat keras",
           "description": "Info perangkat keras, sensor, dan pemantauan real-time dengan overlay FPS untuk game."
         },
         "vi": {
+          "name": "Phần cứng",
           "description": "Thông tin phần cứng, cảm biến và giám sát thời gian thực với lớp phủ FPS cho game."
         },
         "fr": {
+          "name": "Matériel",
           "description": "Infos matériel, capteurs et surveillance en temps réel avec overlay FPS pour les jeux."
         },
         "de": {
+          "name": "Hardware",
           "description": "Hardware-Infos, Sensoren und Echtzeit-Überwachung mit FPS-Overlay für Spiele."
         },
         "ru": {
+          "name": "Железо",
           "description": "Сведения о железе, датчики и мониторинг в реальном времени с FPS-оверлеем для игр."
         }
       },
@@ -1397,11 +1601,11 @@
     },
     {
       "id": "foto",
-      "name": "Arasaka Optics",
-      "description": "Editor de imagens completo: camadas, seleções, pincéis, texto, ajustes e filtros com prévia, recorte e exportação PNG, JPG e WebP. Mude o tamanho e gire arrastando as alças, reuse imagens do inventário com pastas e crie QR codes. A IA do Arasaka Mikoshi também edita por aqui. Roda dentro da Central (cerca de 250 KB).",
+      "name": "Imagens",
+      "description": "Editor de imagens completo: camadas, seleções, pincéis, texto, ajustes e filtros com prévia, recorte e exportação PNG, JPG e WebP. Mude o tamanho e gire arrastando as alças, reuse imagens do inventário com pastas e crie QR codes. A IA local também edita por aqui. Roda dentro da Central (cerca de 250 KB).",
       "category": "Criação",
       "icon": "https://raw.githubusercontent.com/Ruiso-Outside/ArasakaOptics/main/icons/foto.png",
-      "accent": "#ff0000",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaOptics",
@@ -1409,47 +1613,58 @@
       },
       "t": {
         "en": {
-          "description": "Full image editor: layers, selections, brushes, text, adjustments and filters with preview, crop and PNG, JPG and WebP export. Resize and rotate by dragging handles, reuse images from an inventory with folders and create QR codes. Arasaka Mikoshi's AI can edit here too."
+          "name": "Images",
+          "description": "Full image editor: layers, selections, brushes, text, adjustments and filters with preview, crop and PNG, JPG and WebP export. Resize and rotate by dragging handles, reuse images from an inventory with folders and create QR codes. local AI can edit here too."
         },
         "es": {
-          "description": "Editor de imágenes completo: capas, selecciones, pinceles, texto, ajustes y filtros con vista previa, recorte y exportación PNG, JPG y WebP. Cambia el tamaño y gira arrastrando los controles, reutiliza imágenes del inventario con carpetas y crea códigos QR. La IA de Arasaka Mikoshi también edita aquí."
+          "name": "Imágenes",
+          "description": "Editor de imágenes completo: capas, selecciones, pinceles, texto, ajustes y filtros con vista previa, recorte y exportación PNG, JPG y WebP. Cambia el tamaño y gira arrastrando los controles, reutiliza imágenes del inventario con carpetas y crea códigos QR. La IA local también edita aquí."
         },
         "th": {
-          "description": "โปรแกรมแต่งภาพครบชุด: เลเยอร์ การเลือก พู่กัน ข้อความ การปรับแต่งและฟิลเตอร์พร้อมพรีวิว ครอปภาพ และส่งออก PNG, JPG, WebP ปรับขนาดและหมุนด้วยการลากจุดจับ ใช้ภาพซ้ำจากคลังภาพที่จัดเป็นโฟลเดอร์ และสร้างคิวอาร์โค้ดได้ AI ของ Arasaka Mikoshi ก็แก้ไขภาพที่นี่ได้"
+          "name": "รูปภาพ",
+          "description": "โปรแกรมแต่งภาพครบชุด: เลเยอร์ การเลือก พู่กัน ข้อความ การปรับแต่งและฟิลเตอร์พร้อมพรีวิว ครอปภาพ และส่งออก PNG, JPG, WebP ปรับขนาดและหมุนด้วยการลากจุดจับ ใช้ภาพซ้ำจากคลังภาพที่จัดเป็นโฟลเดอร์ และสร้างคิวอาร์โค้ดได้ AI ในเครื่อง ก็แก้ไขภาพที่นี่ได้"
         },
         "zh": {
-          "description": "完整的图片编辑器：图层、选区、画笔、文字、调整和带预览的滤镜、裁剪，导出 PNG、JPG 和 WebP。拖动控制点即可调整大小和旋转，还能从带文件夹的素材库重复使用图片并生成二维码。Arasaka Mikoshi 的 AI 也能在这里编辑。"
+          "name": "图像",
+          "description": "完整的图片编辑器：图层、选区、画笔、文字、调整和带预览的滤镜、裁剪，导出 PNG、JPG 和 WebP。拖动控制点即可调整大小和旋转，还能从带文件夹的素材库重复使用图片并生成二维码。本地 AI 也能在这里编辑。"
         },
         "ja": {
-          "description": "本格的な画像エディター：レイヤー、選択範囲、ブラシ、テキスト、プレビュー付きの調整とフィルター、切り抜き、PNG・JPG・WebP 書き出し。ハンドルをドラッグしてサイズ変更や回転ができ、フォルダー付きのインベントリから画像を再利用したり、QRコードを作成したりできます。Arasaka Mikoshi の AI もここで編集できます。"
+          "name": "画像",
+          "description": "本格的な画像エディター：レイヤー、選択範囲、ブラシ、テキスト、プレビュー付きの調整とフィルター、切り抜き、PNG・JPG・WebP 書き出し。ハンドルをドラッグしてサイズ変更や回転ができ、フォルダー付きのインベントリから画像を再利用したり、QRコードを作成したりできます。ローカル AI もここで編集できます。"
         },
         "ko": {
+          "name": "이미지",
           "description": "완전한 이미지 편집기: 레이어, 선택 영역, 브러시, 텍스트, 미리보기가 있는 보정과 필터, 자르기, PNG·JPG·WebP 내보내기. 핸들을 끌어 크기를 바꾸고 회전할 수 있으며, 폴더로 정리하는 인벤토리에서 이미지를 다시 쓰고 QR 코드도 만들 수 있습니다. Piphin LLM의 AI도 여기서 편집할 수 있습니다."
         },
         "id": {
-          "description": "Editor gambar lengkap: lapisan, seleksi, kuas, teks, penyesuaian dan filter dengan pratinjau, potong, serta ekspor PNG, JPG, dan WebP. Ubah ukuran dan putar dengan menyeret pegangan, pakai ulang gambar dari inventaris berfolder, dan buat kode QR. AI Arasaka Mikoshi juga bisa mengedit di sini."
+          "name": "Gambar",
+          "description": "Editor gambar lengkap: lapisan, seleksi, kuas, teks, penyesuaian dan filter dengan pratinjau, potong, serta ekspor PNG, JPG, dan WebP. Ubah ukuran dan putar dengan menyeret pegangan, pakai ulang gambar dari inventaris berfolder, dan buat kode QR. AI lokal juga bisa mengedit di sini."
         },
         "vi": {
-          "description": "Trình chỉnh sửa ảnh đầy đủ: lớp, vùng chọn, cọ, chữ, chỉnh màu và bộ lọc có xem trước, cắt ảnh và xuất PNG, JPG, WebP. Đổi kích thước và xoay bằng cách kéo các tay cầm, dùng lại ảnh từ kho ảnh có thư mục và tạo mã QR. AI của Arasaka Mikoshi cũng chỉnh sửa được ở đây."
+          "name": "Hình ảnh",
+          "description": "Trình chỉnh sửa ảnh đầy đủ: lớp, vùng chọn, cọ, chữ, chỉnh màu và bộ lọc có xem trước, cắt ảnh và xuất PNG, JPG, WebP. Đổi kích thước và xoay bằng cách kéo các tay cầm, dùng lại ảnh từ kho ảnh có thư mục và tạo mã QR. AI cục bộ cũng chỉnh sửa được ở đây."
         },
         "fr": {
-          "description": "Éditeur d'images complet : calques, sélections, pinceaux, texte, réglages et filtres avec aperçu, recadrage et export PNG, JPG et WebP. Redimensionnez et faites pivoter en tirant les poignées, réutilisez les images d'un inventaire avec dossiers et créez des QR codes. L'IA de Arasaka Mikoshi peut aussi retoucher ici."
+          "name": "Images",
+          "description": "Éditeur d'images complet : calques, sélections, pinceaux, texte, réglages et filtres avec aperçu, recadrage et export PNG, JPG et WebP. Redimensionnez et faites pivoter en tirant les poignées, réutilisez les images d'un inventaire avec dossiers et créez des QR codes. L'IA locale peut aussi retoucher ici."
         },
         "de": {
-          "description": "Vollständiger Bildeditor: Ebenen, Auswahlen, Pinsel, Text, Anpassungen und Filter mit Vorschau, Zuschneiden und Export als PNG, JPG und WebP. Größe ändern und drehen per Ziehen an den Griffen, Bilder aus einem Inventar mit Ordnern wiederverwenden und QR-Codes erstellen. Auch die KI von Arasaka Mikoshi kann hier bearbeiten."
+          "name": "Bilder",
+          "description": "Vollständiger Bildeditor: Ebenen, Auswahlen, Pinsel, Text, Anpassungen und Filter mit Vorschau, Zuschneiden und Export als PNG, JPG und WebP. Größe ändern und drehen per Ziehen an den Griffen, Bilder aus einem Inventar mit Ordnern wiederverwenden und QR-Codes erstellen. Auch die lokale KI kann hier bearbeiten."
         },
         "ru": {
-          "description": "Полноценный редактор изображений: слои, выделения, кисти, текст, коррекция и фильтры с предпросмотром, кадрирование и экспорт в PNG, JPG и WebP. Меняйте размер и поворачивайте, перетаскивая маркеры, используйте изображения повторно из инвентаря с папками и создавайте QR-коды. ИИ Arasaka Mikoshi тоже умеет здесь редактировать."
+          "name": "Изображения",
+          "description": "Полноценный редактор изображений: слои, выделения, кисти, текст, коррекция и фильтры с предпросмотром, кадрирование и экспорт в PNG, JPG и WebP. Меняйте размер и поворачивайте, перетаскивая маркеры, используйте изображения повторно из инвентаря с папками и создавайте QR-коды. Локальный ИИ тоже умеет здесь редактировать."
         }
       }
     },
     {
       "id": "video",
-      "name": "Arasaka Braindance",
-      "description": "Editor de vídeo completo: linha do tempo com várias faixas, cortes, textos e legendas, efeitos, transições, velocidade e exportação MP4 pela placa de vídeo. A IA do Arasaka Mikoshi também edita por aqui. Roda dentro da Central (cerca de 300 KB).",
+      "name": "Vídeo",
+      "description": "Editor de vídeo completo: linha do tempo com várias faixas, cortes, textos e legendas, efeitos, transições, velocidade e exportação MP4 pela placa de vídeo. A IA local também edita por aqui. Roda dentro da Central (cerca de 300 KB).",
       "category": "Criação",
       "icon": "https://raw.githubusercontent.com/Ruiso-Outside/ArasakaBraindance/main/icons/video.png",
-      "accent": "#ff0000",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaBraindance",
@@ -1457,47 +1672,58 @@
       },
       "t": {
         "en": {
-          "description": "Full video editor: multi-track timeline, cuts, text and captions, effects, transitions, speed and GPU-accelerated MP4 export. Arasaka Mikoshi's AI can edit here too."
+          "name": "Video",
+          "description": "Full video editor: multi-track timeline, cuts, text and captions, effects, transitions, speed and GPU-accelerated MP4 export. local AI can edit here too."
         },
         "es": {
-          "description": "Editor de video completo: línea de tiempo con varias pistas, cortes, textos y subtítulos, efectos, transiciones, velocidad y exportación MP4 con la tarjeta gráfica. La IA de Arasaka Mikoshi también edita aquí."
+          "name": "Vídeo",
+          "description": "Editor de video completo: línea de tiempo con varias pistas, cortes, textos y subtítulos, efectos, transiciones, velocidad y exportación MP4 con la tarjeta gráfica. La IA local también edita aquí."
         },
         "th": {
-          "description": "โปรแกรมตัดต่อวิดีโอครบชุด: ไทม์ไลน์หลายแทร็ก ตัดต่อ ข้อความและซับไตเติล เอฟเฟกต์ ทรานซิชัน ปรับความเร็ว และส่งออก MP4 ด้วยการ์ดจอ AI ของ Arasaka Mikoshi ก็ตัดต่อที่นี่ได้"
+          "name": "วิดีโอ",
+          "description": "โปรแกรมตัดต่อวิดีโอครบชุด: ไทม์ไลน์หลายแทร็ก ตัดต่อ ข้อความและซับไตเติล เอฟเฟกต์ ทรานซิชัน ปรับความเร็ว และส่งออก MP4 ด้วยการ์ดจอ AI ในเครื่อง ก็ตัดต่อที่นี่ได้"
         },
         "zh": {
-          "description": "完整的视频编辑器：多轨时间线、剪切、文字和字幕、特效、转场、变速，以及用显卡导出 MP4。Arasaka Mikoshi 的 AI 也能在这里剪辑。"
+          "name": "视频",
+          "description": "完整的视频编辑器：多轨时间线、剪切、文字和字幕、特效、转场、变速，以及用显卡导出 MP4。本地 AI 也能在这里剪辑。"
         },
         "ja": {
-          "description": "本格的な動画エディター：マルチトラックのタイムライン、カット、テキストと字幕、エフェクト、トランジション、速度変更、GPU による MP4 書き出し。Arasaka Mikoshi の AI もここで編集できます。"
+          "name": "ビデオ",
+          "description": "本格的な動画エディター：マルチトラックのタイムライン、カット、テキストと字幕、エフェクト、トランジション、速度変更、GPU による MP4 書き出し。ローカル AI もここで編集できます。"
         },
         "ko": {
+          "name": "비디오",
           "description": "완전한 영상 편집기: 멀티 트랙 타임라인, 자르기, 텍스트와 자막, 효과, 전환, 속도, 그래픽카드를 쓰는 MP4 내보내기. Piphin LLM의 AI도 여기서 편집합니다."
         },
         "id": {
-          "description": "Editor video lengkap: timeline multi-trek, potong, teks dan teks terjemahan, efek, transisi, kecepatan, dan ekspor MP4 dengan kartu grafis. AI Arasaka Mikoshi juga bisa mengedit di sini."
+          "name": "Video",
+          "description": "Editor video lengkap: timeline multi-trek, potong, teks dan teks terjemahan, efek, transisi, kecepatan, dan ekspor MP4 dengan kartu grafis. AI lokal juga bisa mengedit di sini."
         },
         "vi": {
-          "description": "Trình dựng video đầy đủ: dòng thời gian nhiều track, cắt, chữ và phụ đề, hiệu ứng, chuyển cảnh, tốc độ và xuất MP4 bằng card đồ họa. AI của Arasaka Mikoshi cũng dựng được ở đây."
+          "name": "Video",
+          "description": "Trình dựng video đầy đủ: dòng thời gian nhiều track, cắt, chữ và phụ đề, hiệu ứng, chuyển cảnh, tốc độ và xuất MP4 bằng card đồ họa. AI cục bộ cũng dựng được ở đây."
         },
         "fr": {
-          "description": "Éditeur vidéo complet : timeline multipiste, coupes, textes et sous-titres, effets, transitions, vitesse et export MP4 par la carte graphique. L'IA de Arasaka Mikoshi peut aussi monter ici."
+          "name": "Vidéo",
+          "description": "Éditeur vidéo complet : timeline multipiste, coupes, textes et sous-titres, effets, transitions, vitesse et export MP4 par la carte graphique. L'IA locale peut aussi monter ici."
         },
         "de": {
-          "description": "Vollständiger Videoeditor: Mehrspur-Timeline, Schnitte, Texte und Untertitel, Effekte, Übergänge, Tempo und MP4-Export per Grafikkarte. Auch die KI von Arasaka Mikoshi kann hier schneiden."
+          "name": "Video",
+          "description": "Vollständiger Videoeditor: Mehrspur-Timeline, Schnitte, Texte und Untertitel, Effekte, Übergänge, Tempo und MP4-Export per Grafikkarte. Auch die lokale KI kann hier schneiden."
         },
         "ru": {
-          "description": "Полноценный видеоредактор: многодорожечная шкала, нарезка, тексты и субтитры, эффекты, переходы, скорость и экспорт MP4 через видеокарту. ИИ Arasaka Mikoshi тоже умеет монтировать здесь."
+          "name": "Видео",
+          "description": "Полноценный видеоредактор: многодорожечная шкала, нарезка, тексты и субтитры, эффекты, переходы, скорость и экспорт MP4 через видеокарту. Локальный ИИ тоже умеет монтировать здесь."
         }
       }
     },
     {
       "id": "som",
-      "name": "Arasaka Synth",
-      "description": "Estúdio de música e efeitos sonoros: instrumentos e bateria sintetizados, piano roll, acordes e ritmos prontos, gravação, efeitos de mixagem, gerador de efeitos para jogos e exportação MP3/WAV. A IA do Arasaka Mikoshi também compõe por aqui. Roda dentro da Central (cerca de 450 KB).",
+      "name": "Estúdio",
+      "description": "Estúdio de música e efeitos sonoros: instrumentos e bateria sintetizados, piano roll, acordes e ritmos prontos, gravação, efeitos de mixagem, gerador de efeitos para jogos e exportação MP3/WAV. A IA local também compõe por aqui. Roda dentro da Central (cerca de 450 KB).",
       "category": "Criação",
       "icon": "https://raw.githubusercontent.com/Ruiso-Outside/ArasakaSynth/main/icons/som.png",
-      "accent": "#ff0000",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaSynth",
@@ -1505,47 +1731,58 @@
       },
       "t": {
         "en": {
-          "description": "Music and sound effects studio: synth instruments and drums, piano roll, ready chords and rhythms, recording, mixing effects, a game sound effect generator and MP3/WAV export. Arasaka Mikoshi's AI can compose here too."
+          "name": "Studio",
+          "description": "Music and sound effects studio: synth instruments and drums, piano roll, ready chords and rhythms, recording, mixing effects, a game sound effect generator and MP3/WAV export. local AI can compose here too."
         },
         "es": {
-          "description": "Estudio de música y efectos de sonido: instrumentos y batería sintetizados, piano roll, acordes y ritmos listos, grabación, efectos de mezcla, generador de efectos para juegos y exportación MP3/WAV. La IA de Arasaka Mikoshi también compone aquí."
+          "name": "Estudio",
+          "description": "Estudio de música y efectos de sonido: instrumentos y batería sintetizados, piano roll, acordes y ritmos listos, grabación, efectos de mezcla, generador de efectos para juegos y exportación MP3/WAV. La IA local también compone aquí."
         },
         "th": {
-          "description": "สตูดิโอเพลงและเอฟเฟกต์เสียง: เครื่องดนตรีและกลองสังเคราะห์ เปียโนโรล คอร์ดและจังหวะสำเร็จรูป บันทึกเสียง เอฟเฟกต์มิกซ์ ตัวสร้างเสียงเอฟเฟกต์สำหรับเกม และส่งออก MP3/WAV AI ของ Arasaka Mikoshi ก็แต่งเพลงที่นี่ได้"
+          "name": "สตูดิโอ",
+          "description": "สตูดิโอเพลงและเอฟเฟกต์เสียง: เครื่องดนตรีและกลองสังเคราะห์ เปียโนโรล คอร์ดและจังหวะสำเร็จรูป บันทึกเสียง เอฟเฟกต์มิกซ์ ตัวสร้างเสียงเอฟเฟกต์สำหรับเกม และส่งออก MP3/WAV AI ในเครื่อง ก็แต่งเพลงที่นี่ได้"
         },
         "zh": {
-          "description": "音乐和音效工作室：合成乐器和鼓、钢琴卷帘、现成和弦与节奏、录音、混音效果、游戏音效生成器，以及 MP3/WAV 导出。Arasaka Mikoshi 的 AI 也能在这里作曲。"
+          "name": "工作室",
+          "description": "音乐和音效工作室：合成乐器和鼓、钢琴卷帘、现成和弦与节奏、录音、混音效果、游戏音效生成器，以及 MP3/WAV 导出。本地 AI 也能在这里作曲。"
         },
         "ja": {
-          "description": "音楽と効果音のスタジオ：シンセ楽器とドラム、ピアノロール、すぐ使えるコードとリズム、録音、ミックス用エフェクト、ゲーム用効果音ジェネレーター、MP3/WAV 書き出し。Arasaka Mikoshi の AI もここで作曲できます。"
+          "name": "スタジオ",
+          "description": "音楽と効果音のスタジオ：シンセ楽器とドラム、ピアノロール、すぐ使えるコードとリズム、録音、ミックス用エフェクト、ゲーム用効果音ジェネレーター、MP3/WAV 書き出し。ローカル AI もここで作曲できます。"
         },
         "ko": {
+          "name": "스튜디오",
           "description": "음악·효과음 스튜디오: 신스 악기와 드럼, 피아노 롤, 바로 쓰는 코드와 리듬, 녹음, 믹싱 효과, 게임용 효과음 생성기, MP3/WAV 내보내기. Piphin LLM의 AI도 여기서 작곡합니다."
         },
         "id": {
-          "description": "Studio musik dan efek suara: instrumen dan drum sintetis, piano roll, akord dan ritme siap pakai, rekaman, efek mixing, generator efek suara game, dan ekspor MP3/WAV. AI Arasaka Mikoshi juga bisa menggubah di sini."
+          "name": "Studio",
+          "description": "Studio musik dan efek suara: instrumen dan drum sintetis, piano roll, akord dan ritme siap pakai, rekaman, efek mixing, generator efek suara game, dan ekspor MP3/WAV. AI lokal juga bisa menggubah di sini."
         },
         "vi": {
-          "description": "Phòng thu nhạc và hiệu ứng âm thanh: nhạc cụ và trống tổng hợp, piano roll, hợp âm và nhịp có sẵn, thu âm, hiệu ứng mix, tạo hiệu ứng âm thanh cho game và xuất MP3/WAV. AI của Arasaka Mikoshi cũng sáng tác được ở đây."
+          "name": "Phòng thu",
+          "description": "Phòng thu nhạc và hiệu ứng âm thanh: nhạc cụ và trống tổng hợp, piano roll, hợp âm và nhịp có sẵn, thu âm, hiệu ứng mix, tạo hiệu ứng âm thanh cho game và xuất MP3/WAV. AI cục bộ cũng sáng tác được ở đây."
         },
         "fr": {
-          "description": "Studio de musique et d'effets sonores : instruments et batterie synthétisés, piano roll, accords et rythmes prêts, enregistrement, effets de mixage, générateur d'effets pour jeux et export MP3/WAV. L'IA de Arasaka Mikoshi peut aussi composer ici."
+          "name": "Studio",
+          "description": "Studio de musique et d'effets sonores : instruments et batterie synthétisés, piano roll, accords et rythmes prêts, enregistrement, effets de mixage, générateur d'effets pour jeux et export MP3/WAV. L'IA locale peut aussi composer ici."
         },
         "de": {
-          "description": "Musik- und Soundeffekt-Studio: Synth-Instrumente und Drums, Piano Roll, fertige Akkorde und Rhythmen, Aufnahme, Mix-Effekte, Soundeffekt-Generator für Spiele und MP3/WAV-Export. Auch die KI von Arasaka Mikoshi kann hier komponieren."
+          "name": "Studio",
+          "description": "Musik- und Soundeffekt-Studio: Synth-Instrumente und Drums, Piano Roll, fertige Akkorde und Rhythmen, Aufnahme, Mix-Effekte, Soundeffekt-Generator für Spiele und MP3/WAV-Export. Auch die lokale KI kann hier komponieren."
         },
         "ru": {
-          "description": "Студия музыки и звуковых эффектов: синтезированные инструменты и ударные, пиано-ролл, готовые аккорды и ритмы, запись, эффекты сведения, генератор звуков для игр и экспорт MP3/WAV. ИИ Arasaka Mikoshi тоже умеет сочинять здесь."
+          "name": "Студия",
+          "description": "Студия музыки и звуковых эффектов: синтезированные инструменты и ударные, пиано-ролл, готовые аккорды и ритмы, запись, эффекты сведения, генератор звуков для игр и экспорт MP3/WAV. Локальный ИИ тоже умеет сочинять здесь."
         }
       }
     },
     {
       "id": "turbo",
-      "name": "Arasaka Overclock",
+      "name": "Desempenho",
       "description": "Deixa o PC mais rápido para jogos e limpa o lixo de um jeito simples: check-up com nota, limpeza segura, otimizações do Windows com desfazer, inicialização e Modo Turbo. Nada muda sem o seu clique. Roda dentro da Central (cerca de 120 KB).",
       "category": "Sistema",
       "icon": "https://raw.githubusercontent.com/Ruiso-Outside/ArasakaOverclock/main/icons/turbo.png",
-      "accent": "#ff0000",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaOverclock",
@@ -1553,47 +1790,58 @@
       },
       "t": {
         "en": {
+          "name": "Performance",
           "description": "Makes the PC faster for games and cleans junk the easy way: scored check-up, safe cleanup, Windows tweaks with undo, startup apps and Turbo Mode. Nothing changes without your click."
         },
         "es": {
+          "name": "Rendimiento",
           "description": "Deja el PC más rápido para jugar y limpia la basura de forma sencilla: chequeo con nota, limpieza segura, optimizaciones de Windows con deshacer, inicio y Modo Turbo. Nada cambia sin tu clic."
         },
         "th": {
+          "name": "ประสิทธิภาพ",
           "description": "ทำให้เครื่องเร็วขึ้นสำหรับเล่นเกมและล้างไฟล์ขยะแบบง่ายๆ: ตรวจเช็กพร้อมคะแนน ล้างข้อมูลอย่างปลอดภัย ปรับแต่ง Windows แบบย้อนกลับได้ โปรแกรมเริ่มต้น และโหมด Turbo ไม่มีอะไรเปลี่ยนถ้าคุณไม่คลิก"
         },
         "zh": {
+          "name": "性能",
           "description": "让电脑玩游戏更快，并轻松清理垃圾：带评分的体检、安全清理、可撤销的 Windows 优化、启动项和加速模式。不点击就不会改动任何东西。"
         },
         "ja": {
+          "name": "パフォーマンス",
           "description": "ゲーム向けに PC を速くし、不要ファイルを簡単に掃除：スコア付きのチェック、安全なクリーンアップ、元に戻せる Windows 最適化、スタートアップ、ターボモード。クリックしない限り何も変わりません。"
         },
         "ko": {
+          "name": "성능",
           "description": "게임용으로 PC를 더 빠르게 하고 쉽게 정리: 점수가 나오는 점검, 안전한 정리, 되돌릴 수 있는 Windows 최적화, 시작 프로그램, 터보 모드. 클릭하지 않으면 아무것도 바뀌지 않습니다."
         },
         "id": {
+          "name": "Performa",
           "description": "Membuat PC lebih cepat untuk game dan membersihkan sampah dengan mudah: pemeriksaan dengan skor, pembersihan aman, optimasi Windows yang bisa dibatalkan, program startup, dan Mode Turbo. Tak ada yang berubah tanpa klik Anda."
         },
         "vi": {
+          "name": "Hiệu năng",
           "description": "Giúp máy chạy game nhanh hơn và dọn rác thật dễ: kiểm tra có chấm điểm, dọn dẹp an toàn, tối ưu Windows có hoàn tác, ứng dụng khởi động và Chế độ Turbo. Không gì thay đổi nếu bạn không bấm."
         },
         "fr": {
+          "name": "Performances",
           "description": "Rend le PC plus rapide pour les jeux et nettoie simplement : bilan noté, nettoyage sûr, optimisations Windows annulables, démarrage et Mode Turbo. Rien ne change sans votre clic."
         },
         "de": {
+          "name": "Leistung",
           "description": "Macht den PC schneller für Spiele und räumt einfach auf: Check-up mit Note, sichere Bereinigung, Windows-Optimierungen mit Rückgängig, Autostart und Turbo-Modus. Nichts ändert sich ohne deinen Klick."
         },
         "ru": {
+          "name": "Производительность",
           "description": "Ускоряет ПК для игр и просто чистит мусор: проверка с оценкой, безопасная очистка, настройки Windows с отменой, автозагрузка и режим «Турбо». Без вашего клика ничего не меняется."
         }
       }
     },
     {
       "id": "rede",
-      "name": "Arasaka Netrunner",
+      "name": "Rede",
       "description": "Vê tudo da sua rede: sinal e frequências do Wi-Fi, canais, uso ao vivo, aparelhos conectados e testes de ping, DNS e velocidade. Explica o que está deixando a internet lenta. Roda dentro da Central (cerca de 200 KB).",
       "category": "Sistema",
       "icon": "https://raw.githubusercontent.com/Ruiso-Outside/ArasakaNetrunner/main/icons/rede.png",
-      "accent": "#ff0000",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaNetrunner",
@@ -1601,47 +1849,58 @@
       },
       "t": {
         "en": {
+          "name": "Network",
           "description": "See everything about your network: Wi-Fi signal and frequencies, channels, live usage, connected devices and ping, DNS and speed tests. It explains what is slowing your internet."
         },
         "es": {
+          "name": "Red",
           "description": "Ve todo sobre tu red: señal y frecuencias del Wi-Fi, canales, uso en vivo, dispositivos conectados y pruebas de ping, DNS y velocidad. Explica qué está haciendo lenta tu internet."
         },
         "th": {
+          "name": "เครือข่าย",
           "description": "ดูทุกอย่างของเครือข่าย: สัญญาณและความถี่ Wi-Fi ช่อง การใช้งานสด อุปกรณ์ที่เชื่อมต่อ และทดสอบปิง DNS และความเร็ว บอกว่าอะไรทำให้อินเทอร์เน็ตช้า"
         },
         "zh": {
+          "name": "网络",
           "description": "查看网络的一切：WLAN 信号和频率、信道、实时用量、已连接设备，以及延迟、DNS 和网速测试。告诉你是什么拖慢了网络。"
         },
         "ja": {
+          "name": "ネットワーク",
           "description": "ネットワークのすべてを確認：Wi-Fi の信号と周波数、チャネル、リアルタイムの使用量、接続中のデバイス、ping・DNS・速度テスト。インターネットが遅い原因を説明します。"
         },
         "ko": {
+          "name": "네트워크",
           "description": "네트워크의 모든 것: Wi-Fi 신호와 주파수, 채널, 실시간 사용량, 연결된 장치, 핑·DNS·속도 테스트. 인터넷이 느린 이유를 알려 줍니다."
         },
         "id": {
+          "name": "Jaringan",
           "description": "Lihat semua tentang jaringan Anda: sinyal dan frekuensi Wi-Fi, kanal, penggunaan langsung, perangkat terhubung, serta tes ping, DNS, dan kecepatan. Menjelaskan apa yang membuat internet lambat."
         },
         "vi": {
+          "name": "Mạng",
           "description": "Xem mọi thứ về mạng: sóng và tần số Wi-Fi, kênh, mức dùng trực tiếp, thiết bị đang kết nối và kiểm tra ping, DNS, tốc độ. Giải thích điều gì làm internet chậm."
         },
         "fr": {
+          "name": "Réseau",
           "description": "Voyez tout sur votre réseau : signal et fréquences du Wi-Fi, canaux, utilisation en direct, appareils connectés et tests de ping, DNS et vitesse. Il explique ce qui ralentit votre Internet."
         },
         "de": {
+          "name": "Netzwerk",
           "description": "Alles über Ihr Netzwerk: WLAN-Signal und Frequenzen, Kanäle, Live-Nutzung, verbundene Geräte sowie Ping-, DNS- und Geschwindigkeitstests. Erklärt, was Ihr Internet bremst."
         },
         "ru": {
+          "name": "Сеть",
           "description": "Всё о вашей сети: сигнал и частоты Wi-Fi, каналы, трафик в реальном времени, подключённые устройства и тесты пинга, DNS и скорости. Объясняет, что замедляет интернет."
         }
       }
     },
     {
       "id": "server",
-      "name": "Arasaka Datafort",
+      "name": "Servidores",
       "description": "Hospede seus próprios servidores num PC com Ubuntu Server da sua rede: Minecraft, Terraria, Valheim, bots do Discord, sites, apps e bancos de dados, cada um isolado no Docker. Console, arquivos, backups e agendamentos aqui na Central. Roda dentro da Central (cerca de 200 KB).",
       "category": "Sistema",
       "icon": "https://raw.githubusercontent.com/Ruiso-Outside/ArasakaDatafort/main/icons/server.png",
-      "accent": "#ff0000",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaDatafort",
@@ -1649,47 +1908,58 @@
       },
       "t": {
         "en": {
-          "description": "Host your own servers on an Ubuntu Server PC on your network: Minecraft, Terraria, Valheim, Discord bots, sites, apps and databases, each isolated in Docker. Console, files, backups and schedules right in Arasaka Central."
+          "name": "Servers",
+          "description": "Host your own servers on an Ubuntu Server PC on your network: Minecraft, Terraria, Valheim, Discord bots, sites, apps and databases, each isolated in Docker. Console, files, backups and schedules right in Central."
         },
         "es": {
-          "description": "Aloja tus propios servidores en un PC con Ubuntu Server de tu red: Minecraft, Terraria, Valheim, bots de Discord, sitios, apps y bases de datos, cada uno aislado en Docker. Consola, archivos, backups y programaciones en el Arasaka Central."
+          "name": "Servidores",
+          "description": "Aloja tus propios servidores en un PC con Ubuntu Server de tu red: Minecraft, Terraria, Valheim, bots de Discord, sitios, apps y bases de datos, cada uno aislado en Docker. Consola, archivos, backups y programaciones en el Central."
         },
         "th": {
-          "description": "โฮสต์เซิร์ฟเวอร์ของคุณเองบนพีซี Ubuntu Server ในเครือข่าย: Minecraft, Terraria, Valheim บอท Discord เว็บ แอป และฐานข้อมูล แยกกันใน Docker พร้อมคอนโซล ไฟล์ ข้อมูลสำรอง และกำหนดเวลาใน Arasaka Central"
+          "name": "เซิร์ฟเวอร์",
+          "description": "โฮสต์เซิร์ฟเวอร์ของคุณเองบนพีซี Ubuntu Server ในเครือข่าย: Minecraft, Terraria, Valheim บอท Discord เว็บ แอป และฐานข้อมูล แยกกันใน Docker พร้อมคอนโซล ไฟล์ ข้อมูลสำรอง และกำหนดเวลาใน Central"
         },
         "zh": {
-          "description": "在网络中的 Ubuntu Server 电脑上托管你自己的服务器：Minecraft、Terraria、Valheim、Discord 机器人、网站、应用和数据库，各自隔离在 Docker 中。控制台、文件、备份和计划任务都在 Arasaka Central 中。"
+          "name": "服务器",
+          "description": "在网络中的 Ubuntu Server 电脑上托管你自己的服务器：Minecraft、Terraria、Valheim、Discord 机器人、网站、应用和数据库，各自隔离在 Docker 中。控制台、文件、备份和计划任务都在 Central 中。"
         },
         "ja": {
-          "description": "ネットワーク上の Ubuntu Server の PC で自分のサーバーを運用：Minecraft、Terraria、Valheim、Discord ボット、サイト、アプリ、データベースをそれぞれ Docker で隔離。コンソール、ファイル、バックアップ、スケジュールを Arasaka Central で管理。"
+          "name": "サーバー",
+          "description": "ネットワーク上の Ubuntu Server の PC で自分のサーバーを運用：Minecraft、Terraria、Valheim、Discord ボット、サイト、アプリ、データベースをそれぞれ Docker で隔離。コンソール、ファイル、バックアップ、スケジュールを Central で管理。"
         },
         "ko": {
-          "description": "네트워크의 Ubuntu Server PC에서 나만의 서버를 호스팅: Minecraft, Terraria, Valheim, Discord 봇, 사이트, 앱, 데이터베이스를 각각 Docker로 격리. 콘솔, 파일, 백업, 예약을 Arasaka Central에서 관리합니다."
+          "name": "서버",
+          "description": "네트워크의 Ubuntu Server PC에서 나만의 서버를 호스팅: Minecraft, Terraria, Valheim, Discord 봇, 사이트, 앱, 데이터베이스를 각각 Docker로 격리. 콘솔, 파일, 백업, 예약을 Central에서 관리합니다."
         },
         "id": {
-          "description": "Jalankan server sendiri di PC Ubuntu Server di jaringan Anda: Minecraft, Terraria, Valheim, bot Discord, situs, aplikasi, dan basis data, masing-masing terisolasi di Docker. Konsol, file, cadangan, dan jadwal langsung di Arasaka Central."
+          "name": "Server",
+          "description": "Jalankan server sendiri di PC Ubuntu Server di jaringan Anda: Minecraft, Terraria, Valheim, bot Discord, situs, aplikasi, dan basis data, masing-masing terisolasi di Docker. Konsol, file, cadangan, dan jadwal langsung di Central."
         },
         "vi": {
-          "description": "Tự chạy máy chủ trên máy Ubuntu Server trong mạng: Minecraft, Terraria, Valheim, bot Discord, web, ứng dụng và cơ sở dữ liệu, mỗi cái tách biệt trong Docker. Bảng điều khiển, tệp, sao lưu và lịch ngay trong Arasaka Central."
+          "name": "Máy chủ",
+          "description": "Tự chạy máy chủ trên máy Ubuntu Server trong mạng: Minecraft, Terraria, Valheim, bot Discord, web, ứng dụng và cơ sở dữ liệu, mỗi cái tách biệt trong Docker. Bảng điều khiển, tệp, sao lưu và lịch ngay trong Central."
         },
         "fr": {
-          "description": "Hébergez vos propres serveurs sur un PC Ubuntu Server de votre réseau : Minecraft, Terraria, Valheim, bots Discord, sites, apps et bases de données, chacun isolé dans Docker. Console, fichiers, sauvegardes et planifications dans le Arasaka Central."
+          "name": "Serveurs",
+          "description": "Hébergez vos propres serveurs sur un PC Ubuntu Server de votre réseau : Minecraft, Terraria, Valheim, bots Discord, sites, apps et bases de données, chacun isolé dans Docker. Console, fichiers, sauvegardes et planifications dans le Central."
         },
         "de": {
-          "description": "Eigene Server auf einem Ubuntu-Server-PC im Netzwerk: Minecraft, Terraria, Valheim, Discord-Bots, Websites, Apps und Datenbanken, jeweils isoliert in Docker. Konsole, Dateien, Backups und Zeitpläne direkt im Arasaka Central."
+          "name": "Server",
+          "description": "Eigene Server auf einem Ubuntu-Server-PC im Netzwerk: Minecraft, Terraria, Valheim, Discord-Bots, Websites, Apps und Datenbanken, jeweils isoliert in Docker. Konsole, Dateien, Backups und Zeitpläne direkt im Central."
         },
         "ru": {
-          "description": "Свои серверы на ПК с Ubuntu Server в вашей сети: Minecraft, Terraria, Valheim, боты Discord, сайты, приложения и базы данных, каждый изолирован в Docker. Консоль, файлы, копии и расписания прямо в Arasaka Central."
+          "name": "Серверы",
+          "description": "Свои серверы на ПК с Ubuntu Server в вашей сети: Minecraft, Terraria, Valheim, боты Discord, сайты, приложения и базы данных, каждый изолирован в Docker. Консоль, файлы, копии и расписания прямо в Central."
         }
       }
     },
     {
       "id": "musica",
-      "name": "Arasaka Radioport",
+      "name": "Músicas",
       "description": "Baixe músicas livres de graça (Creative Commons e domínio público) do Openverse, ccMixter e Internet Archive e ouça junto com as suas: biblioteca, playlists, curtidas, equalizador e créditos prontos para copiar. Roda dentro da Central (cerca de 300 KB).",
       "category": "Mídia",
       "icon": "https://raw.githubusercontent.com/Ruiso-Outside/ArasakaRadioport/main/icons/musica.png",
-      "accent": "#ff0000",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaRadioport",
@@ -1697,47 +1967,58 @@
       },
       "t": {
         "en": {
+          "name": "Music",
           "description": "Download free music (Creative Commons and public domain) from Openverse, ccMixter and Internet Archive and listen alongside your own: library, playlists, likes, equalizer and ready-to-copy credits."
         },
         "es": {
+          "name": "Música",
           "description": "Descarga música libre y gratis (Creative Commons y dominio público) de Openverse, ccMixter e Internet Archive y escúchala junto con la tuya: biblioteca, listas, me gusta, ecualizador y créditos listos para copiar."
         },
         "th": {
+          "name": "เพลง",
           "description": "ดาวน์โหลดเพลงฟรีที่ใช้ได้อย่างถูกต้อง (Creative Commons และสาธารณสมบัติ) จาก Openverse, ccMixter และ Internet Archive แล้วฟังร่วมกับเพลงของคุณ: คลังเพลง เพลย์ลิสต์ เพลงที่ชอบ อีควอไลเซอร์ และเครดิตพร้อมคัดลอก"
         },
         "zh": {
+          "name": "音乐",
           "description": "从 Openverse、ccMixter 和 Internet Archive 免费下载自由音乐（知识共享和公有领域），与你自己的音乐一起听：音乐库、播放列表、收藏、均衡器和可直接复制的署名。"
         },
         "ja": {
+          "name": "音楽",
           "description": "Openverse、ccMixter、Internet Archive からフリー音楽（クリエイティブ・コモンズとパブリックドメイン）を無料でダウンロードし、手持ちの曲と一緒に聴けます：ライブラリ、プレイリスト、お気に入り、イコライザー、コピーできるクレジット。"
         },
         "ko": {
+          "name": "음악",
           "description": "Openverse, ccMixter, Internet Archive에서 자유 음악(크리에이티브 커먼즈, 퍼블릭 도메인)을 무료로 받아 내 음악과 함께 듣기: 라이브러리, 재생목록, 좋아요, 이퀄라이저, 바로 복사하는 크레딧."
         },
         "id": {
+          "name": "Musik",
           "description": "Unduh musik bebas gratis (Creative Commons dan domain publik) dari Openverse, ccMixter, dan Internet Archive lalu dengarkan bersama lagu Anda: pustaka, playlist, suka, equalizer, dan kredit siap salin."
         },
         "vi": {
+          "name": "Âm nhạc",
           "description": "Tải nhạc tự do miễn phí (Creative Commons và phạm vi công cộng) từ Openverse, ccMixter và Internet Archive rồi nghe cùng nhạc của bạn: thư viện, danh sách phát, yêu thích, bộ chỉnh âm và ghi công sẵn để sao chép."
         },
         "fr": {
+          "name": "Musique",
           "description": "Téléchargez gratuitement de la musique libre (Creative Commons et domaine public) depuis Openverse, ccMixter et Internet Archive et écoutez-la avec la vôtre : bibliothèque, playlists, favoris, égaliseur et crédits prêts à copier."
         },
         "de": {
+          "name": "Musik",
           "description": "Freie Musik (Creative Commons und gemeinfrei) kostenlos von Openverse, ccMixter und Internet Archive laden und zusammen mit deiner eigenen hören: Bibliothek, Playlists, Favoriten, Equalizer und fertige Credits zum Kopieren."
         },
         "ru": {
+          "name": "Музыка",
           "description": "Скачивайте бесплатную свободную музыку (Creative Commons и общественное достояние) из Openverse, ccMixter и Internet Archive и слушайте вместе со своей: библиотека, плейлисты, избранное, эквалайзер и готовые подписи авторов."
         }
       }
     },
     {
       "id": "jogos",
-      "name": "Arasaka Arcade",
+      "name": "Jogos",
       "description": "Todos os jogos instalados no PC num só lugar (Steam, Epic, Riot, GOG, Ubisoft, EA, Battle.net, Rockstar, Xbox): tempo de jogo de qualquer loja, estatísticas, perfil de jogador, roleta do que jogar e espaço em disco. Roda dentro da Central (cerca de 110 KB).",
       "category": "Jogos",
       "icon": "https://raw.githubusercontent.com/Ruiso-Outside/ArasakaArcade/main/icons/jogos.png",
-      "accent": "#ff0000",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaArcade",
@@ -1745,47 +2026,58 @@
       },
       "t": {
         "en": {
+          "name": "Games",
           "description": "All games installed on the PC in one place (Steam, Epic, Riot, GOG, Ubisoft, EA, Battle.net, Rockstar, Xbox): play time from any store, stats, player profile, a what-to-play wheel and disk space."
         },
         "es": {
+          "name": "Juegos",
           "description": "Todos los juegos instalados en el PC en un solo lugar (Steam, Epic, Riot, GOG, Ubisoft, EA, Battle.net, Rockstar, Xbox): tiempo de juego de cualquier tienda, estadísticas, perfil de jugador, ruleta de qué jugar y espacio en disco."
         },
         "th": {
+          "name": "เกม",
           "description": "เกมทั้งหมดที่ติดตั้งในเครื่องรวมไว้ที่เดียว (Steam, Epic, Riot, GOG, Ubisoft, EA, Battle.net, Rockstar, Xbox): เวลาเล่นจากทุกร้าน สถิติ โปรไฟล์ผู้เล่น วงล้อสุ่มเกม และพื้นที่ดิสก์"
         },
         "zh": {
+          "name": "游戏",
           "description": "电脑上安装的所有游戏集中一处（Steam、Epic、Riot、GOG、Ubisoft、EA、Battle.net、Rockstar、Xbox）：各平台游戏时长、统计、玩家档案、玩什么转盘和磁盘空间。"
         },
         "ja": {
+          "name": "ゲーム",
           "description": "PC にインストールしたすべてのゲームを 1 か所に（Steam、Epic、Riot、GOG、Ubisoft、EA、Battle.net、Rockstar、Xbox）：どのストアのプレイ時間も、統計、プレイヤープロフィール、遊ぶゲームを決めるルーレット、ディスク容量。"
         },
         "ko": {
+          "name": "게임",
           "description": "PC에 설치된 모든 게임을 한곳에(Steam, Epic, Riot, GOG, Ubisoft, EA, Battle.net, Rockstar, Xbox): 모든 스토어의 플레이 시간, 통계, 플레이어 프로필, 뭘 할지 정하는 룰렛, 디스크 공간."
         },
         "id": {
+          "name": "Game",
           "description": "Semua game yang terpasang di PC dalam satu tempat (Steam, Epic, Riot, GOG, Ubisoft, EA, Battle.net, Rockstar, Xbox): waktu bermain dari toko mana pun, statistik, profil pemain, roda pilih game, dan ruang disk."
         },
         "vi": {
+          "name": "Trò chơi",
           "description": "Mọi game đã cài trên máy ở một chỗ (Steam, Epic, Riot, GOG, Ubisoft, EA, Battle.net, Rockstar, Xbox): thời gian chơi từ mọi cửa hàng, thống kê, hồ sơ người chơi, vòng quay chọn game và dung lượng ổ đĩa."
         },
         "fr": {
+          "name": "Jeux",
           "description": "Tous les jeux installés sur le PC au même endroit (Steam, Epic, Riot, GOG, Ubisoft, EA, Battle.net, Rockstar, Xbox) : temps de jeu de toutes les boutiques, statistiques, profil de joueur, roue « à quoi jouer » et espace disque."
         },
         "de": {
+          "name": "Spiele",
           "description": "Alle installierten Spiele an einem Ort (Steam, Epic, Riot, GOG, Ubisoft, EA, Battle.net, Rockstar, Xbox): Spielzeit aus jedem Store, Statistiken, Spielerprofil, ein Was-spiele-ich-Rad und Speicherplatz."
         },
         "ru": {
+          "name": "Игры",
           "description": "Все установленные игры в одном месте (Steam, Epic, Riot, GOG, Ubisoft, EA, Battle.net, Rockstar, Xbox): время в играх из любого магазина, статистика, профиль игрока, рулетка «во что поиграть» и место на диске."
         }
       }
     },
     {
       "id": "captura",
-      "name": "Arasaka Scanner",
+      "name": "Captura",
       "description": "Print de tela prático (PrtSc para escolher a área) com editor para marcar e esconder informações, e gravador de tela em MP4 com o som do PC e o microfone (Alt+F9). Precisa da Central 1.6.0. Roda dentro da Central (cerca de 300 KB).",
       "category": "Criação",
       "icon": "https://raw.githubusercontent.com/Ruiso-Outside/ArasakaScanner/main/icons/captura.png",
-      "accent": "#ff0000",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaScanner",
@@ -1793,68 +2085,121 @@
       },
       "t": {
         "en": {
+          "name": "Capture",
           "description": "Handy screenshots (PrtSc to pick the area) with an editor to mark up and hide information, plus an MP4 screen recorder with PC sound and microphone (Alt+F9)."
         },
         "es": {
+          "name": "Captura",
           "description": "Capturas de pantalla prácticas (ImprPant para elegir el área) con editor para marcar y ocultar información, y grabador de pantalla en MP4 con el sonido del PC y el micrófono (Alt+F9)."
         },
         "th": {
+          "name": "จับภาพ",
           "description": "จับภาพหน้าจอแบบง่าย (กด PrtSc เพื่อเลือกพื้นที่) พร้อมตัวแก้ไขสำหรับทำเครื่องหมายและซ่อนข้อมูล และบันทึกหน้าจอเป็น MP4 พร้อมเสียงเครื่องและไมโครโฟน (Alt+F9)"
         },
         "zh": {
+          "name": "截屏",
           "description": "便捷截图（按 PrtSc 选择区域），带标注和隐藏信息的编辑器，以及带电脑声音和麦克风的 MP4 录屏（Alt+F9）。"
         },
         "ja": {
+          "name": "キャプチャ",
           "description": "便利なスクリーンショット（PrtSc で範囲を選択）と、書き込み・情報を隠せるエディター、PC の音とマイク付き MP4 画面録画（Alt+F9）。"
         },
         "ko": {
+          "name": "캡처",
           "description": "간편한 스크린샷(PrtSc로 영역 선택)과 표시·정보 가리기 편집기, PC 소리와 마이크를 담는 MP4 화면 녹화(Alt+F9)."
         },
         "id": {
+          "name": "Tangkapan",
           "description": "Tangkapan layar praktis (PrtSc untuk memilih area) dengan editor untuk menandai dan menyembunyikan info, serta perekam layar MP4 dengan suara PC dan mikrofon (Alt+F9)."
         },
         "vi": {
+          "name": "Chụp màn hình",
           "description": "Chụp màn hình tiện lợi (PrtSc để chọn vùng) với trình chỉnh để đánh dấu và che thông tin, cùng trình quay màn hình MP4 có âm thanh máy và micro (Alt+F9)."
         },
         "fr": {
+          "name": "Capture",
           "description": "Captures d'écran pratiques (Impr. écran pour choisir la zone) avec un éditeur pour annoter et masquer des infos, et un enregistreur d'écran MP4 avec le son du PC et le micro (Alt+F9)."
         },
         "de": {
+          "name": "Aufnahme",
           "description": "Praktische Screenshots (Druck-Taste zum Bereich wählen) mit Editor zum Markieren und Verbergen, dazu MP4-Bildschirmaufnahme mit PC-Ton und Mikrofon (Alt+F9)."
         },
         "ru": {
+          "name": "Захват экрана",
           "description": "Удобные скриншоты (PrtSc для выбора области) с редактором для пометок и скрытия данных и запись экрана в MP4 со звуком ПК и микрофоном (Alt+F9)."
         }
       }
     },
     {
       "id": "escudo",
-      "name": "Arasaka ICE",
-      "description": "Agora faz parte do Arasaka Netwatch (aba Este PC), com os mesmos recursos e os seus dados. Continua funcionando para quem já tem, mas novas versões saem só no Netwatch.",
+      "name": "Proteção",
+      "description": "Agora faz parte da Segurança (aba Este PC), com os mesmos recursos e os seus dados. Continua funcionando para quem já tem, mas novas versões saem só na Segurança.",
       "category": "Sistema",
       "icon": "https://raw.githubusercontent.com/Ruiso-Outside/ArasakaICE/main/icons/escudo.png",
-      "accent": "#ff0000",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaICE",
         "asset": "^piphin-module-escudo-.*\\.zip$"
       },
+      "deprecated": "A Proteção virou a aba Este PC da Segurança. Quem já tem pode continuar usando, mas ela não recebe mais versões.",
+      "replacedBy": "netwatch",
       "t": {
         "en": {
-          "description": "Now part of Arasaka Netwatch (This PC tab), with the same features and your data. Keeps working if installed; new versions ship only in Netwatch."
+          "name": "Protection",
+          "description": "Now part of Security (This PC tab), with the same features and your data. Keeps working if installed; new versions ship only in Security.",
+          "deprecated": "Protection became the This PC tab in Security. If you already have it you can keep using it, but it no longer gets new versions."
         },
         "es": {
-          "description": "Ahora forma parte de Arasaka Netwatch (pestaña Este PC), con las mismas funciones y tus datos. Sigue funcionando si ya lo tienes; las nuevas versiones salen solo en Netwatch."
+          "name": "Protección",
+          "description": "Ahora forma parte de Seguridad (pestaña Este PC), con las mismas funciones y tus datos. Sigue funcionando si ya lo tienes; las nuevas versiones salen solo en Seguridad.",
+          "deprecated": "Protección pasó a ser la pestaña Este PC de Seguridad. Si ya la tienes puedes seguir usándola, pero no recibe más versiones."
+        },
+        "fr": {
+          "name": "Protection",
+          "deprecated": "Protection est devenue l'onglet Ce PC de Sécurité. Si vous l'avez déjà, vous pouvez continuer à l'utiliser, mais elle ne reçoit plus de versions."
+        },
+        "de": {
+          "name": "Schutz",
+          "deprecated": "Schutz ist jetzt der Tab Dieser PC in Sicherheit. Wer es schon hat, kann es weiter nutzen, neue Versionen gibt es aber nicht mehr."
+        },
+        "id": {
+          "name": "Perlindungan",
+          "deprecated": "Perlindungan kini menjadi tab PC Ini di Keamanan. Yang sudah punya tetap bisa memakainya, tetapi tidak ada lagi versi baru."
+        },
+        "vi": {
+          "name": "Bảo vệ",
+          "deprecated": "Bảo vệ đã trở thành thẻ PC này trong Bảo mật. Ai đã cài vẫn dùng được, nhưng sẽ không có phiên bản mới."
+        },
+        "ru": {
+          "name": "Защита",
+          "deprecated": "Защита стала вкладкой «Этот ПК» в Безопасности. Если она уже установлена, ею можно пользоваться, но новых версий больше не будет."
+        },
+        "zh": {
+          "name": "防护",
+          "deprecated": "“防护”已并入“安全”的“本机”标签页。已安装的用户可以继续使用，但不再发布新版本。"
+        },
+        "ja": {
+          "name": "保護",
+          "deprecated": "「保護」は「セキュリティ」の「この PC」タブになりました。インストール済みの場合は引き続き使えますが、新しいバージョンは出ません。"
+        },
+        "ko": {
+          "name": "보호",
+          "deprecated": "보호는 보안의 '이 PC' 탭으로 통합되었습니다. 이미 설치했다면 계속 쓸 수 있지만 새 버전은 나오지 않습니다."
+        },
+        "th": {
+          "name": "การป้องกัน",
+          "deprecated": "การป้องกันกลายเป็นแท็บ พีซีเครื่องนี้ ในความปลอดภัยแล้ว ผู้ที่มีอยู่ใช้ต่อได้ แต่จะไม่มีเวอร์ชันใหม่อีก"
         }
       }
     },
     {
       "id": "financas",
-      "name": "Arasaka Eurodólar",
+      "name": "Finanças",
       "description": "Finanças pessoais e da empresa em carteiras separadas: contas, cartões e faturas, contas a pagar com lembrete, orçamentos, metas, DRE e limite do MEI, importação de extrato, lançamento rápido em português e senha opcional. Roda dentro da Central (cerca de 130 KB).",
       "category": "Finanças",
       "icon": "https://raw.githubusercontent.com/Ruiso-Outside/ArasakaEurodolar/main/icons/financas.png",
-      "accent": "#ff0000",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaEurodolar",
@@ -1862,47 +2207,58 @@
       },
       "t": {
         "en": {
+          "name": "Finance",
           "description": "Personal and business finances in separate wallets: accounts, cards and statements, bills with reminders, budgets, goals, statement import and an optional password. Business reports and the MEI limit follow Brazilian rules; quick entry understands Portuguese."
         },
         "es": {
+          "name": "Finanzas",
           "description": "Finanzas personales y de la empresa en carteras separadas: cuentas, tarjetas y facturas, cuentas por pagar con recordatorio, presupuestos, metas, importación de extractos y contraseña opcional. Los informes de empresa y el límite MEI siguen las reglas de Brasil; el registro rápido entiende portugués."
         },
         "th": {
+          "name": "การเงิน",
           "description": "การเงินส่วนตัวและธุรกิจแยกเป็นกระเป๋า: บัญชี บัตรและใบแจ้งยอด บิลพร้อมการเตือน งบประมาณ เป้าหมาย นำเข้ารายการเดินบัญชี และรหัสผ่านแบบเลือกได้ รายงานธุรกิจและวงเงิน MEI เป็นไปตามกฎของบราซิล การบันทึกด่วนเข้าใจภาษาโปรตุเกส"
         },
         "zh": {
+          "name": "财务",
           "description": "个人和公司财务分钱包管理：账户、信用卡和账单、带提醒的待付款、预算、目标、导入对账单和可选密码。公司报表和 MEI 限额按巴西规则；快速记账支持葡萄牙语。"
         },
         "ja": {
+          "name": "家計簿",
           "description": "個人と会社のお金を別々のウォレットで管理：口座、カードと請求、リマインダー付きの支払い、予算、目標、明細の取り込み、任意のパスワード。会社向けレポートと MEI 上限はブラジルの制度に基づき、クイック入力はポルトガル語に対応します。"
         },
         "ko": {
+          "name": "재무",
           "description": "개인과 회사 재정을 지갑별로 관리: 계좌, 카드와 청구서, 알림이 있는 지출 예정, 예산, 목표, 거래 내역 가져오기, 선택형 비밀번호. 회사 보고서와 MEI 한도는 브라질 기준이며, 빠른 입력은 포르투갈어를 이해합니다."
         },
         "id": {
+          "name": "Keuangan",
           "description": "Keuangan pribadi dan bisnis dalam dompet terpisah: rekening, kartu dan tagihan, tagihan dengan pengingat, anggaran, target, impor mutasi, dan kata sandi opsional. Laporan bisnis dan batas MEI mengikuti aturan Brasil; input cepat memahami bahasa Portugis."
         },
         "vi": {
+          "name": "Tài chính",
           "description": "Tài chính cá nhân và doanh nghiệp trong các ví riêng: tài khoản, thẻ và sao kê, hóa đơn có nhắc nhở, ngân sách, mục tiêu, nhập sao kê và mật khẩu tùy chọn. Báo cáo doanh nghiệp và hạn mức MEI theo quy định của Brazil; nhập nhanh hiểu tiếng Bồ Đào Nha."
         },
         "fr": {
+          "name": "Finances",
           "description": "Finances personnelles et d'entreprise dans des portefeuilles séparés : comptes, cartes et relevés, factures avec rappel, budgets, objectifs, import de relevés et mot de passe facultatif. Les rapports d'entreprise et le plafond MEI suivent les règles brésiliennes ; la saisie rapide comprend le portugais."
         },
         "de": {
+          "name": "Finanzen",
           "description": "Private und geschäftliche Finanzen in getrennten Wallets: Konten, Karten und Abrechnungen, Rechnungen mit Erinnerung, Budgets, Ziele, Kontoauszug-Import und optionales Passwort. Geschäftsberichte und das MEI-Limit folgen brasilianischen Regeln; die Schnelleingabe versteht Portugiesisch."
         },
         "ru": {
+          "name": "Финансы",
           "description": "Личные и бизнес-финансы в отдельных кошельках: счета, карты и выписки, счета к оплате с напоминаниями, бюджеты, цели, импорт выписок и необязательный пароль. Отчёты для бизнеса и лимит MEI — по правилам Бразилии; быстрый ввод понимает португальский."
         }
       }
     },
     {
       "id": "conversor",
-      "name": "Arasaka Faceplate",
+      "name": "Conversor",
       "description": "Conversor de arquivos: imagens (HEIC, AVIF, SVG, TIFF...), vídeos, áudios, objetos 3D (FBX, GLB, OBJ, STL, 3MF...), PDF, dados, legendas e fontes, com prévia e várias conversões de uma vez. Nada vai para a internet. Roda dentro da Central (cerca de 3 MB).",
       "category": "Criação",
       "icon": "https://raw.githubusercontent.com/Ruiso-Outside/ArasakaFaceplate/main/module/icons/conversor.png",
-      "accent": "#ff0000",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaFaceplate",
@@ -1910,20 +2266,49 @@
       },
       "t": {
         "en": {
+          "name": "Converter",
           "description": "File converter: images (HEIC, AVIF, SVG, TIFF...), videos, audio, 3D objects (FBX, GLB, OBJ, STL, 3MF...), PDF, data, subtitles and fonts, with preview and batch conversion. Nothing goes to the internet. Runs inside the Central (about 3 MB)."
         },
         "es": {
+          "name": "Conversor",
           "description": "Conversor de archivos: imágenes (HEIC, AVIF, SVG, TIFF...), videos, audios, objetos 3D (FBX, GLB, OBJ, STL, 3MF...), PDF, datos, subtítulos y fuentes, con vista previa y conversión por lotes. Nada va a internet. Funciona dentro de la Central (unos 3 MB)."
+        },
+        "fr": {
+          "name": "Convertisseur"
+        },
+        "de": {
+          "name": "Konverter"
+        },
+        "id": {
+          "name": "Konverter"
+        },
+        "vi": {
+          "name": "Chuyển đổi"
+        },
+        "ru": {
+          "name": "Конвертер"
+        },
+        "zh": {
+          "name": "转换器"
+        },
+        "ja": {
+          "name": "コンバーター"
+        },
+        "ko": {
+          "name": "변환기"
+        },
+        "th": {
+          "name": "ตัวแปลงไฟล์"
         }
       }
     },
     {
       "id": "netwatch",
-      "name": "Arasaka Netwatch",
-      "description": "Central de segurança: clientes com nota geral e relatório mensal automático, backups verificados e isca contra ransomware, e-mails vazados e domínios falsos, Firebase/Supabase/buckets testados de fora, este PC (antigo ICE), programas, rede, celular Android e iPhone, projetos e sites. Vigia automático.",
+      "name": "Segurança",
+      "description": "Central de segurança: clientes com nota geral e relatório mensal automático, backups verificados e isca contra ransomware, e-mails vazados e domínios falsos, Firebase/Supabase/buckets testados de fora, este PC (antiga Proteção), programas, rede, celular Android e iPhone, projetos e sites. Vigia automático.",
       "category": "Segurança",
       "icon": "data:image/png;base64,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",
-      "accent": "#ff0000",
+      "accent": "#2a2fff",
       "private": true,
       "source": {
         "type": "github",
@@ -1932,22 +2317,51 @@
       },
       "t": {
         "en": {
-          "description": "Security hub: clients with an overall grade and automatic monthly report, verified backups and ransomware bait files, leaked emails and lookalike domains, Firebase/Supabase/buckets tested from outside, this PC (formerly ICE), software, network, Android and iPhone, projects and sites. Automatic monitoring.",
+          "name": "Security",
+          "description": "Security hub: clients with an overall grade and automatic monthly report, verified backups and ransomware bait files, leaked emails and lookalike domains, Firebase/Supabase/buckets tested from outside, this PC (formerly Protection), software, network, Android and iPhone, projects and sites. Automatic monitoring.",
           "category": "Security"
         },
         "es": {
-          "description": "Central de seguridad: clientes con nota general e informe mensual automático, backups verificados y señuelo contra ransomware, correos filtrados y dominios falsos, Firebase/Supabase/buckets probados desde fuera, este PC (antes ICE), programas, red, Android e iPhone, proyectos y sitios. Vigilancia automática.",
+          "name": "Seguridad",
+          "description": "Central de seguridad: clientes con nota general e informe mensual automático, backups verificados y señuelo contra ransomware, correos filtrados y dominios falsos, Firebase/Supabase/buckets probados desde fuera, este PC (antes Protección), programas, red, Android e iPhone, proyectos y sitios. Vigilancia automática.",
           "category": "Seguridad"
+        },
+        "fr": {
+          "name": "Sécurité"
+        },
+        "de": {
+          "name": "Sicherheit"
+        },
+        "id": {
+          "name": "Keamanan"
+        },
+        "vi": {
+          "name": "Bảo mật"
+        },
+        "ru": {
+          "name": "Безопасность"
+        },
+        "zh": {
+          "name": "安全"
+        },
+        "ja": {
+          "name": "セキュリティ"
+        },
+        "ko": {
+          "name": "보안"
+        },
+        "th": {
+          "name": "ความปลอดภัย"
         }
       }
     },
     {
       "id": "holo",
-      "name": "Arasaka Holo",
-      "description": "Chat em salas, como um bate-papo aberto: salas públicas na lista, salas com senha, mensagens privadas, calls de voz e compartilhamento de tela. Entrada só com convite (nick e senha), o dono da sala escolhe o histórico e tudo é cifrado de ponta a ponta. O mesmo chat do site piphin.online (traz o seu nick do Holo antigo).",
+      "name": "Salas",
+      "description": "Chat em salas, como um bate-papo aberto: salas públicas na lista, salas com senha, mensagens privadas, calls de voz e compartilhamento de tela. Entrada só com convite (nick e senha), o dono da sala escolhe o histórico e tudo é cifrado de ponta a ponta. O mesmo chat do site piphin.online (traz o seu nick do Salas antigo).",
       "category": "Comunicação",
       "icon": "https://raw.githubusercontent.com/Ruiso-Outside/ArasakaHolo/main/icons/holo.png",
-      "accent": "#e3121f",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaHolo",
@@ -1955,22 +2369,51 @@
       },
       "t": {
         "en": {
-          "description": "Room chat, like an open chat room: public rooms in a list, password rooms, private messages, voice calls and screen sharing. Invite-only sign-up (nick and password), the room owner chooses the history and everything is end-to-end encrypted. The same chat as the piphin.online website (brings your nick from the old Holo).",
+          "name": "Rooms",
+          "description": "Room chat, like an open chat room: public rooms in a list, password rooms, private messages, voice calls and screen sharing. Invite-only sign-up (nick and password), the room owner chooses the history and everything is end-to-end encrypted. The same chat as the piphin.online website (brings your nick from the old Rooms).",
           "category": "Communication"
         },
         "es": {
-          "description": "Chat en salas, como un chat abierto: salas públicas en una lista, salas con contraseña, mensajes privados, llamadas de voz y pantalla compartida. Registro solo por invitación (nick y contraseña), el dueño de la sala elige el historial y todo va cifrado de extremo a extremo. El mismo chat del sitio piphin.online (trae tu nick del Holo antiguo).",
+          "name": "Salas",
+          "description": "Chat en salas, como un chat abierto: salas públicas en una lista, salas con contraseña, mensajes privados, llamadas de voz y pantalla compartida. Registro solo por invitación (nick y contraseña), el dueño de la sala elige el historial y todo va cifrado de extremo a extremo. El mismo chat del sitio piphin.online (trae tu nick del Salas antiguo).",
           "category": "Comunicación"
+        },
+        "fr": {
+          "name": "Salons"
+        },
+        "de": {
+          "name": "Räume"
+        },
+        "id": {
+          "name": "Ruang"
+        },
+        "vi": {
+          "name": "Phòng chat"
+        },
+        "ru": {
+          "name": "Комнаты"
+        },
+        "zh": {
+          "name": "聊天室"
+        },
+        "ja": {
+          "name": "ルーム"
+        },
+        "ko": {
+          "name": "채팅방"
+        },
+        "th": {
+          "name": "ห้องแชต"
         }
       }
     },
     {
       "id": "audio",
-      "name": "Arasaka Audio",
+      "name": "Volume",
       "description": "Guarda-costas do volume: você combina a altura certa de cada app (Spotify, navegador, jogo, Discord...) e de cada saída (fone, caixas, HDMI). Se algo estoura, ele baixa só aquele som até a altura combinada e devolve o volume de antes quando passa. Modo fino por app corta só o instante do estouro, e som baixo demais sobe devagar até a altura mínima. Atalho para ligar e desligar, histórico e aviso discreto.",
       "category": "Sistema",
       "icon": "https://raw.githubusercontent.com/Ruiso-Outside/ArasakaAudio/main/icons/audio.png",
-      "accent": "#ff0000",
+      "accent": "#2a2fff",
       "source": {
         "type": "github",
         "repo": "Ruiso-Outside/ArasakaAudio",
@@ -1978,12 +2421,41 @@
       },
       "t": {
         "en": {
+          "name": "Volume",
           "description": "Volume bodyguard: set the right loudness for each app (Spotify, browser, game, Discord...) and each output (headphones, speakers, HDMI). When something blasts, only that sound is turned down to the agreed level, and your previous volume comes back when it passes. Per-app fine mode cuts only the blast itself, and sound that is too quiet is slowly raised to a minimum level. Hotkey on/off, history and a discreet notice.",
           "category": "System"
         },
         "es": {
+          "name": "Volumen",
           "description": "Guardaespaldas del volumen: eliges la altura justa de cada app (Spotify, navegador, juego, Discord...) y de cada salida (auriculares, altavoces, HDMI). Si algo revienta, baja solo ese sonido hasta la altura acordada y devuelve el volumen de antes cuando pasa. El modo fino por app corta solo el instante del golpe, y el sonido demasiado bajo sube despacio hasta la altura mínima. Atajo para encender y apagar, historial y aviso discreto.",
           "category": "Sistema"
+        },
+        "fr": {
+          "name": "Volume"
+        },
+        "de": {
+          "name": "Lautstärke"
+        },
+        "id": {
+          "name": "Volume"
+        },
+        "vi": {
+          "name": "Âm lượng"
+        },
+        "ru": {
+          "name": "Громкость"
+        },
+        "zh": {
+          "name": "音量"
+        },
+        "ja": {
+          "name": "音量"
+        },
+        "ko": {
+          "name": "볼륨"
+        },
+        "th": {
+          "name": "ระดับเสียง"
         }
       }
     }

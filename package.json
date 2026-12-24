@@ -1,8 +1,8 @@
 {
   "name": "piphin-hub",
-  "productName": "Arasaka Central",
-  "version": "1.12.3",
-  "description": "Arasaka Central: baixe, atualize e gerencie seus apps",
+  "productName": "Central",
+  "version": "2.0.0",
+  "description": "Central: baixe, atualize e gerencie seus apps",
   "main": "main.js",
   "author": "Piphin Studio",
   "license": "PolyForm-Strict-1.0.0",
@@ -10,7 +10,9 @@
   "scripts": {
     "start": "electron .",
     "icon": "electron scripts/make-icon.js",
+    "module-icons": "electron scripts/make-module-icons.js",
     "check": "node scripts/check.js",
+    "test": "node --test test/canal.test.js",
     "dist": "electron-builder --win --publish never && node scripts/make-patch.js",
     "release": "node scripts/release.js",
     "ui-icons": "node scripts/make-ui-icons.js",
@@ -18,7 +20,7 @@
   },
   "build": {
     "appId": "studio.piphin.hub",
-    "productName": "Arasaka Central",
+    "productName": "Central",
     "copyright": "Piphin Studio",
     "files": [
       "main.js",
@@ -45,7 +47,7 @@
       ],
       "icon": "icons/hub.ico",
       "signAndEditExecutable": false,
-      "artifactName": "Arasaka-Central-${version}-win-x64.${ext}"
+      "artifactName": "Central-${version}-win-x64.${ext}"
     },
     "asar": false,
     "linux": {
@@ -60,7 +62,7 @@
       "icon": "icons/hub.png",
       "executableName": "piphin-hub",
       "category": "Utility",
-      "artifactName": "Arasaka-Central-${version}-linux-x64.${ext}",
+      "artifactName": "Central-${version}-linux-x64.${ext}",
       "extraFiles": [
         {
           "from": "linux/instalar.sh",
@@ -69,8 +71,8 @@
       ],
       "desktop": {
         "entry": {
-          "Name": "Arasaka Central",
-          "StartupWMClass": "arasaka-central"
+          "Name": "Central",
+          "StartupWMClass": "central"
         }
       }
     }

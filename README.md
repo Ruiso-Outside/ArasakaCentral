@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="icons/hub.png" width="96" alt="Arasaka Central">
+<img src="icons/hub.png" width="96" alt="Central">
 
-# Arasaka Central
+# Central
 
-> Formerly **Piphin Hub**. Files, folders and data keep the old name.
+> Formerly **Arasaka Central** and **Piphin Hub**. Repositories and data folders keep the old names, so updating keeps everything you have.
 
 **Your all-in-one PC toolkit.** Video, photo, music, gaming, security, finance and local AI in one app that installs and updates everything for you.
 
-[![Latest release](https://img.shields.io/github/v/release/Ruiso-Outside/ArasakaCentral?label=download&color=8b5cf6)](https://github.com/Ruiso-Outside/ArasakaCentral/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Ruiso-Outside/ArasakaCentral/total?color=22c55e)](https://github.com/Ruiso-Outside/ArasakaCentral/releases)
+[![Latest release](https://img.shields.io/github/v/release/Ruiso-Outside/ArasakaCentral?label=download&color=ffb454)](https://github.com/Ruiso-Outside/ArasakaCentral/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Ruiso-Outside/ArasakaCentral/total?color=295864)](https://github.com/Ruiso-Outside/ArasakaCentral/releases)
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4)
 [![License: PolyForm Strict](https://img.shields.io/badge/license-PolyForm%20Strict%201.0.0-lightgrey)](LICENSE.md)
 
@@ -17,11 +17,11 @@
 
 [**Download**](https://github.com/Ruiso-Outside/ArasakaCentral/releases/latest) · [Features](#-whats-inside) · [Install](#-install) · [Languages](#-languages) · [License](#-license)
 
-<img src="docs/images/hub-home.png" width="820" alt="Arasaka Central home screen">
+<img src="docs/images/hub-home.png" width="820" alt="Central home screen">
 
 </div>
 
-## ✨ Why Arasaka Central
+## ✨ Why Central
 
 - **One place for everything.** Every tool opens inside the Hub, with its own shortcut (Ctrl + 1, 2, 3...) and a search bar for modules, apps and actions (Ctrl + K).
 - **Tools that work together.** What one tool creates, the others can use. Songs you download show up in the video editor, screenshots open in the photo editor, sound effects go straight to your timeline. The **Media** screen keeps it all in one place, and you can drag any file into other programs.
@@ -33,18 +33,18 @@
 
 | | Tool | What it does |
 |---|---|---|
-| 🎬 | **Arasaka Braindance** | Video editor: multi-track timeline, cuts, text and captions, effects, transitions, speed and MP4 export |
-| 🖼️ | **Arasaka Optics** | Image editor: layers, selections, brushes, text, adjustments and filters, PNG/JPG/WebP export |
-| 🎵 | **Arasaka Synth** | Music and sound effects studio: instruments, drums, piano roll, ready-made chords and rhythms, recording and mixing |
-| 🎧 | **Arasaka Radioport** | Free Creative Commons and public-domain music, with license and credit info, ready for your videos |
-| 📸 | **Arasaka Scanner** | Screenshots with an editor to mark up and hide information, plus MP4 screen recording with PC audio |
-| 🎮 | **Arasaka Arcade** | All your games from every store (Steam, Epic, Riot, GOG, Ubisoft, EA, Battle.net, Xbox...) in one library, with play time |
-| ⚡ | **Arasaka Overclock** | Speeds up your PC for gaming: health check-up, safe cleanup and Windows tweaks you can undo |
-| 🛡️ | **Arasaka ICE** | Checks your PC for intrusion signs and security holes. It only looks: nothing changes unless you say so |
-| 💰 | **Arasaka Eurodólar** | Personal and business finances in separate wallets: accounts, cards, bills with reminders, budgets, goals and reports |
-| ⌨️ | **Arasaka Sandevistan** | Keyboard and mouse macros, recorder, autoclicker and an anti-macro analyzer to test your own games |
-| 🖥️ | **InfoHardware** | Hardware info, live sensors, a quick benchmark and an in-game FPS overlay |
-| 🤖 | **Arasaka Mikoshi** | Local AI on your PC: chat with attachments, a coding agent, image generation and quick questions. Nothing is sent online |
+| 🎬 | **Vídeo** | Video editor: multi-track timeline, cuts, text and captions, effects, transitions, speed and MP4 export |
+| 🖼️ | **Imagens** | Image editor: layers, selections, brushes, text, adjustments and filters, PNG/JPG/WebP export |
+| 🎵 | **Estúdio** | Music and sound effects studio: instruments, drums, piano roll, ready-made chords and rhythms, recording and mixing |
+| 🎧 | **Músicas** | Free Creative Commons and public-domain music, with license and credit info, ready for your videos |
+| 📸 | **Captura** | Screenshots with an editor to mark up and hide information, plus MP4 screen recording with PC audio |
+| 🎮 | **Jogos** | All your games from every store (Steam, Epic, Riot, GOG, Ubisoft, EA, Battle.net, Xbox...) in one library, with play time |
+| ⚡ | **Desempenho** | Speeds up your PC for gaming: health check-up, safe cleanup and Windows tweaks you can undo |
+| 🛡️ | **Proteção** *(deprecated, now part of Segurança)* | Checks your PC for intrusion signs and security holes. It only looks: nothing changes unless you say so |
+| 💰 | **Finanças** | Personal and business finances in separate wallets: accounts, cards, bills with reminders, budgets, goals and reports |
+| ⌨️ | **Macros** | Keyboard and mouse macros, recorder, autoclicker and an anti-macro analyzer to test your own games |
+| 🖥️ | **Hardware** | Hardware info, live sensors, a quick benchmark and an in-game FPS overlay |
+| 🤖 | **IA local** | Local AI on your PC: chat with attachments, a coding agent, image generation and quick questions. Nothing is sent online |
 
 Install the ones you want from the **Store** screen, with one click.
 
@@ -53,19 +53,19 @@ Install the ones you want from the **Store** screen, with one click.
 <table>
   <tr>
     <td><img src="docs/images/hub-store.png" alt="Store"><p align="center"><b>Store</b>: install any tool with one click</p></td>
-    <td><img src="docs/images/video.png" alt="Arasaka Braindance"><p align="center"><b>Arasaka Braindance</b></p></td>
+    <td><img src="docs/images/video.png" alt="Vídeo"><p align="center"><b>Vídeo</b></p></td>
   </tr>
   <tr>
-    <td><img src="docs/images/foto.png" alt="Arasaka Optics"><p align="center"><b>Arasaka Optics</b></p></td>
-    <td><img src="docs/images/som.png" alt="Arasaka Synth"><p align="center"><b>Arasaka Synth</b></p></td>
+    <td><img src="docs/images/foto.png" alt="Imagens"><p align="center"><b>Imagens</b></p></td>
+    <td><img src="docs/images/som.png" alt="Estúdio"><p align="center"><b>Estúdio</b></p></td>
   </tr>
   <tr>
-    <td><img src="docs/images/turbo.png" alt="Arasaka Overclock"><p align="center"><b>Arasaka Overclock</b></p></td>
-    <td><img src="docs/images/escudo.png" alt="Arasaka ICE"><p align="center"><b>Arasaka ICE</b></p></td>
+    <td><img src="docs/images/turbo.png" alt="Desempenho"><p align="center"><b>Desempenho</b></p></td>
+    <td><img src="docs/images/escudo.png" alt="Proteção"><p align="center"><b>Proteção</b></p></td>
   </tr>
   <tr>
-    <td><img src="docs/images/llm.png" alt="Arasaka Mikoshi"><p align="center"><b>Arasaka Mikoshi</b></p></td>
-    <td><img src="docs/images/macro.png" alt="Arasaka Sandevistan"><p align="center"><b>Arasaka Sandevistan</b></p></td>
+    <td><img src="docs/images/llm.png" alt="IA local"><p align="center"><b>IA local</b></p></td>
+    <td><img src="docs/images/macro.png" alt="Macros"><p align="center"><b>Macros</b></p></td>
   </tr>
 </table>
 
@@ -81,13 +81,13 @@ Choose in **Settings → General → Language**. *Automatic (Windows language)* 
 
 ## 📥 Install
 
-1. Download **`Arasaka-Central-X.Y.Z-win-x64.zip`** from the [latest release](https://github.com/Ruiso-Outside/ArasakaCentral/releases/latest).
+1. Download **`Central-X.Y.Z-win-x64.zip`** from the [latest release](https://github.com/Ruiso-Outside/ArasakaCentral/releases/latest).
 2. **Before extracting**, right-click the `.zip` → **Properties** → check **Unblock** → **OK**.
    This keeps Windows from blocking the Hub's shortcuts. If you forget, the Home screen shows an **Unblock Hub files** button.
-3. Extract it to a permanent folder (for example `C:\Arasaka Central`) and open **`Arasaka Central.exe`**.
+3. Extract it to a permanent folder (for example `C:\Central`) and open **`Central.exe`**.
 4. Open the **Store** and install the tools you want.
 
-**Requirements:** Windows 10 or 11, 64-bit. Arasaka Mikoshi needs Python 3.10+, and a graphics card is recommended for large AI models.
+**Requirements:** Windows 10 or 11, 64-bit. IA local needs Python 3.10+, and a graphics card is recommended for large AI models.
 
 **Your data** lives in `%APPDATA%\Arasaka Central`. Removing a tool keeps its data on your PC.
 
@@ -114,7 +114,7 @@ The Hub checks for new versions when it opens and regularly while it runs, downl
 <details>
 <summary><b>Some tools need administrator permission. Why?</b></summary>
 
-Reading CPU temperatures (InfoHardware), applying some Windows tweaks (Arasaka Overclock) and running a full security scan (Arasaka ICE) need it. Windows always asks first. If you say no, only that action is skipped; everything else keeps working.
+Reading CPU temperatures (InfoHardware), applying some Windows tweaks (Desempenho) and running a full security scan (Proteção) need it. Windows always asks first. If you say no, only that action is skipped; everything else keeps working.
 </details>
 
 ## 💬 Feedback
@@ -127,7 +127,7 @@ Copyright © 2026 Piphin Studio. Released under the **[PolyForm Strict License 1
 
 | ✅ Allowed | ❌ Not allowed |
 |---|---|
-| Downloading and using Arasaka Central and its tools for free, for personal and noncommercial purposes | Modifying the software or creating works based on it |
+| Downloading and using Central and its tools for free, for personal and noncommercial purposes | Modifying the software or creating works based on it |
 | Use by schools, charities, research and public institutions | Redistributing or reselling the software |
 | Reading the source code | Any commercial use or making money from this project |
 

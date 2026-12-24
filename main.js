@@ -1,4 +1,4 @@
-// Arasaka Central (antigo Piphin Hub): processo principal do Electron.
+// Central (antigas Arasaka Central e Piphin Hub): processo principal do Electron.
 const { app, BrowserWindow, ipcMain, shell, dialog, Notification, nativeImage, Tray, Menu, protocol, net } = require("electron");
 const { pathToFileURL } = require("url");
 const os = require("os");
@@ -60,8 +60,8 @@ async function acquireInstance() {
       hasLock = app.requestSingleInstanceLock(INSTANCE);
     }
     if (!hasLock) {
-      await dialog.showMessageBox({ type: "warning", title: "Arasaka Central", noLink: true, buttons: ["OK"],
-        message: "Outra cópia da Arasaka Central está aberta",
+      await dialog.showMessageBox({ type: "warning", title: "Central", noLink: true, buttons: ["OK"],
+        message: "Outra cópia da Central está aberta",
         detail: `Uma versão mais antiga da Central continua rodando (talvez escondida perto do relógio). Clique com o botão direito no ícone dela, escolha "Sair" e abra esta versão (${app.getVersion()}) de novo.` });
       return false;
     }
@@ -70,8 +70,8 @@ async function acquireInstance() {
   return true;
 }
 
-const APP_NAME = "Arasaka Central";
-const OLD_LNK_NAMES = ["Piphin Hub"]; // nomes antigos do atalho: trocados pelo novo
+const APP_NAME = "Central";
+const OLD_LNK_NAMES = ["Arasaka Central", "Piphin Hub"]; // nomes antigos do atalho: trocados pelo novo
 const HUB_SHORTCUTS_VERSION = 2; // 2 = atalhos refeitos uma vez depois do defeito da 1.9.1 à 1.12.2 (ver hubShortcuts)
 const ICON = path.join(__dirname, "icons", "hub.png");
 let win = null;
@@ -97,20 +97,20 @@ function applyLanguage() {
 let tray = null;
 let quitting = false;
 let modulesStopped = false;
-const CHECK_EVERY = 6 * 60 * 60 * 1000; // apps
+const CHECK_EVERY = 60 * 60 * 1000; // apps (uma consulta só, ao canal de atualização)
 const HUB_CHECK_EVERY = 60 * 60 * 1000; // o próprio Hub (1 consulta, pacote pequeno)
 
 function createWindow() {
   win = new BrowserWindow({
-    width: 1180,
-    height: 760,
+    width: 1300,
+    height: 820,
     minWidth: 900,
     minHeight: 560,
-    backgroundColor: "#050505",
-    title: "Arasaka Central",
+    backgroundColor: "#07070f",
+    title: "Central",
     icon: nativeImage.createFromPath(ICON),
     titleBarStyle: "hidden",
-    titleBarOverlay: { color: "#050505", symbolColor: "#ff2a2a", height: 44 },
+    titleBarOverlay: { color: "#07070f", symbolColor: "#a9aabd", height: 44 },
     show: false,
     webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, sandbox: true },
   });
@@ -147,20 +147,20 @@ function showTray(hint) {
   if (hint && !trayHinted) {
     trayHinted = true;
     if (!IS_WIN) { // balão do ícone só existe no Windows
-      if (Notification.isSupported()) new Notification({ title: "Arasaka Central", body: T(`Continua rodando aqui: ${modules.keepAliveReasons().join(", ")}. Clique no ícone para abrir.`), icon: ICON }).show();
+      if (Notification.isSupported()) new Notification({ title: "Central", body: T(`Continua rodando aqui: ${modules.keepAliveReasons().join(", ")}. Clique no ícone para abrir.`), icon: ICON }).show();
       return;
     }
-    tray.displayBalloon({ title: "Arasaka Central", content: T(`Continua rodando aqui: ${modules.keepAliveReasons().join(", ")}. Clique no ícone para abrir.`), iconType: "info" });
+    tray.displayBalloon({ title: "Central", content: T(`Continua rodando aqui: ${modules.keepAliveReasons().join(", ")}. Clique no ícone para abrir.`), iconType: "info" });
   }
 }
 
 function updateTray() {
   if (!tray) return;
   const reasons = modules ? modules.keepAliveReasons() : [];
-  tray.setToolTip("Arasaka Central" + (reasons.length ? " · " + reasons.map((r) => T(r)).join(", ") : ""));
+  tray.setToolTip("Central" + (reasons.length ? " · " + reasons.map((r) => T(r)).join(", ") : ""));
   const mods = modules ? modules.status() : [];
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: T("Abrir a Arasaka Central"), click: showWin },
+    { label: T("Abrir a Central"), click: showWin },
     ...(mods.length ? [{ type: "separator" }, ...mods.map((m) => ({ label: m.name, click: () => { showWin(); send("hub:openModule", m.id); } }))] : []),
     { type: "separator" },
     { label: T("Sair"), click: () => { quitting = true; app.quit(); } },
@@ -174,7 +174,7 @@ function applyStartWithWindows() {
   if (!app.isPackaged) return;
   if (IS_WIN) app.setLoginItemSettings({ openAtLogin: on, args: ["--hidden"] });
   else try {
-    SC.setLinuxAutostart("piphin-hub", on, { name: "Arasaka Central", target: LAUNCHER, args: ["--hidden"], icon: ICON, wmClass: "arasaka-central" });
+    SC.setLinuxAutostart("piphin-hub", on, { name: "Central", target: LAUNCHER, args: ["--hidden"], icon: ICON, wmClass: "central" });
   } catch { /* sem permissão na pasta */ }
 }
 
@@ -182,6 +182,7 @@ function applyStartWithWindows() {
 async function stopModules() {
   if (modulesStopped || !modules) return;
   await modules.stopAll();
+  if (library) library.flush();
   modulesStopped = true;
 }
 
@@ -200,7 +201,7 @@ function registerIpc() {
   handle("hub:snapshot", () => {
     const s = hub.snapshot();
     // descrição de cada app/módulo no idioma escolhido (campo "t" do catálogo)
-    for (const a of s.apps) { const tt = a.t && a.t[lang]; if (tt) { if (tt.description) a.description = tt.description; if (tt.category) a.category = tt.category; } }
+    for (const a of s.apps) { const tt = a.t && a.t[lang]; if (tt) { if (tt.name) a.name = tt.name; if (tt.description) a.description = tt.description; if (tt.category) a.category = tt.category; if (tt.deprecated && a.deprecated) a.deprecated = tt.deprecated; } }
     return { ...s, platform: process.platform, session: process.platform === "linux" ? (process.env.XDG_SESSION_TYPE || (process.env.WAYLAND_DISPLAY ? "wayland" : "x11")) : "", hubVersion: app.getVersion(), hubUpdate, modules: modules.status(), visibleModule: modules.visible, hubBlocked: hubBlocked(),
       lang, langs: Object.entries(i18n.LANGS).map(([code, l]) => ({ code, name: l.name })) };
   });
@@ -339,7 +340,7 @@ async function askRestart() {
   if (!win || win.isDestroyed()) return;
   if (!win.isVisible()) return restartHidden();
   if (!win.isFocused() && Notification.isSupported()) {
-    const n = new Notification({ title: "Arasaka Central", body: T(`A versão ${hubUpdate.version} da Central está pronta. Clique para reiniciar.`), icon: ICON });
+    const n = new Notification({ title: "Central", body: T(`A versão ${hubUpdate.version} da Central está pronta. Clique para reiniciar.`), icon: ICON });
     n.on("click", () => { win.show(); win.focus(); });
     n.show();
   }
@@ -347,8 +348,8 @@ async function askRestart() {
   const notes = String(hubUpdate.notes || "").replace(/[*`]/g, "").trim().slice(0, 600);
   const r = await dialog.showMessageBox(win, {
     type: "info",
-    title: T("Atualização da Arasaka Central"),
-    message: T(`A Arasaka Central ${hubUpdate.version} foi baixado.`),
+    title: T("Atualização da Central"),
+    message: T(`A Central ${hubUpdate.version} foi baixada.`),
     detail: (notes ? notes + "\n\n" : "") + T("Reiniciar agora para usar a versão nova? Se escolher \"Depois\", ela é aplicada quando você fechar a Central."),
     buttons: [T("Reiniciar agora"), T("Depois")],
     defaultId: 0,
@@ -358,6 +359,7 @@ async function askRestart() {
   if (r.response === 0 && !hub.jobs.size) { await stopModules(); selfupdate.restartNow(app); }
 }
 
+let notified = ""; // o que já foi avisado: a mesma atualização não vira um aviso por hora
 // Verificação periódica: avisa (ou atualiza, se ligado) os apps com versão nova
 async function periodicCheck(first) {
   try {
@@ -370,7 +372,10 @@ async function periodicCheck(first) {
         try { await hub.install(a.id, { closeIfRunning: false }); } catch { /* aberto ou sem rede: fica para depois */ }
       }
     } else if (pending.length && !first && Notification.isSupported() && !(win && win.isFocused())) {
-      const n = new Notification({ title: "Arasaka Central", body: T(`Atualização disponível: ${pending.map((a) => a.name).join(", ")}`), icon: ICON });
+      const now = pending.map((a) => a.id + "@" + a.status.latest.version).sort().join(" ");
+      if (now === notified) return;
+      notified = now;
+      const n = new Notification({ title: "Central", body: T(`Atualização disponível: ${pending.map((a) => a.name).join(", ")}`), icon: ICON });
       n.on("click", () => { if (win) { win.show(); win.focus(); } });
       n.show();
     }
@@ -388,7 +393,7 @@ function hubShortcuts(force) {
   const opts = {
     target: process.execPath,
     cwd: path.dirname(process.execPath),
-    description: "Arasaka Central: baixe, atualize e gerencie seus apps",
+    description: "Central: baixe, atualize e gerencie seus apps",
     icon: path.join(__dirname, "icons", "hub.ico"),
     iconIndex: 0,
     appUserModelId: "studio.piphin.hub",
@@ -404,7 +409,7 @@ function hubShortcuts(force) {
 function hubShortcutsLinux(force) {
   const name = APP_NAME;
   const links = [path.join(SC.menuDir(), "piphin-hub.desktop"), path.join(SC.linuxDesktopDir(), "piphin-hub.desktop")];
-  const opts = { name, target: LAUNCHER, cwd: path.dirname(LAUNCHER), description: "Baixe, atualize e gerencie seus apps", icon: ICON, wmClass: "arasaka-central" };
+  const opts = { name, target: LAUNCHER, cwd: path.dirname(LAUNCHER), description: "Baixe, atualize e gerencie seus apps", icon: ICON, wmClass: "central" };
   const first = !hub.state.hubShortcuts;
   for (const f of links) {
     const exists = fs.existsSync(f);
@@ -494,8 +499,8 @@ app.whenReady().then(async () => {
   // ferramentas dos módulos para a IA (antes de iniciar os módulos: eles recebem o endereço)
   tools = new ToolsServer({ modules, hubVersion: app.getVersion(), builtins: [{
     // a IA acha o que os módulos criaram ou baixaram (ex.: "coloque a música que eu baixei no vídeo")
-    def: { name: "hub_media_library", title: "Arasaka Central: Mídia", annotations: { readOnlyHint: true },
-      description: "[Arasaka Central] Lista a mídia dos módulos num lugar só: músicas baixadas no Arasaka Radioport, sons e músicas do Arasaka Synth, prints e gravações do Arasaka Scanner, imagens do Arasaka Optics e vídeos do Arasaka Braindance. Devolve o caminho de cada arquivo, para usar em outras ferramentas (ex.: video_import_media, som_import_audio, foto_open_image). can_use_in_videos=false: a licença não permite usar a música em vídeos.",
+    def: { name: "hub_media_library", title: "Central: Mídia", annotations: { readOnlyHint: true },
+      description: "[Central] Lista a mídia dos módulos num lugar só: músicas baixadas no Músicas, sons e músicas do Estúdio, prints e gravações da Captura, imagens do Imagens e vídeos do Vídeo. Devolve o caminho de cada arquivo, para usar em outras ferramentas (ex.: video_import_media, som_import_audio, foto_open_image). can_use_in_videos=false: a licença não permite usar a música em vídeos.",
       inputSchema: { type: "object", properties: { kind: { type: "string", enum: ["audio", "video", "image"] }, query: { type: "string", description: "Palavras do nome, artista ou jogo" },
         from_module: { type: "string", description: "id do módulo (musica, som, captura, foto, video)" }, limit: { type: "integer", minimum: 1, maximum: 100 } } } },
     run: (a = {}) => {
@@ -521,7 +526,7 @@ app.on("will-quit", () => {
   if (hubUpdate && hubUpdate.ready) { try { selfupdate.swap(app); } catch { /* tenta de novo na próxima vez */ } }
 });
 
-// --module=<id>: abre direto num módulo (usado pelo Arasaka Cyberdeck e por atalhos)
+// --module=<id>: abre direto num módulo (usado pelo Lançador e por atalhos)
 function openFromArgv(argv) {
   const a = (argv || []).find((x) => /^--module=/.test(x));
   const id = a && a.slice(9).replace(/[^\w-]/g, "");
