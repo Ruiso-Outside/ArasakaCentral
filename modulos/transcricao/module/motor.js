@@ -202,6 +202,7 @@ module.exports = (dataDir, log = () => {}) => {
     if (guia) { fs.writeFileSync(path.join(dir, "args.txt"), args.join("\n") + "\n"); cmd = ["@args.txt"]; } // acentos: o programa lê UTF-8 do arquivo, não da linha de comando
     log("whisper", p.versao, args.join(" "));
 
+    const fala = []; // partes com fala que o detector achou: [início colado, fim colado, início no arquivo] (veja legendas.js)
     await new Promise((ok, no) => {
       const env = { ...process.env, ...(WIN ? {} : { LD_LIBRARY_PATH: [path.dirname(p.exe), process.env.LD_LIBRARY_PATH].filter(Boolean).join(":") }) };
       const proc = spawn(p.exe, cmd, { cwd: dir, windowsHide: true, stdio: ["ignore", "pipe", "pipe"], env });
@@ -214,7 +215,11 @@ module.exports = (dataDir, log = () => {}) => {
         const x = /^\[(\d+):(\d+):(\d+\.\d+) --> (\d+):(\d+):(\d+\.\d+)\]\s*(.*)$/.exec(l);
         if (x && x[7].trim()) aoVivo({ s: x[1] * 3600 + x[2] * 60 + +x[3], e: x[4] * 3600 + x[5] * 60 + +x[6], t: x[7].trim() });
       });
-      linhas(proc.stderr, (l) => { const x = /progress\s*=\s*(\d+)%/.exec(l); if (x) avanco(Number(x[1]) / 100); else if (l.trim()) { fim.push(l.trim()); if (fim.length > 12) fim.shift(); } });
+      linhas(proc.stderr, (l) => {
+        const f = /vad_segment_info: orig_start: ([\d.]+), orig_end: [\d.]+, vad_start: ([\d.]+), vad_end: ([\d.]+)/.exec(l);
+        if (f) return void fala.push([+f[2], +f[3], +f[1]]);
+        const x = /progress\s*=\s*(\d+)%/.exec(l); if (x) avanco(Number(x[1]) / 100); else if (l.trim()) { fim.push(l.trim()); if (fim.length > 12) fim.shift(); }
+      });
       proc.on("error", (e) => no(new Error(`O motor não abriu: ${e.message}`)));
       proc.on("close", (code) => {
         if (sinal) sinal.removeEventListener("abort", parar);
@@ -225,7 +230,7 @@ module.exports = (dataDir, log = () => {}) => {
       });
     });
     // um caractere cortado no meio não pode perder a transcrição inteira
-    return JSON.parse(fs.readFileSync(saida, "utf8"));
+    return { ...JSON.parse(fs.readFileSync(saida, "utf8")), fala };
   }
 
   return { estado, instalar, apagarModelo, transcrever, placa, escolherPacote, baixar, MODELOS };

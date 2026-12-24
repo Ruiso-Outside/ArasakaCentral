@@ -19,10 +19,26 @@
   }
   const palavras = (seg) => (seg.p && seg.p.length && seg.p.map((w) => w[2]).join("").trim() === String(seg.t).trim() ? seg.p : repartir(seg));
 
+  // Com o detector, o Whisper ouve só as partes com fala, coladas, e o horário das palavras sai nesse tempo colado (o dos
+  // trechos já vem no tempo do arquivo). "fala" diz onde cada parte estava: [[início colado, fim colado, início no arquivo]].
+  function noArquivo(fala, a, b) {
+    const meio = (a + b) / 2, longe = (f) => Math.max(f[0] - meio, meio - f[1], 0);
+    const f = fala.reduce((m, x) => (longe(x) < longe(m) ? x : m)), por = (x) => Math.min(f[1], Math.max(f[0], x)) - f[0] + f[2];
+    return [por(a), por(b)];
+  }
+
   // saída "-ojf" do whisper-cli
   function lerWhisper(json) {
-    const segs = [];
-    for (const x of (json && json.transcription) || []) {
+    const segs = [], lidos = (json && json.transcription) || [];
+    // só converte se isso aproxima as palavras dos trechos: uma versão futura do motor pode já trazer o horário certo
+    const erro = (fala) => lidos.reduce((n, x) => {
+      const k = (x.tokens || []).find((y) => y.offsets && !/^\[_.*\]$/.test(y.text));
+      if (!k) return n;
+      const a = k.offsets.from / 1000, b = k.offsets.to / 1000;
+      return n + Math.abs((fala ? noArquivo(fala, a, b)[0] : a) - x.offsets.from / 1000);
+    }, 0);
+    const fala = json && json.fala && json.fala.length && erro(json.fala) < erro(null) ? json.fala : null;
+    for (const x of lidos) {
       const t = String(x.text || "").trim(), s = x.offsets.from / 1000, e = Math.max(x.offsets.to / 1000, s + 0.1);
       // só sinais ("...", "♪") ou marcas do Whisper ("[BLANK_AUDIO]", "(música)") não são fala
       if (!/[\p{L}\p{N}]/u.test(t) || /^[[(][^\])]*[\])]$/.test(t)) continue;
@@ -30,7 +46,8 @@
       let certo = true, antes = s;
       for (const k of x.tokens || []) {
         if (/^\[_.*\]$/.test(k.text) || !k.text) continue;
-        const a = k.offsets ? k.offsets.from / 1000 : -1, b = k.offsets ? k.offsets.to / 1000 : -1;
+        let a = k.offsets ? k.offsets.from / 1000 : -1, b = k.offsets ? k.offsets.to / 1000 : -1;
+        if (fala && a >= 0) [a, b] = noArquivo(fala, a, b);
         if (a < s - 0.5 || b > e + 0.5 || a < antes - 0.5) certo = false;
         const nova = !p.length || /^\s/.test(k.text) || (CJK.test(k.text) && !/^[\p{P}]/u.test(k.text));
         const ini = Math.min(e, Math.max(antes, a)), fim = Math.min(e, Math.max(ini, b));

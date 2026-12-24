@@ -53,7 +53,8 @@ async function main() {
   const wc = host.mods.get("transcricao").view.webContents, erros = [];
   wc.on("console-message", (e) => { if (e.level === "error") erros.push(e.message.slice(0, 300)); });
   const js = (c) => wc.executeJavaScript(c, true), chamar = (ch, ...a) => js(`Som.chamar(${[ch, ...a].map((x) => JSON.stringify(x)).join(",")})`);
-  const foto = async (n) => { if (!TELAS) return; await espera(500); fs.mkdirSync(TELAS, { recursive: true }); fs.writeFileSync(path.join(TELAS, n + ".png"), (await wc.capturePage()).toPNG()); };
+  const foto = async (n) => { if (!TELAS) return; await espera(500); fs.mkdirSync(TELAS, { recursive: true }); 
+    try { fs.writeFileSync(path.join(TELAS, n + ".png"), (await wc.capturePage()).toPNG()); } catch (e) { console.log("  sem a foto", n, e.message || e); } }; // servidor sem placa de vídeo
   const lista = async () => host.callTool("transcricao", "list_transcriptions", {});
   await ate(() => js("window.PRONTA === true"), 20000, "tela");
   await foto("1-comeco");
@@ -77,6 +78,9 @@ async function main() {
   const t = (await chamar("abrir", v.id)).trechos;
   const ws = t.flatMap((g) => g.p || []);
   ver("palavras com horário em ordem", ws.length > 15 && ws.every((w, i) => w[1] >= w[0] && (!i || w[0] >= ws[i - 1][0]) && w[1] < 11.5), `${ws.length} palavras em ${t.length} trechos`);
+  const ditas = (p) => ws.filter((w) => w[2].trim().toLowerCase().replace(/[^a-z]/g, "") === p).map((w) => w[0]);
+  const asks = ditas("ask"), perto = (a, b) => Math.abs(a - b) < 0.8; // na gravação: "ask not" aos 3,3 s e "ask what you" aos 8,1 s
+  ver("palavras no segundo em que foram ditas", asks.length === 2 && perto(asks[0], 3.3) && perto(asks[1], 8.1), ws.map((w) => `${w[0]}${w[2]}`).join(" "));
   await js(`document.querySelector("video").currentTime = 4`); await espera(800);
   ver("legenda por cima do vídeo", (await js(`document.querySelector(".leg span").textContent`)).length > 5);
   await foto("4-texto");

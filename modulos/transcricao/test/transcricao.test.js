@@ -17,6 +17,15 @@ test("lê o resultado do Whisper e junta os pedaços em palavras", () => {
   assert.deepEqual(r, [{ s: 1, e: 3, t: "Olá, transcrição.", p: [[1, 1.5, "Olá,"], [1.6, 3, " transcrição."]] }]);
 });
 
+test("com o detector de fala, as palavras voltam para o tempo do arquivo", () => {
+  // silêncio até 10 s e entre 11 e 20 s: o motor ouviu tudo colado
+  const fala = [[0, 1, 10], [1.2, 2.2, 20]];
+  const t = [seg(" Oi. Tudo bem?", 10000, 21000, [tk(" Oi", 0, 500), tk(".", 500, 1100), tk(" Tudo", 1150, 1700), tk(" bem", 1700, 2100), tk("?", 2100, 2200)])];
+  assert.deepEqual(L.lerWhisper({ fala, transcription: t })[0].p, [[10, 11, "Oi."], [20, 20.5, " Tudo"], [20.5, 21, " bem?"]]);
+  const certo = [seg(" Tudo bem", 20000, 21000, [tk(" Tudo", 20000, 20500), tk(" bem", 20500, 21000)])]; // motor que já converte
+  assert.deepEqual(L.lerWhisper({ fala, transcription: certo })[0].p, [[20, 20.5, "Tudo"], [20.5, 21, " bem"]]);
+});
+
 test("horário de palavra fora do trecho não é usado; marcas sem fala somem; repetição em série vira uma", () => {
   const fora = L.lerWhisper({ transcription: [seg(" Oi gente", 60000, 62000, [tk(" Oi", 100, 200), tk(" gente", 200, 400)])] });
   assert.equal(fora[0].p, undefined);
