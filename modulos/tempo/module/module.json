@@ -1,0 +1,28 @@
+{
+  "id": "tempo",
+  "name": "Tempo de trabalho",
+  "version": "0.0.0",
+  "description": "Mostra quantas horas foram para cada projeto e cada programa.",
+  "main": "backend.js",
+  "ui": "web/index.html",
+  "icon": "icons/tempo.png",
+  "accent": "#2a2fff",
+  "minHub": "1.8.0",
+  "platforms": ["win32"],
+  "tools": [
+    {
+      "name": "work_time_report",
+      "title": "Ver as horas de trabalho",
+      "readOnly": true,
+      "description": "Horas de trabalho por projeto e por programa num período. Sem datas, responde sobre hoje. Não inclui jogos nem os títulos das janelas.",
+      "input": { "type": "object", "properties": { "from": { "type": "string", "description": "Primeiro dia, AAAA-MM-DD" }, "to": { "type": "string", "description": "Último dia, AAAA-MM-DD (padrão: igual a from)" } } }
+    },
+    {
+      "name": "work_time_now",
+      "title": "Ver o que está sendo contado",
+      "readOnly": true,
+      "description": "Diz se o tempo está sendo contado agora, em qual projeto e programa, e quanto já foi contado hoje.",
+      "input": { "type": "object", "properties": {} }
+    }
+  ]
+}
