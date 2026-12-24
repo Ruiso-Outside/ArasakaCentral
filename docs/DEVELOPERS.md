@@ -176,6 +176,7 @@ Há dois jeitos:
 | `accent` | Cor do card |
 | `source.type` | `github` (Releases) ou `local` (pasta, com `path`) |
 | `source.asset` | Expressão regular que escolhe o arquivo do Release |
+| `source.canal` | Chave do app no `canal.json`, quando o módulo mora numa pasta de outro repositório (não usa os Releases) |
 | `source.prerelease` | `true` para aceitar pré-lançamentos |
 | `install.type` | `portable` (.zip extraído numa pasta) ou `installer` (.exe de instalação) |
 | `install.exe` | Executável do app, relativo à pasta de instalação |
@@ -229,6 +230,14 @@ npm run dist       # gera dist\Central-X-win-x64.zip e dist\hub-app-X.zip
 **Para segurar uma mudança**, deixe-a num branch: tudo o que entra no `main` vai para quem usa.
 
 **App novo:** acrescente em `canal/apps.json` e no `catalog.json`.
+
+**Módulo sem repositório próprio:** o código mora em `modulos/<nome>/` aqui na Central, com a mesma estrutura dos outros (`module/`, `web/`, `scripts/make-module.js`, `package.json`). Em `canal/apps.json`, `repo` vira só a chave no `canal.json`, e `origem` e `pasta` dizem onde está o código:
+
+```json
+{ "repo": "Organizador", "origem": "ArasakaCentral", "pasta": "modulos/organizador" }
+```
+
+No `catalog.json`, a mesma chave vai em `source.canal`. Só as mudanças dentro da pasta viram versão nova do módulo, e elas não geram versão da Central. Os testes de `modulos/<nome>/test/` rodam no workflow **Módulos** (`node --test`).
 
 Dois apps continuam com Release próprio, também automático, pelo workflow [`release-automatico.yml`](../.github/workflows/release-automatico.yml): a Segurança (repositório privado) e os Servidores (as máquinas baixam o agente do último Release). O repositório só precisa de um arquivo assim:
 

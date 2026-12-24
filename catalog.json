@@ -2458,6 +2458,66 @@
           "name": "ระดับเสียง"
         }
       }
+    },
+    {
+      "id": "organizador",
+      "name": "Organizador",
+      "description": "Arruma Downloads e outras pastas pelas suas regras: por tipo, nome, idade ou tamanho. Mostra a prévia antes, desfaz com um clique, pode trabalhar sozinho e separa arquivos repetidos. Nada é apagado. Roda dentro da Central (cerca de 50 KB).",
+      "category": "Produtividade",
+      "icon": "https://raw.githubusercontent.com/Ruiso-Outside/ArasakaCentral/main/modulos/organizador/icons/organizador.png",
+      "accent": "#2a2fff",
+      "source": {
+        "type": "github",
+        "repo": "Ruiso-Outside/ArasakaCentral",
+        "canal": "Organizador",
+        "asset": "^piphin-module-organizador-.*\\.zip$"
+      },
+      "t": {
+        "en": {
+          "name": "Organizer",
+          "description": "Tidies Downloads and other folders by your rules: type, name, age or size. Shows a preview first, undoes with one click, can work on its own and sets duplicate files aside. Nothing is deleted."
+        },
+        "es": {
+          "name": "Organizador",
+          "description": "Ordena Descargas y otras carpetas según tus reglas: tipo, nombre, antigüedad o tamaño. Muestra una vista previa, se deshace con un clic, puede trabajar solo y separa archivos repetidos. No se borra nada."
+        },
+        "th": {
+          "name": "ตัวจัดระเบียบ",
+          "description": "จัดระเบียบดาวน์โหลดและโฟลเดอร์อื่นตามกฎของคุณ: ชนิด ชื่อ อายุ หรือขนาด แสดงตัวอย่างก่อน เลิกทำได้ในคลิกเดียว ทำงานเองได้ และแยกไฟล์ซ้ำ ไม่มีอะไรถูกลบ"
+        },
+        "zh": {
+          "name": "整理器",
+          "description": "按你的规则整理下载和其他文件夹：类型、名称、时间或大小。先显示预览，一键撤销，可自动运行，并分离重复文件。不会删除任何内容。"
+        },
+        "ja": {
+          "name": "整理ツール",
+          "description": "ダウンロードなどのフォルダーを、種類・名前・古さ・サイズのルールで整理。先にプレビューを表示し、ワンクリックで元に戻せ、自動でも動き、重複ファイルも分けます。何も削除しません。"
+        },
+        "ko": {
+          "name": "정리 도구",
+          "description": "다운로드와 다른 폴더를 형식, 이름, 기간, 크기 규칙에 따라 정리합니다. 먼저 미리 보고, 한 번에 되돌리고, 자동으로 실행하며, 중복 파일도 분리합니다. 아무것도 삭제하지 않습니다."
+        },
+        "id": {
+          "name": "Perapi",
+          "description": "Merapikan Unduhan dan folder lain menurut aturan Anda: jenis, nama, umur, atau ukuran. Menampilkan pratinjau dulu, bisa diurungkan sekali klik, bisa berjalan sendiri, dan memisahkan file duplikat. Tidak ada yang dihapus."
+        },
+        "vi": {
+          "name": "Trình sắp xếp",
+          "description": "Sắp xếp Tải xuống và các thư mục khác theo quy tắc của bạn: loại, tên, độ cũ hoặc kích thước. Xem trước, hoàn tác bằng một cú nhấp, có thể tự chạy và tách tệp trùng lặp. Không có gì bị xóa."
+        },
+        "fr": {
+          "name": "Rangement",
+          "description": "Range Téléchargements et d'autres dossiers selon vos règles : type, nom, ancienneté ou taille. Aperçu avant, annulation en un clic, mode automatique et mise de côté des doublons. Rien n'est supprimé."
+        },
+        "de": {
+          "name": "Aufräumer",
+          "description": "Räumt Downloads und andere Ordner nach deinen Regeln auf: Typ, Name, Alter oder Größe. Mit Vorschau, Rückgängig per Klick, Automatik und Aussortieren doppelter Dateien. Nichts wird gelöscht."
+        },
+        "ru": {
+          "name": "Органайзер",
+          "description": "Наводит порядок в Загрузках и других папках по вашим правилам: тип, имя, возраст или размер. Сначала предпросмотр, отмена в один клик, может работать сам и отделяет повторы. Ничего не удаляется."
+        }
+      }
     }
   ],
   "themes": [

@@ -12,14 +12,18 @@ const git = (dir, ...args) => execFileSync("git", ["-C", dir, ...args], { encodi
 const lerJson = (f, padrao) => { try { return JSON.parse(fs.readFileSync(f, "utf8").replace(/^\uFEFF/, "")); } catch { return padrao; } };
 const gravarJson = (f, v) => { fs.mkdirSync(path.dirname(path.resolve(f)), { recursive: true }); fs.writeFileSync(f, JSON.stringify(v, null, 1) + "\n"); };
 
-// apps.json com os padrões de cada tipo preenchidos
+// apps.json com os padrões de cada tipo preenchidos.
+// "repo" é a chave no canal.json; "origem" é o repositório de verdade, quando o módulo mora numa pasta de outro (modulos/ aqui na Central)
 function apps() {
   const j = lerJson(path.join(__dirname, "apps.json"));
   return [
     ...j.modulos.map((a) => ({ pasta: ".", versao: "package.json", montar: ["node", "scripts/make-module.js"], windows: false, ...a, tipo: "modulo" })),
     ...j.apps.map((a) => ({ padrao: 'VERSION = "([^"]+)"', windows: false, ...a, tipo: "app" })),
-  ];
+  ].map((a) => ({ ...a, origem: a.origem || a.repo, dentro: !!a.origem }));
 }
+
+// nos módulos de uma pasta, o arquivo da versão fica dentro dela
+const arquivoDaVersao = (app) => (app.dentro ? `${app.pasta}/${app.versao}` : app.versao);
 
 const partes = (v) => String(v || "0").replace(/^v/, "").split(".").map((x) => parseInt(x, 10) || 0);
 function comparar(a, b) {
@@ -72,4 +76,4 @@ async function api(url) {
   return r.json();
 }
 
-module.exports = { DONO, TENTATIVAS, git, lerJson, gravarJson, apps, comparar, maior, proximaVersao, versaoNoTexto, trocarVersao, impressao, novidades, sha256, api };
+module.exports = { DONO, TENTATIVAS, git, lerJson, gravarJson, apps, arquivoDaVersao, comparar, maior, proximaVersao, versaoNoTexto, trocarVersao, impressao, novidades, sha256, api };

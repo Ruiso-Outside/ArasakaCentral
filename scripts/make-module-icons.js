@@ -26,7 +26,7 @@ const OUT = {
   holo: ["icons/holo.png", "web/assets/salas.svg", "web/assets/holo-192.png", "web/assets/holo-512.png", "web/assets/holo-maskable-512.png"].map((f) => "ArasakaHolo/" + f),
 };
 for (const n of ["daemon", "bridge", "blackwall", "relic", "cyberdeck", "ripperdoc", "shard", "uplink", "gigs", "techie"]) OUT["arasaka-" + n] = qt(n);
-const HUB_FILES = { "llm-local": ["llm-local.png"], macro: ["macro.png"], infohardware: ["infohardware.png"] };
+const HUB_FILES = { "llm-local": ["llm-local.png"], macro: ["macro.png"], infohardware: ["infohardware.png"], organizador: ["../modulos/organizador/icons/organizador.png"] };
 
 // quadrado escuro com a figura em linha clara; maskable: sem cantos (o celular recorta)
 function icon(id, maskable) {

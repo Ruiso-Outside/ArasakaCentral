@@ -1,5 +1,5 @@
 # Abre todos os módulos públicos dentro do motor de módulos da Central, no Windows e no Linux.
-# Cada módulo vem do branch de mesmo nome deste PR, do branch base ou, se eles não existirem, do main.
+# Os módulos de modulos/ vêm deste checkout. Cada um dos outros vem do branch de mesmo nome deste PR, do branch base ou, se eles não existirem, do main.
 name: Módulos
 on:
   push:
@@ -41,6 +41,18 @@ jobs:
               node scripts/make-module.js
             fi
             cp dist/piphin-module-*.zip "$RUNNER_TEMP/zips/" || echo "::warning::$r sem pacote"
+          done
+          # módulos que moram aqui mesmo
+          for d in "$GITHUB_WORKSPACE"/modulos/*/; do
+            [ -f "$d/package.json" ] || continue
+            (cd "$d" && node scripts/make-module.js && cp dist/piphin-module-*.zip "$RUNNER_TEMP/zips/")
+          done
+      - name: Testes dos módulos que moram aqui
+        shell: bash
+        run: |
+          for d in modulos/*/; do
+            [ -d "$d/test" ] || continue
+            (cd "$d" && node --test) || exit 1
           done
       - name: Abre cada módulo
         shell: bash

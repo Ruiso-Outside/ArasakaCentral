@@ -16,7 +16,8 @@
     { "repo": "ArasakaEurodolar" },
     { "repo": "ArasakaFaceplate" },
     { "repo": "ArasakaHolo", "versao": "web/js/app.js", "padrao": "const VERSION = \"([^\"]+)\"", "montar": ["node", "scripts/build.js"] },
-    { "repo": "ArasakaAudio" }
+    { "repo": "ArasakaAudio" },
+    { "repo": "Organizador", "origem": "ArasakaCentral", "pasta": "modulos/organizador" }
   ],
   "apps": [
     { "repo": "ArasakaDaemon", "versao": "arasaka_daemon/app.py", "windows": true },

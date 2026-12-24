@@ -45,6 +45,14 @@ function unzip(zip, dir) {
 // itens de menu/abas da tela, achados pelo jeito que os módulos marcam a navegação
 const TABS = `[...document.querySelectorAll("[data-tab],[data-view],[data-nav],[data-page],.p-subnav button,nav button,.tabs button")].filter((e) => e.offsetParent && !e.disabled)`;
 
+// Sem placa de vídeo, o Chromium às vezes ainda não desenhou o primeiro quadro e a captura falha (UnknownVizError)
+async function capture(wc) {
+  for (let i = 0; ; i++) {
+    try { return await wc.capturePage(); }
+    catch (e) { if (i >= 4) throw e; wc.invalidate(); await wait(500); }
+  }
+}
+
 async function testModule(host, id) {
   const r = { id, ok: true, checks: [] };
   const check = (name, ok, extra = "") => {
@@ -64,7 +72,7 @@ async function testModule(host, id) {
   if (wc.isLoading()) await limit(new Promise((ok) => wc.once("did-stop-loading", ok)), 60000, "carregar a tela").catch((e) => errors.push(e.message));
   await wait(2500);
   const js = (code) => limit(wc.executeJavaScript(code, true), 15000, "tela");
-  const shot = async (n) => { if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); fs.writeFileSync(path.join(SHOTS, `${id}-${n}.png`), (await wc.capturePage()).toPNG()); } };
+  const shot = async (n) => { if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); fs.writeFileSync(path.join(SHOTS, `${id}-${n}.png`), (await capture(wc)).toPNG()); } };
   try {
     const text = await js("document.body.innerText.trim().length");
     check("tela com conteúdo", text > 20, `${text} letras`);

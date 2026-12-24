@@ -9,9 +9,9 @@ const C = require("./comum");
 function montar(app, item, saida) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "canal-"));
   // no Windows o git trocaria os fins de linha, e os scripts do Linux dentro do pacote parariam de funcionar
-  execFileSync("git", ["clone", "-q", "-c", "core.autocrlf=false", `https://github.com/${C.DONO}/${app.repo}`, dir], { stdio: "inherit" });
+  execFileSync("git", ["clone", "-q", "-c", "core.autocrlf=false", `https://github.com/${C.DONO}/${app.origem}`, dir], { stdio: "inherit" });
   C.git(dir, "checkout", "-q", item.commit);
-  const arq = path.join(dir, app.versao);
+  const arq = path.join(dir, C.arquivoDaVersao(app));
   fs.writeFileSync(arq, C.trocarVersao(app, fs.readFileSync(arq, "utf8"), item.versao));
   fs.mkdirSync(saida, { recursive: true });
 

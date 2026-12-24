@@ -1,0 +1,12 @@
+{
+  "name": "central-organizador",
+  "productName": "Organizador",
+  "version": "1.0.0",
+  "description": "Organizador de arquivos por regras, com prévia e desfazer: módulo da Central",
+  "author": "Piphin Studio",
+  "private": true,
+  "scripts": {
+    "module": "node scripts/make-module.js",
+    "test": "node --test"
+  }
+}

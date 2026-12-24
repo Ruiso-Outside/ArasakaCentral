@@ -62,7 +62,7 @@ async function main() {
       if (motivo) { falhar(canal, item, motivo); falhas++; continue; }
       files = nomes.map((n) => ({ name: n, url: `https://github.com/${REPO}/releases/download/${TAG}/${n}`, size: fs.statSync(path.join(dir, n)).size, sha256: C.sha256(path.join(dir, n)) }));
       enviar.push(...nomes.map((n) => path.join(dir, n)));
-      notas = item.novidades; em = new Date().toISOString(); pagina = `https://github.com/${C.DONO}/${item.repo}/commits/${item.commit}`;
+      notas = item.novidades; em = new Date().toISOString(); pagina = `https://github.com/${C.DONO}/${app.origem}/commits/${item.commit}${app.dentro ? "/" + app.pasta : ""}`;
     }
     canal.apps[item.repo] = { version: item.versao, commit: item.commit, impressao: item.impressao, publishedAt: em, notes: notas, page: pagina, files, anterior: antes ? antes.files.map((f) => f.name) : [] };
     delete canal.falhas[item.repo];
