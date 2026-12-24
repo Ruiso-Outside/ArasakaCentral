@@ -1,0 +1,12 @@
+{
+  "name": "central-tempo",
+  "productName": "Tempo de trabalho",
+  "version": "1.0.0",
+  "description": "Horas de trabalho por projeto e por programa: módulo da Central",
+  "author": "Piphin Studio",
+  "private": true,
+  "scripts": {
+    "module": "node scripts/make-module.js",
+    "test": "node --test"
+  }
+}
