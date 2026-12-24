@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' http://127.0.0.1:*; connect-src 'self' http://127.0.0.1:*; img-src 'self' data: piphin:; style-src 'self' 'unsafe-inline' piphin:; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; font-src 'self' data: piphin:">
+  <title>Transcrição</title>
+  <link rel="stylesheet" href="piphin://ui/kit.css">
+  <link rel="stylesheet" href="piphin://ui/icons.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="p-subnav">
+    <button class="tab active" data-tab="textos"><i class="i i-file-text"></i>Transcrições</button>
+    <button class="tab" data-tab="ajustes"><i class="i i-settings"></i>Ajustes</button>
+    <div class="grow"></div>
+    <div class="grav" id="grav" hidden><span class="dot live"></span><b class="num" id="gravTempo">0:00</b>
+      <span class="nivel" title="Microfone"><i class="i i-mic"></i><span><i id="nivelMic"></i></span></span><span class="nivel" title="Som do PC"><i class="i i-volume-2"></i><span><i id="nivelSom"></i></span></span>
+      <button class="btn sm danger" id="gravParar"><i class="i i-square"></i>Parar e transcrever</button></div>
+  </nav>
+
+  <main class="tela" id="tab-textos">
+    <aside class="lado">
+      <div class="acoes">
+        <button class="btn primary" id="adicionar" title="Escolher áudios ou vídeos (Ctrl+O)"><i class="i i-plus"></i>Adicionar arquivos</button>
+        <div class="par"><button class="btn sm" id="gravar"><i class="i i-mic"></i>Gravar reunião</button><button class="btn sm" id="daMidia" hidden><i class="i i-library"></i>Da Mídia</button></div>
+      </div>
+      <div class="lista" id="lista"></div>
+    </aside>
+    <section class="papel" id="papel"></section>
+  </main>
+
+  <main class="tela rola" id="tab-ajustes" hidden>
+    <div class="p-page">
+      <div class="p-head"><div><h1>Ajustes</h1><p>Tudo acontece no seu PC. A internet só é usada para baixar o motor, uma vez.</p></div></div>
+      <div class="settings">
+        <div class="set coluna"><div><h4>Qualidade</h4><p>As mais leves terminam antes e erram mais.</p></div><div class="modelos" id="modelos"></div></div>
+        <div class="set"><div><h4>Motor</h4><p id="motorInfo"></p></div><button class="btn sm" id="motorTrocar" hidden></button></div>
+        <div class="set"><div><h4>Idioma da fala</h4><p>Vale para os próximos arquivos. O automático decide pelos primeiros segundos.</p></div><select id="idioma"></select></div>
+        <div class="set coluna"><div><h4>Nomes e termos</h4><p>Nomes de pessoas, marcas e palavras da sua área, separados por vírgula. Ajuda a escrever certo.</p></div><textarea id="termos" rows="2" class="notranslate" maxlength="600"></textarea></div>
+        <div class="set"><div><h4>Tamanho da linha da legenda</h4><p>Letras por linha, em até duas linhas. Para vídeo em pé, use a curta.</p></div><div class="seg" id="colunas"><button data-v="26">Curta</button><button data-v="42">Normal</button></div></div>
+        <div class="set"><div><h4>Horários no texto</h4><p>Marca o minuto de cada parágrafo ao copiar e ao salvar como texto.</p></div><label class="switch"><input type="checkbox" id="horarios"><span></span></label></div>
+        <div class="set"><div><h4>Avisar quando terminar</h4><p>Notificação quando a transcrição acaba e você está em outra tela.</p></div><label class="switch"><input type="checkbox" id="notificar"><span></span></label></div>
+        <div class="set"><div class="min0"><h4>Pasta das gravações</h4><p class="caminho notranslate" id="gravacoes"></p></div><button class="btn sm" id="pasta"><i class="i i-folder-open"></i>Mudar</button></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="solte" id="solte" hidden><div><i class="i i-download"></i><b>Solte para transcrever</b><span>Áudios e vídeos</span></div></div>
+  <div id="janela"></div>
+  <div class="toasts" id="toasts"></div>
+  <script src="js/legendas.js"></script>
+  <script src="js/som.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
