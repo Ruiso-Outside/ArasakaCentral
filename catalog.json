@@ -1995,11 +1995,11 @@
   "themes": [
     {
       "id": "arasaka-zorin",
-      "name": "Arasaka Zorin",
-      "description": "Tema Arasaka completo para o sistema, do boot ao terminal: GRUB, tela de carregamento, login, janelas, ícones, cursores, sons, wallpapers e efeitos.",
+      "name": "Lago",
+      "description": "Um lago de lanternas de papel no sistema inteiro, da inicialização ao terminal: GRUB, tela de carregamento, login, janelas, ícones, cursores, sons, fundos e efeitos.",
       "category": "Tema",
       "icon": "icons/arasaka-zorin.png",
-      "accent": "#e3121f",
+      "accent": "#ffb454",
       "supports": [
         {
           "id": "zorin",
@@ -2039,47 +2039,47 @@
       ],
       "t": {
         "en": {
-          "description": "Complete Arasaka theme for the system, from boot to terminal: GRUB, boot splash, login, windows, icons, cursors, sounds, wallpapers and effects.",
+          "description": "A lake of paper lanterns across the whole system, from boot to terminal: GRUB, boot splash, login, windows, icons, cursors, sounds, wallpapers and effects.",
           "category": "Theme"
         },
         "es": {
-          "description": "Tema Arasaka completo para el sistema, del arranque a la terminal: GRUB, pantalla de carga, inicio de sesión, ventanas, iconos, cursores, sonidos, fondos y efectos.",
+          "description": "Un lago de farolillos de papel en todo el sistema, del arranque a la terminal: GRUB, pantalla de carga, inicio de sesión, ventanas, iconos, cursores, sonidos, fondos y efectos.",
           "category": "Tema"
         },
         "th": {
-          "description": "ธีม Arasaka ครบชุดสำหรับระบบ ตั้งแต่บูตจนถึงเทอร์มินัล: GRUB หน้าจอโหลด ล็อกอิน หน้าต่าง ไอคอน เคอร์เซอร์ เสียง วอลเปเปอร์ และเอฟเฟกต์",
+          "description": "ทะเลสาบโคมกระดาษทั่วทั้งระบบ ตั้งแต่บูตจนถึงเทอร์มินัล: GRUB หน้าจอโหลด ล็อกอิน หน้าต่าง ไอคอน เคอร์เซอร์ เสียง วอลเปเปอร์ และเอฟเฟกต์",
           "category": "ธีม"
         },
         "zh": {
-          "description": "完整的 Arasaka 系统主题，从开机到终端：GRUB、启动画面、登录、窗口、图标、光标、声音、壁纸和特效。",
+          "description": "让整个系统变成一片纸灯笼湖，从开机到终端：GRUB、启动画面、登录、窗口、图标、光标、声音、壁纸和特效。",
           "category": "主题"
         },
         "ja": {
-          "description": "起動からターミナルまでの Arasaka システムテーマ：GRUB、起動画面、ログイン、ウィンドウ、アイコン、カーソル、サウンド、壁紙、エフェクト。",
+          "description": "起動からターミナルまで、システム全体が紙灯籠の浮かぶ湖に：GRUB、起動画面、ログイン、ウィンドウ、アイコン、カーソル、サウンド、壁紙、エフェクト。",
           "category": "テーマ"
         },
         "ko": {
-          "description": "부팅부터 터미널까지 완전한 Arasaka 시스템 테마: GRUB, 부팅 화면, 로그인, 창, 아이콘, 커서, 사운드, 배경화면, 효과.",
+          "description": "부팅부터 터미널까지 시스템 전체를 종이 등불이 떠 있는 호수로: GRUB, 부팅 화면, 로그인, 창, 아이콘, 커서, 사운드, 배경화면, 효과.",
           "category": "테마"
         },
         "id": {
-          "description": "Tema Arasaka lengkap untuk sistem, dari boot hingga terminal: GRUB, layar pemuatan, login, jendela, ikon, kursor, suara, wallpaper, dan efek.",
+          "description": "Danau lentera kertas di seluruh sistem, dari boot hingga terminal: GRUB, layar pemuatan, login, jendela, ikon, kursor, suara, wallpaper, dan efek.",
           "category": "Tema"
         },
         "vi": {
-          "description": "Giao diện Arasaka đầy đủ cho hệ thống, từ khởi động đến terminal: GRUB, màn hình tải, đăng nhập, cửa sổ, biểu tượng, con trỏ, âm thanh, hình nền và hiệu ứng.",
+          "description": "Hồ đèn lồng giấy cho cả hệ thống, từ khởi động đến terminal: GRUB, màn hình tải, đăng nhập, cửa sổ, biểu tượng, con trỏ, âm thanh, hình nền và hiệu ứng.",
           "category": "Giao diện"
         },
         "fr": {
-          "description": "Thème Arasaka complet pour le système, du démarrage au terminal : GRUB, écran de chargement, connexion, fenêtres, icônes, curseurs, sons, fonds d'écran et effets.",
+          "description": "Un lac de lanternes en papier dans tout le système, du démarrage au terminal : GRUB, écran de chargement, connexion, fenêtres, icônes, curseurs, sons, fonds d'écran et effets.",
           "category": "Thème"
         },
         "de": {
-          "description": "Komplettes Arasaka-Design für das System, vom Start bis zum Terminal: GRUB, Ladebildschirm, Anmeldung, Fenster, Symbole, Mauszeiger, Klänge, Hintergründe und Effekte.",
+          "description": "Ein See voller Papierlaternen für das ganze System, vom Start bis zum Terminal: GRUB, Ladebildschirm, Anmeldung, Fenster, Symbole, Mauszeiger, Klänge, Hintergründe und Effekte.",
           "category": "Design"
         },
         "ru": {
-          "description": "Полная тема Arasaka для системы, от загрузки до терминала: GRUB, экран загрузки, вход, окна, значки, курсоры, звуки, обои и эффекты.",
+          "description": "Озеро бумажных фонариков во всей системе, от загрузки до терминала: GRUB, экран загрузки, вход, окна, значки, курсоры, звуки, обои и эффекты.",
           "category": "Тема"
         }
       }
