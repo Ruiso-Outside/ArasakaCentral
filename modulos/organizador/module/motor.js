@@ -44,6 +44,7 @@ async function mover(de, para) {
 
 function criarMotor({ dataDir, proibida = P.proibida, agora = () => Date.now() }) {
   const RUNS = path.join(dataDir, "movimentos");
+  let ultimo = 0;
 
   // ------------------------------------------------------------ prévia
   // Devolve { mover: [{ nome, size, mtimeMs, para, regra }], ficam: [{ nome, size, motivo }] }
@@ -107,7 +108,8 @@ function criarMotor({ dataDir, proibida = P.proibida, agora = () => Date.now() }
   // movimentos: [{ de, para, size, mtimeMs, regra }]
   async function executar(tipo, pasta, movimentos, aoAndar = () => {}) {
     if (!movimentos.length) return { id: null, movidos: 0, falhas: [] };
-    const id = new Date(agora()).toISOString().replace(/[:.]/g, "-") + "-" + crypto.randomBytes(2).toString("hex");
+    ultimo = Math.max(agora(), ultimo + 1); // duas organizações no mesmo milissegundo: a última continua sendo a última
+    const id = new Date(ultimo).toISOString().replace(/[:.]/g, "-") + "-" + crypto.randomBytes(2).toString("hex");
     const fd = abrir(id), falhas = [], feitos = [];
     let movidos = 0, bytes = 0;
     try {
