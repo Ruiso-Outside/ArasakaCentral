@@ -567,8 +567,25 @@
     }
    ],
    "anterior": []
+  },
+  "Transcricao": {
+   "version": "1.0.0",
+   "commit": "e2b34992dd62052505940f8ceaa974b8b5cf9773",
+   "impressao": "a8f72ddeae3e3c13614f60b2c873cc7ee60a4037c49e52c3a21b63806918fdc8",
+   "publishedAt": "2026-12-24T22:22:06.971Z",
+   "notes": "- Transcrição: horário das palavras certo quando o detector pula silêncios\n- Transcrição: módulo novo que transforma gravações, reuniões e vídeos em texto e legenda",
+   "page": "https://github.com/Ruiso-Outside/ArasakaCentral/commits/e2b34992dd62052505940f8ceaa974b8b5cf9773/modulos/transcricao",
+   "files": [
+    {
+     "name": "piphin-module-transcricao-1.0.0.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaCentral/releases/download/canal/piphin-module-transcricao-1.0.0.zip",
+     "size": 607959,
+     "sha256": "9079090ad3c06fb336e65e496a8df5dfa6fba6f3b9981534476f36479922e892"
+    }
+   ],
+   "anterior": []
   }
  },
  "falhas": {},
- "gerado": "2026-12-24T22:20:09.610Z"
+ "gerado": "2026-12-24T22:22:09.426Z"
 }
