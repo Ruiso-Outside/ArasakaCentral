@@ -4,7 +4,7 @@ Como a Central funciona por dentro, como fazer módulos, como acrescentar apps a
 
 O código está publicado para consulta. O uso é regido pela [licença](../LICENSE.md) (PolyForm Strict 1.0.0): modificações, redistribuição e uso comercial não são permitidos.
 
-Central dos apps da **Piphin Studio** no PC: baixa, instala, atualiza, abre e desinstala todos os softwares a partir de uma tela só. Os apps vêm dos **Releases do GitHub** e a lista de apps fica num catálogo (`catalog.json`), então dá para adicionar apps novos (AutoClick, Macro...) sem mexer no código.
+Central dos apps da **Piphin Studio** no PC: baixa, instala, atualiza, abre e desinstala todos os softwares a partir de uma tela só. Os apps vêm do **canal de atualização** (montado sozinho a partir do `main` de cada app) ou dos **Releases do GitHub**, e a lista de apps fica num catálogo (`catalog.json`), então dá para adicionar apps novos (AutoClick, Macro...) sem mexer no código.
 
 ## Instalar
 1. Antes de extrair, clique com o botão direito no `.zip` baixado, escolha **Propriedades**, marque **Desbloquear** e clique em **OK**.
@@ -16,7 +16,7 @@ Igual à IA local: o `.exe` é o do Electron oficial, sem modificações, por is
 ## O que ele faz
 - **Biblioteca**: apps instalados, com botão **Abrir**. Instalações feitas antes do Hub são encontradas pelos atalhos do Menu Iniciar/Área de Trabalho (ou pelo botão **Já tenho instalado...**).
 - **Explorar**: todos os apps do catálogo, com **Instalar**.
-- **Atualizações**: compara a versão instalada com o último Release do GitHub. **Atualizar tudo** de uma vez. Ao abrir e a cada 6 horas o Hub verifica de novo (e avisa com uma notificação).
+- **Atualizações**: compara a versão instalada com a do canal de atualização (ou, fora dele, com o último Release do GitHub). **Atualizar tudo** de uma vez. Ao abrir e a cada hora o Hub verifica de novo (e avisa com uma notificação).
 - **Detalhes** (clique num card): novidades da versão, pasta, espaço em disco, abrir pasta, reinstalar, desinstalar.
 - Downloads conferidos por **SHA-256** (o GitHub publica o hash de cada arquivo). Se o app estiver aberto, o Hub pergunta antes de fechá-lo.
 - Atualização **sem perder dados**: a versão nova é extraída ao lado, as pastas marcadas em `keep` são mantidas, e se algo falhar a versão anterior volta.
@@ -208,23 +208,59 @@ A versão de cada Release vem da **tag** (`v1.2.3`). Para o Hub reconhecer um ap
 ```
 npm install
 npm start          # roda o Hub
+npm test           # decisões do canal de atualização
 npm run check      # teste rápido sem interface: catálogo, detecção e GitHub
 npm run icon       # redesenha icons/hub.png e hub.ico
 npm run dist       # gera dist\Central-X-win-x64.zip e dist\hub-app-X.zip
 ```
 
-### Publicar uma versão do Hub
-1. Aumente `"version"` no `package.json`, faça o commit e rode `npm run dist`.
-2. Rode `npm run release -- notas.md` (o arquivo de notas é opcional). Ele envia o código, cria a tag `vX.Y.Z` e o Release com `Central-X.Y.Z-win-x64.zip` (instalação nova) e `hub-app-X.Y.Z.zip` (atualização automática). Usa a variável `GH_TOKEN` ou, sem ela, o login do GitHub salvo no Git.
+## Canal de atualização
+**Para lançar uma mudança, basta ela entrar no `main` do app.** Não precisa trocar versão, criar tag nem Release.
 
-Em até uma hora, todos os Hubs abertos baixam a versão nova e perguntam se podem reiniciar.
+1. A cada 15 minutos (o GitHub às vezes atrasa) o workflow [`canal.yml`](../.github/workflows/canal.yml) olha o `main` de cada app da lista [`canal/apps.json`](../canal/apps.json). Se só mudou documentação ou teste, nada sai.
+2. Monta o pacote e testa. Módulos são abertos dentro da Central no Windows e no Linux (`test/modulos.js`); apps de janela só saem se os testes do próprio repositório passaram naquele commit.
+3. Guarda os pacotes no pré-release `canal` deste repositório e escreve a versão, o tamanho e o SHA-256 de todos em `canal.json`, no branch `canal`.
+4. A Central lê esse arquivo ao abrir e a cada hora (uma consulta para todos os apps) e confere o SHA-256 do que baixa. Se o canal não responder, usa os Releases.
+
+**Versão:** a do código vale quando é mais nova que a publicada (mude para `2.0.0` quando quiser marcar algo grande). Senão, a correção sobe sozinha: 1.4.3 → 1.4.4. As novidades são os títulos dos commits.
+
+**Se um app não passar**, ele continua na versão anterior, o GitHub manda um e-mail e a aba Desenvolvedor mostra o motivo. São 3 tentativas por commit; depois, um commit novo ou **Actions → Canal → Run workflow** tenta de novo. Esse botão também serve para não esperar os 15 minutos.
+
+**Para segurar uma mudança**, deixe-a num branch: tudo o que entra no `main` vai para quem usa.
+
+**App novo:** acrescente em `canal/apps.json` e no `catalog.json`.
+
+Dois apps continuam com Release próprio, também automático, pelo workflow [`release-automatico.yml`](../.github/workflows/release-automatico.yml): a Segurança (repositório privado) e os Servidores (as máquinas baixam o agente do último Release). O repositório só precisa de um arquivo assim:
+
+```yaml
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  release:
+    uses: Ruiso-Outside/ArasakaCentral/.github/workflows/release-automatico.yml@main
+    with:
+      nome: Segurança
+```
+
+O Construct e os apps antigos separados do Windows (IA local, Macros e Hardware, que viraram módulos) não fazem parte do canal.
+
+### Versão da Central
+A própria Central sai sozinha pelo [`central.yml`](../.github/workflows/central.yml): uma mudança no programa que entra no `main` vira um Release com a mesma regra de versão, e as Centrais abertas a baixam em até uma hora e perguntam se podem reiniciar. Mudar só o `catalog.json` não precisa de versão: ele é lido direto do `main`.
+
+Uma versão nova do Electron só chega a quem baixar o pacote completo, porque a atualização automática troca apenas `resources/app`.
+
+Se o GitHub Actions estiver fora do ar, dá para publicar à mão: `npm run dist` e depois `npm run release -- notas.md`.
 
 ## Estrutura
 | Arquivo | Conteúdo |
 |---|---|
 | `main.js` / `preload.js` | Janela, ponte com a interface, verificação periódica |
 | `lib/apps.js` | Catálogo, detecção e ações (instalar, atualizar, desinstalar, abrir) |
-| `lib/sources.js` | Consulta dos Releases do GitHub / pasta local |
+| `lib/sources.js` | Consulta do canal de atualização, dos Releases do GitHub e da pasta local |
+| `canal/` | Monta e publica os pacotes dos apps (roda no GitHub Actions) |
 | `lib/download.js` | Download com progresso, cancelamento e SHA-256 |
 | `lib/selfupdate.js` | Atualização do próprio Hub |
 | `lib/util.js` | Registro, processos, versões, extração de `.zip` |

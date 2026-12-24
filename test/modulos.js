@@ -31,6 +31,8 @@ shell.openExternal = async () => {};
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const limit = (p, ms, what) => Promise.race([p, wait(ms).then(() => { throw new Error(`${what}: passou de ${ms / 1000} s`); })]);
 const results = [];
+const arquivos = {}; // id -> pacote testado (o canal de atualização usa para saber o que pode publicar)
+let incompleto = false;
 
 function unzip(zip, dir) {
   fs.mkdirSync(dir, { recursive: true });
@@ -103,17 +105,19 @@ async function main() {
   await win.loadURL("about:blank");
   const dir = path.join(TMP, "modules");
   const ids = [];
+  let outros = 0;
   for (const f of fs.readdirSync(ZIPS).filter((x) => /^piphin-module-.*\.zip$/.test(x)).sort()) {
     const tmp = path.join(TMP, "x" + ids.length);
     unzip(path.join(ZIPS, f), tmp);
     const mf = JSON.parse(fs.readFileSync(path.join(tmp, "module.json"), "utf8").replace(/^\uFEFF/, ""));
     if (ONLY.length && !ONLY.includes(mf.id)) continue;
-    if (mf.platforms && !mf.platforms.includes(process.platform)) { console.log(`\n${mf.id}: não é para este sistema`); continue; }
+    if (mf.platforms && !mf.platforms.includes(process.platform)) { console.log(`\n${mf.id}: não é para este sistema`); outros++; continue; }
     fs.mkdirSync(dir, { recursive: true });
     fs.renameSync(tmp, path.join(dir, mf.id));
     ids.push(mf.id);
+    arquivos[mf.id] = f;
   }
-  if (!ids.length) throw new Error("nenhum módulo em " + ZIPS);
+  if (!ids.length && !outros) throw new Error("nenhum módulo em " + ZIPS);
   const host = new ModuleHost({ dir, dataDir: path.join(TMP, "data"), logDir: path.join(TMP, "logs"),
     hubVersion: require(path.join(CENTRAL, "package.json")).version, getWindow: () => win });
   host.library = new MediaLibrary({ file: path.join(TMP, "midia.json"), nativeImage });
@@ -128,9 +132,10 @@ async function main() {
 }
 
 app.whenReady().then(async () => {
-  try { await main(); } catch (e) { console.log("ERRO", e); results.push({ id: "teste", ok: false, checks: [] }); }
+  try { await main(); } catch (e) { incompleto = true; console.log("ERRO", e); results.push({ id: "teste", ok: false, checks: [] }); }
   const bad = results.filter((r) => !r.ok);
   console.log(`\n${results.length - bad.length} de ${results.length} módulos sem falhas${bad.length ? ": conferir " + bad.map((r) => r.id).join(", ") : ""}`);
-  if (REPORT) fs.writeFileSync(REPORT, JSON.stringify({ platform: process.platform, results }, null, 1));
+  if (REPORT) fs.mkdirSync(path.dirname(REPORT), { recursive: true });
+  if (REPORT) fs.writeFileSync(REPORT, JSON.stringify({ platform: process.platform, incompleto, arquivos, results }, null, 1));
   app.exit(bad.length ? 1 : 0);
 });

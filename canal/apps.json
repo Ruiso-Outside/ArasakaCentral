@@ -1,0 +1,33 @@
+{
+  "modulos": [
+    { "repo": "ArasakaMikoshi", "pasta": "desktop", "versao": "desktop/package.json" },
+    { "repo": "ArasakaSandevistan" },
+    { "repo": "ArasakaBiomonitor", "windows": true, "versao": "src/InfoHardware/InfoHardware.csproj", "padrao": "<Version>([^<]+)</Version>",
+      "montar": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "build-module.ps1"] },
+    { "repo": "ArasakaOptics" },
+    { "repo": "ArasakaBraindance" },
+    { "repo": "ArasakaSynth" },
+    { "repo": "ArasakaOverclock" },
+    { "repo": "ArasakaNetrunner" },
+    { "repo": "ArasakaRadioport" },
+    { "repo": "ArasakaArcade" },
+    { "repo": "ArasakaScanner" },
+    { "repo": "ArasakaICE" },
+    { "repo": "ArasakaEurodolar" },
+    { "repo": "ArasakaFaceplate" },
+    { "repo": "ArasakaHolo", "versao": "web/js/app.js", "padrao": "const VERSION = \"([^\"]+)\"", "montar": ["node", "scripts/build.js"] },
+    { "repo": "ArasakaAudio" }
+  ],
+  "apps": [
+    { "repo": "ArasakaDaemon", "versao": "arasaka_daemon/app.py", "windows": true },
+    { "repo": "ArasakaBridge", "versao": "arasaka_bridge/core.py" },
+    { "repo": "ArasakaBlackwall", "versao": "arasaka_blackwall/core.py", "windows": true },
+    { "repo": "ArasakaRelic", "versao": "arasaka_relic/core.py", "windows": true },
+    { "repo": "ArasakaCyberdeck", "versao": "arasaka_cyberdeck/core.py", "windows": true },
+    { "repo": "ArasakaRipperdoc", "versao": "arasaka_ripperdoc/core.py" },
+    { "repo": "ArasakaShard", "versao": "arasaka_shard/core.py", "windows": true },
+    { "repo": "ArasakaUplink", "versao": "arasaka_uplink/core.py", "windows": true },
+    { "repo": "ArasakaGigs", "versao": "arasaka_gigs/core.py", "windows": true },
+    { "repo": "ArasakaTechie", "versao": "arasaka_techie/core.py", "windows": true }
+  ]
+}

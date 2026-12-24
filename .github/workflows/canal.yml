@@ -1,0 +1,173 @@
+# Canal de atualização: o que entra no main de um app é montado, testado e chega na Central, sem Release.
+# Guia: docs/DEVELOPERS.md, "Canal de atualização". A lista de apps fica em canal/apps.json.
+name: Canal
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  push:
+    branches: [main]
+    paths: ["canal/**", ".github/workflows/canal.yml"]
+  pull_request: # ensaio: monta e testa todos, sem publicar nada
+    paths: ["canal/**", ".github/workflows/canal.yml"]
+  workflow_dispatch:
+    inputs:
+      so:
+        description: "Só estes repositórios (ex.: ArasakaOptics,ArasakaSynth). Vazio = todos"
+        required: false
+permissions: {}
+concurrency:
+  group: canal-${{ github.event_name == 'pull_request' && github.ref || 'publicar' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  olhar:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: write # só para manter o agendamento ligado (o GitHub desliga depois de 60 dias sem commits aqui)
+    outputs:
+      montar: ${{ steps.plano.outputs.montar }}
+      modulos: ${{ steps.plano.outputs.modulos }}
+      mudou: ${{ steps.plano.outputs.mudou }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lê o canal atual
+        run: |
+          git fetch -q --depth 1 origin canal && git show FETCH_HEAD:canal.json > "$RUNNER_TEMP/canal.json" || echo '{}' > "$RUNNER_TEMP/canal.json"
+      - name: Vê o que mudou
+        id: plano
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SO: ${{ inputs.so }}
+          RAMOS: ${{ github.head_ref }} ${{ github.base_ref }} main
+        run: |
+          ARGS=(); [ "$GITHUB_EVENT_NAME" = schedule ] || ARGS+=(--de-novo)
+          [ "$GITHUB_EVENT_NAME" != pull_request ] || ARGS+=(--ensaio "$RAMOS")
+          [ -z "$SO" ] || ARGS+=(--so "$SO")
+          node canal/olhar.js "$RUNNER_TEMP/canal.json" "$RUNNER_TEMP/plano.json" "${ARGS[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plano
+          path: |
+            ${{ runner.temp }}/plano.json
+            ${{ runner.temp }}/canal.json
+          retention-days: 3
+      - name: Mantém o agendamento ligado
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/canal.yml/enable"
+
+  montar:
+    needs: olhar
+    if: needs.olhar.outputs.montar != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJson(needs.olhar.outputs.montar) }}
+    name: montar ${{ matrix.app.repo }}
+    runs-on: ${{ matrix.app.so }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: plano
+          path: ${{ runner.temp }}/plano
+      - shell: bash
+        run: node canal/montar.js "$RUNNER_TEMP/plano/plano.json" "${{ matrix.app.repo }}" "$RUNNER_TEMP/pacote"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pacote-${{ matrix.app.repo }}
+          path: ${{ runner.temp }}/pacote
+          retention-days: 3
+          if-no-files-found: error
+
+  testar:
+    needs: [olhar, montar]
+    if: ${{ !cancelled() && needs.olhar.outputs.modulos == 'true' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pacote-*
+          path: ${{ runner.temp }}/zips
+          merge-multiple: true
+      - name: Abre cada módulo na Central
+        shell: bash
+        run: |
+          RUN=""; [ "$RUNNER_OS" = Linux ] && RUN="xvfb-run -a"
+          $RUN npx electron --no-sandbox test/modulos.js "$RUNNER_TEMP/zips" --report "$RUNNER_TEMP/testes-$RUNNER_OS.json" || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: testes-${{ runner.os }}
+          path: ${{ runner.temp }}/testes-*.json
+          retention-days: 3
+
+  publicar:
+    needs: [olhar, montar, testar]
+    if: ${{ !cancelled() && needs.olhar.outputs.mudou == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: plano
+          path: ${{ runner.temp }}/plano
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pacote-*
+          path: ${{ runner.temp }}/pacotes
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: testes-*
+          path: ${{ runner.temp }}/testes
+      - name: Publica os pacotes
+        id: publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANAL_ENSAIO: ${{ github.event_name == 'pull_request' && '1' || '' }}
+        run: |
+          # cada artefato vem numa pasta pacote-<Repo>
+          for d in "$RUNNER_TEMP"/pacotes/pacote-*; do [ -d "$d" ] && mv "$d" "$RUNNER_TEMP/pacotes/${d##*/pacote-}"; done
+          node canal/publicar.js "$RUNNER_TEMP/plano/canal.json" "$RUNNER_TEMP/plano/plano.json" "$RUNNER_TEMP/pacotes" "$RUNNER_TEMP/testes"
+      - name: Atualiza o canal.json
+        if: github.event_name != 'pull_request'
+        run: |
+          DIR="$RUNNER_TEMP/ramo"
+          if git fetch -q --depth 1 origin canal; then git worktree add -q "$DIR" FETCH_HEAD; else git worktree add -q --detach "$DIR" && git -C "$DIR" checkout -q --orphan canal && git -C "$DIR" rm -rfq .; fi
+          cp "$RUNNER_TEMP/plano/canal.json" "$DIR/canal.json"
+          cd "$DIR"
+          git add canal.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Canal atualizado"
+          git push -q origin HEAD:refs/heads/canal
+      - name: Avisa se algum app não saiu
+        if: steps.publicar.outputs.falhas != '0'
+        run: echo "Algum app não passou e continua na versão anterior (veja o passo Publica os pacotes)."; exit 1
