@@ -182,6 +182,7 @@ function applyStartWithWindows() {
 async function stopModules() {
   if (modulesStopped || !modules) return;
   await modules.stopAll();
+  if (library) library.flush();
   modulesStopped = true;
 }
 
