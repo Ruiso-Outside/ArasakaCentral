@@ -27,11 +27,21 @@ on:
         default: main
 permissions:
   contents: read
+defaults:
+  run:
+    shell: bash
+# Cada etapa monta o pacote de novo, do mesmo commit, em vez de passar por artefatos: nos repositórios privados eles
+# gastam a cota de armazenamento da conta, e com a cota cheia nada sairia.
 jobs:
-  montar:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+  testar:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     steps:
+      - run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -51,63 +61,52 @@ jobs:
         env:
           ARQUIVOS: ${{ inputs.arquivos }}
         run: |
-          mkdir -p "$RUNNER_TEMP/saida/pacotes"
-          for p in $ARQUIVOS; do cp dist/$p "$RUNNER_TEMP/saida/pacotes/"; done
-          cp "$RUNNER_TEMP/notas.md" "$RUNNER_TEMP/saida/"
-          node -p 'require("./package.json").version' > "$RUNNER_TEMP/saida/versao.txt"
-          ls -la "$RUNNER_TEMP/saida/pacotes"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: saida
-          path: ${{ runner.temp }}/saida
-          retention-days: 3
-
-  testar:
-    needs: montar
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, ubuntu-latest]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          repository: Ruiso-Outside/ArasakaCentral
-          ref: ${{ inputs.central }}
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm ci
-      - uses: actions/download-artifact@v4
-        with:
-          name: saida
-          path: ${{ runner.temp }}/saida
+          mkdir -p "$RUNNER_TEMP/pacotes"
+          for p in $ARQUIVOS; do cp dist/$p "$RUNNER_TEMP/pacotes/"; done
+          ls -la "$RUNNER_TEMP/pacotes"
       - name: Abre o módulo na Central
-        shell: bash
+        working-directory: .central
         run: |
+          npm ci
           RUN=""; [ "$RUNNER_OS" = Linux ] && RUN="xvfb-run -a"
-          $RUN npx electron --no-sandbox test/modulos.js "$RUNNER_TEMP/saida/pacotes"
+          $RUN npx electron --no-sandbox test/modulos.js "$RUNNER_TEMP/pacotes"
 
   publicar:
-    needs: [montar, testar]
+    needs: testar
     if: inputs.publicar
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
         with:
-          name: saida
-          path: saida
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Ruiso-Outside/ArasakaCentral
+          ref: ${{ inputs.central }}
+          path: .central
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node .central/canal/versao.js package.json --notas "$RUNNER_TEMP/notas.md"
+      - run: ${{ inputs.montar }}
+      - name: Separa os arquivos
+        env:
+          ARQUIVOS: ${{ inputs.arquivos }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/pacotes"
+          for p in $ARQUIVOS; do cp dist/$p "$RUNNER_TEMP/pacotes/"; done
+          ls -la "$RUNNER_TEMP/pacotes"
       - name: Publica (rascunho até todos os arquivos subirem)
         env:
           GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
           NOME: ${{ inputs.nome }}
         run: |
-          V="$(cat saida/versao.txt)"
-          gh release create "v$V" saida/pacotes/* --draft --target "$GITHUB_SHA" --title "$NOME $V" --notes-file saida/notas.md
+          V="$(node -p 'require("./package.json").version')"
+          gh release create "v$V" "$RUNNER_TEMP"/pacotes/* --draft --target "$GITHUB_SHA" --title "$NOME $V" --notes-file "$RUNNER_TEMP/notas.md"
           gh release edit "v$V" --draft=false --latest
