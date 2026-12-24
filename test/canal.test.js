@@ -32,8 +32,16 @@ test("documentação e testes não viram versão nova; código vira", () => {
 
 test("todo app público do catálogo está no canal, menos os Servidores (o agente das máquinas vem do Release)", () => {
   const cat = require("../catalog.json");
-  const repos = new Set([...cat.apps, ...cat.modules].filter((a) => !a.private).map((a) => a.source.repo.split("/")[1]).filter((r) => r !== "ArasakaDatafort"));
+  const repos = new Set([...cat.apps, ...cat.modules].filter((a) => !a.private).map((a) => a.source.canal || a.source.repo.split("/")[1]).filter((r) => r !== "ArasakaDatafort"));
   assert.deepEqual([...repos].sort(), C.apps().map((a) => a.repo).sort());
+});
+
+test("módulo que mora numa pasta da Central: chave própria no canal, repositório de origem e versão dentro da pasta", () => {
+  for (const a of C.apps()) {
+    assert.equal(a.dentro, a.origem !== a.repo);
+    assert.equal(C.arquivoDaVersao(a), a.dentro ? `${a.pasta}/${a.versao}` : a.versao);
+    if (a.dentro) assert.ok(a.pasta && a.pasta !== ".", `${a.repo}: falta a pasta`);
+  }
 });
 
 test("apps de janela esperam os testes do repositório", () => {
@@ -84,6 +92,12 @@ test("a Central usa o canal, com uma consulta para todos os apps", () => comRede
 test("canal fora do ar: vale o Release", () => comRede(rotas(null), async (S) => assert.equal((await S.latest(APP, {})).version, "1.4.3")));
 test("canal sem SHA-256 ou com endereço estranho é ignorado", async () => {
   for (const f of [{ sha256: null }, { url: "https://exemplo.com/x.zip" }]) await comRede(rotas(canalJson(f)), async (S) => assert.equal((await S.latest(APP, {})).version, "1.4.3"));
+});
+test("módulo com chave própria usa a chave e nunca cai nos Releases do repositório", async () => {
+  const doc = { schema: 1, apps: { Organizador: { version: "1.0.0", files: [{ name: "piphin-module-organizador-1.0.0.zip", url: "https://github.com/Ruiso-Outside/ArasakaCentral/releases/download/canal/o.zip", size: 1, sha256: SHA }] } } };
+  const m = { source: { type: "github", repo: "Ruiso-Outside/ArasakaCentral", canal: "Organizador", asset: "^piphin-module-organizador-.*\\.zip$" } };
+  await comRede(rotas(doc), async (S) => assert.equal((await S.latest(m, {})).version, "1.0.0"));
+  await comRede(rotas(null), async (S, pedidos) => { await assert.rejects(S.latest(m, {})); assert.ok(!pedidos.some((u) => u.includes("/releases/"))); });
 });
 test("app privado nunca passa pelo canal", () => comRede(rotas(canalJson()), async (S, pedidos) => {
   await S.latest({ ...APP, private: true }, { token: "x" });

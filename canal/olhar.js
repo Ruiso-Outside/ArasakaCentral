@@ -20,7 +20,7 @@ function estadoDosTestes(runs) {
 }
 
 async function olhar(app, canal) {
-  const url = `https://github.com/${C.DONO}/${app.repo}`;
+  const url = `https://github.com/${C.DONO}/${app.origem}`;
   const ramos = new Map(execFileSync("git", ["ls-remote", "--heads", url], { encoding: "utf8" }).split("\n").filter(Boolean).map((l) => l.split("\t")).map(([c, r]) => [r.replace("refs/heads/", ""), c]));
   const ramo = (ENSAIO || []).find((r) => ramos.has(r)) || "main";
   const commit = ramos.get(ramo);
@@ -34,8 +34,12 @@ async function olhar(app, canal) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "canal-"));
   try {
     execFileSync("git", ["clone", "-q", "--filter=blob:none", "--no-checkout", "--single-branch", "--branch", ramo, url, dir]);
-    const marca = (ref) => C.impressao(C.git(dir, "ls-tree", "-r", ref));
-    const release = C.maior(C.git(dir, "tag", "--list", "v*").split("\n").filter((t) => /^v\d+\.\d+\.\d+$/.test(t)));
+    // módulo que mora numa pasta: só ela conta, e as tags do repositório são de outro programa
+    const so = app.dentro ? ["--", app.pasta] : [];
+    const arvore = (ref) => C.git(dir, "ls-tree", "-r", ref, ...so);
+    const marca = (ref) => C.impressao(arvore(ref));
+    if (app.dentro && !arvore(commit)) return null; // a pasta ainda não chegou neste branch
+    const release = app.dentro ? "0.0.0" : C.maior(C.git(dir, "tag", "--list", "v*").split("\n").filter((t) => /^v\d+\.\d+\.\d+$/.test(t)));
     const base = { repo: app.repo, tipo: app.tipo, commit, impressao: marca(commit) };
     if (!ENSAIO && atual && atual.impressao === base.impressao) return { ...base, acao: "igual" }; // só documentação ou testes
     if (!ENSAIO && !atual && release !== "0.0.0" && marca(release) === base.impressao) return { ...base, acao: "aproveitar", versao: release.replace(/^v/, "") }; // o último Release já é isto
@@ -48,10 +52,10 @@ async function olhar(app, canal) {
       if (estado === "falhou") return { ...base, acao: "falhou", externo: true, motivo: "os testes do repositório falharam" };
     }
     const publicada = C.maior([release, atual && atual.version]).replace(/^v/, "");
-    const versao = C.proximaVersao(C.versaoNoTexto(app, C.git(dir, "show", `${commit}:${app.versao}`)), publicada);
+    const versao = C.proximaVersao(C.versaoNoTexto(app, C.git(dir, "show", `${commit}:${C.arquivoDaVersao(app)}`)), publicada);
     const desde = atual ? atual.commit : release !== "0.0.0" ? release : null;
     let log = "";
-    try { log = C.git(dir, "log", "--no-merges", "--pretty=%s", "-n", "60", desde ? `${desde}..${commit}` : commit); } catch { /* o histórico foi reescrito */ }
+    try { log = C.git(dir, "log", "--no-merges", "--pretty=%s", "-n", "60", desde ? `${desde}..${commit}` : commit, ...so); } catch { /* o histórico foi reescrito */ }
     return { ...base, acao: "montar", versao, novidades: C.novidades(log) || "Correções e melhorias." };
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
