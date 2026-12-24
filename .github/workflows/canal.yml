@@ -34,7 +34,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Lê o canal atual
         run: |
-          git fetch -q --depth 1 origin canal && git show FETCH_HEAD:canal.json > "$RUNNER_TEMP/canal.json" || echo '{}' > "$RUNNER_TEMP/canal.json"
+          # refs/heads: a tag dos pacotes tem o mesmo nome, e sem isso o git pega ela
+          git fetch -q --depth 1 origin refs/heads/canal && git show FETCH_HEAD:canal.json > "$RUNNER_TEMP/canal.json" || echo '{}' > "$RUNNER_TEMP/canal.json"
       - name: Vê o que mudou
         id: plano
         env:
@@ -162,7 +163,7 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           DIR="$RUNNER_TEMP/ramo"
-          if git fetch -q --depth 1 origin canal; then git worktree add -q "$DIR" FETCH_HEAD; else git worktree add -q --detach "$DIR" && git -C "$DIR" checkout -q --orphan canal && git -C "$DIR" rm -rfq .; fi
+          if git fetch -q --depth 1 origin refs/heads/canal; then git worktree add -q "$DIR" FETCH_HEAD; else git worktree add -q --detach "$DIR" && git -C "$DIR" checkout -q --orphan canal && git -C "$DIR" rm -rfq .; fi
           cp "$RUNNER_TEMP/plano/canal.json" "$DIR/canal.json"
           cd "$DIR"
           git add canal.json
