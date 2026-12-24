@@ -200,7 +200,7 @@ function registerIpc() {
   handle("hub:snapshot", () => {
     const s = hub.snapshot();
     // descrição de cada app/módulo no idioma escolhido (campo "t" do catálogo)
-    for (const a of s.apps) { const tt = a.t && a.t[lang]; if (tt) { if (tt.name) a.name = tt.name; if (tt.description) a.description = tt.description; if (tt.category) a.category = tt.category; } }
+    for (const a of s.apps) { const tt = a.t && a.t[lang]; if (tt) { if (tt.name) a.name = tt.name; if (tt.description) a.description = tt.description; if (tt.category) a.category = tt.category; if (tt.deprecated && a.deprecated) a.deprecated = tt.deprecated; } }
     return { ...s, platform: process.platform, session: process.platform === "linux" ? (process.env.XDG_SESSION_TYPE || (process.env.WAYLAND_DISPLAY ? "wayland" : "x11")) : "", hubVersion: app.getVersion(), hubUpdate, modules: modules.status(), visibleModule: modules.visible, hubBlocked: hubBlocked(),
       lang, langs: Object.entries(i18n.LANGS).map(([code, l]) => ({ code, name: l.name })) };
   });

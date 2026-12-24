@@ -264,7 +264,7 @@ function greeting() {
 
 function renderHome(main) {
   const mods = installedModules();
-  const notInstalled = snap.apps.filter((a) => a.kind === "module" && !st(a).installed && !jobs[a.id]);
+  const notInstalled = snap.apps.filter((a) => a.kind === "module" && !a.deprecated && !st(a).installed && !jobs[a.id]);
   const busy = snap.apps.filter((a) => jobs[a.id]);
   const apps = snap.apps.filter((a) => a.kind === "app" && st(a).installed);
   const updates = snap.apps.filter((a) => st(a).updateAvailable);
@@ -360,12 +360,14 @@ function showPulse() {
 function startPulse() { if (!pulseTimer) { pulseTick(); pulseTimer = setInterval(pulseTick, 1500); } }
 function stopPulse() { clearInterval(pulseTimer); pulseTimer = null; }
 // ------------------------------------------------------------------ Loja
-const FILTERS = [["all", "Tudo"], ["modules", "Módulos"], ["apps", "Apps"], ["themes", "Temas"], ["installed", "Instalados"], ["updates", "Atualizações"]];
+const FILTERS = [["all", "Tudo"], ["modules", "Módulos"], ["apps", "Apps"], ["themes", "Temas"], ["installed", "Instalados"], ["updates", "Atualizações"], ["old", "Descontinuados"]];
+const OPTIONAL_FILTERS = { themes: (a) => a.kind === "theme", old: (a) => !!a.deprecated }; // só aparecem quando têm o que mostrar
 const KIND_ORDER = { module: 0, app: 1, theme: 2 };
 function storeList(f = storeFilter) {
   const q = norm(storeQuery);
   return snap.apps.filter((a) => {
     const s = st(a);
+    if (f === "old" ? !a.deprecated : a.deprecated && !s.installed) return false; // descontinuado: só no filtro próprio ou para quem já tem
     if (f === "modules" && a.kind !== "module") return false;
     if (f === "apps" && a.kind !== "app") return false;
     if (f === "themes" && a.kind !== "theme") return false;
@@ -383,7 +385,7 @@ function renderStore(main) {
       <div class="actions"><label class="search"><i class="i i-search"></i><input id="storeSearch" type="search" placeholder="Buscar" value="${esc(storeQuery)}" style="width:220px"></label>
         <button class="btn" data-check="1"><i class="i i-refresh-cw"></i>Verificar</button>
         ${snap.apps.some((a) => st(a).updateAvailable) ? `<button class="btn primary" data-act-all="1"><i class="i i-download"></i>Atualizar tudo</button>` : ""}</div></div>
-    <div class="chips" style="margin-bottom:18px">${FILTERS.filter(([k]) => k !== "themes" || snap.apps.some((a) => a.kind === "theme")).map(([k, n]) => { const c = storeList(k).length;
+    <div class="chips" style="margin-bottom:18px">${FILTERS.filter(([k]) => !OPTIONAL_FILTERS[k] || snap.apps.some(OPTIONAL_FILTERS[k])).map(([k, n]) => { const c = storeList(k).length;
       return `<button class="chip ${storeFilter === k ? "active" : ""}" data-filter="${k}">${n}<span class="count">${c}</span></button>`; }).join("")}</div>
     ${list.length ? `${shelves(list)}`
       : `<div class="p-empty"><i class="i i-${storeFilter === "updates" ? "circle-check" : "search"}"></i><h3>${storeFilter === "updates" ? "Tudo em dia" : "Nada encontrado"}</h3>
@@ -404,6 +406,14 @@ function statusBadge(a) {
   return "";
 }
 
+const oldBadge = (a) => a.deprecated ? `<span class="badge warn">descontinuado</span>` : "";
+// explica por que o app foi descontinuado e leva para o que ficou no lugar (se a pessoa tem acesso a ele)
+function oldBox(a) {
+  if (!a.deprecated) return "";
+  const next = a.replacedBy && app(a.replacedBy);
+  return `<div class="info-box" style="margin-bottom:12px">${esc(a.deprecated)}${next ? ` <a href="#" data-open="${esc(next.id)}"><span>Ver</span> <span data-noi18n>${esc(shortName(next.name))}</span></a>` : ""}</div>`;
+}
+
 function primaryButton(a, sm) {
   const s = st(a), cls = sm ? " sm" : "";
   switch (stateOf(a)) {
@@ -412,7 +422,7 @@ function primaryButton(a, sm) {
     case "installed": return canOpen(a) ? `<button class="btn${sm ? "" : " primary"}${cls}" data-act="launch" data-id="${a.id}">${a.kind === "module" ? "" : `<i class="i i-external-link"></i>`}Abrir</button>`
       : `<button class="btn${cls}" data-act="install" data-id="${a.id}" title="Roda o instalador de novo"><i class="i i-refresh-cw"></i>Reaplicar</button>`;
     case "loading": return `<button class="btn${cls}" disabled>...</button>`;
-    default: return `<button class="btn${sm ? "" : " primary"}${cls}" data-act="install" data-id="${a.id}" ${s.latest ? "" : "disabled"}><i class="i i-download"></i>Instalar</button>`;
+    default: return `<button class="btn${sm || a.deprecated ? "" : " primary"}${cls}" data-act="install" data-id="${a.id}" ${s.latest ? "" : "disabled"}><i class="i i-download"></i>Instalar</button>`;
   }
 }
 
@@ -440,7 +450,7 @@ function good(a) {
   return `<div class="good ${s.installed ? "on" : ""}" data-open="${a.id}">${mark(a)}
     <div><h3 data-noi18n>${esc(shortName(a.name))}</h3>${t.what ? `<div class="what">${esc(t.what)}</div>` : ""}</div>
     <div class="mid"><p class="desc">${esc(shortDesc(a.description))}</p>${jobHtml(a)}
-      <div class="tags">${a.kind === "module" ? "" : `<span class="badge">${kindBadge(a)}</span>`}${a.origin === "custom" ? `<span class="badge info">seu</span>` : ""}${s.installed && s.moduleState !== "crashed" ? "" : statusBadge(a)}${a.supports ? `<span class="faint"><span>Para</span> <span data-noi18n>${esc(supportsText(a))}</span></span>${compatBadge(a)}` : ""}</div></div>
+      <div class="tags">${a.kind === "module" ? "" : `<span class="badge">${kindBadge(a)}</span>`}${a.origin === "custom" ? `<span class="badge info">seu</span>` : ""}${oldBadge(a)}${s.installed && s.moduleState !== "crashed" ? "" : statusBadge(a)}${a.supports ? `<span class="faint"><span>Para</span> <span data-noi18n>${esc(supportsText(a))}</span></span>${compatBadge(a)}` : ""}</div></div>
     <span class="ver">${ver}</span><div class="foot">${primaryButton(a, true)}</div></div>`;
 }
 const addTile = () => `<div class="good add" data-add="1"><span class="mi"><i class="i i-plus"></i></span><div><h3>Adicionar app</h3></div><div class="mid"><p class="desc">De um repositório do GitHub ou de uma pasta</p></div></div>`;
@@ -491,9 +501,9 @@ async function renderDrawer() {
   d.innerHTML = `<button class="btn icon sm ghost close" data-close="1" title="Fechar"><i class="i i-x"></i></button>
     <div class="head">${mark(a)}
       <div><h2 data-noi18n>${esc(a.name)}</h2>${metaOf(a).what ? `<div class="what">${esc(metaOf(a).what)}</div>` : ""}<div class="row" style="margin-top:10px;flex-wrap:wrap"><span class="badge">${kindBadge(a)}</span>${a.private ? `<span class="badge info"><i class="i i-lock"></i>acesso restrito</span>` : ""}
-      ${a.kind === "theme" && a.category === "Tema" ? "" : `<span class="badge">${esc(a.category || "Outros")}</span>`}${statusBadge(a)}</div></div></div>
+      ${a.kind === "theme" && a.category === "Tema" ? "" : `<span class="badge">${esc(a.category || "Outros")}</span>`}${oldBadge(a)}${statusBadge(a)}</div></div></div>
     <div class="inner">
-      <p class="desc">${esc(a.description || "")}</p>
+      ${oldBox(a)}<p class="desc">${esc(a.description || "")}</p>
       ${jobHtml(a)}
       <div class="actions" style="margin-top:12px"><span data-main>${primaryButton(a)}</span>${more.join("")}</div>
       ${s.skippedVersion ? `<div class="info-box" style="margin-bottom:16px">Você voltou de versão, então a v${esc(s.skippedVersion)} não é oferecida. <a href="#" data-act="install" data-id="${a.id}">Atualizar mesmo assim</a></div>` : ""}
@@ -794,7 +804,7 @@ function paletteCommands() {
   for (const a of snap.apps) {
     const s = st(a);
     if (a.kind === "app" && canOpen(a) && s.installed) cmds.push({ group: "Apps", label: a.name, sub: "abrir", icon: mark(a), run: () => act("launch", a.id) });
-    if (!s.installed && s.latest && !jobs[a.id]) cmds.push({ group: "Instalar", label: a.name, sub: a.kind === "module" ? "módulo" : a.kind === "theme" ? "tema" : "app", icon: mark(a), run: () => act("install", a.id) });
+    if (!s.installed && s.latest && !jobs[a.id] && !a.deprecated) cmds.push({ group: "Instalar", label: a.name, sub: a.kind === "module" ? "módulo" : a.kind === "theme" ? "tema" : "app", icon: mark(a), run: () => act("install", a.id) });
     if (s.updateAvailable) cmds.push({ group: "Atualizar", label: a.name, sub: `v${s.version} → v${s.latest.version}`, icon: mark(a), run: () => act("update", a.id) });
   }
   return cmds;

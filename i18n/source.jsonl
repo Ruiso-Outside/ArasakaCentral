@@ -585,3 +585,5 @@
 {"pt":"Xorg"}
 {"pt":"zip64 não suportado aqui"}
 {"pt":"Zorin Desktop on Xorg"}
+{"pt":"descontinuado","en":"discontinued","es":"descontinuado","th":"ยุติแล้ว","zh":"已停用","ja":"終了","ko":"지원 종료","id":"dihentikan","vi":"đã ngừng","fr":"abandonné","de":"eingestellt","ru":"больше не развивается"}
+{"pt":"Descontinuados","en":"Discontinued","es":"Descontinuados","th":"ยุติแล้ว","zh":"已停用","ja":"終了したもの","ko":"지원 종료","id":"Dihentikan","vi":"Đã ngừng","fr":"Abandonnés","de":"Eingestellt","ru":"Больше не развиваются"}

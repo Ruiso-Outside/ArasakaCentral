@@ -40,7 +40,7 @@
 | 📸 | **Captura** | Screenshots with an editor to mark up and hide information, plus MP4 screen recording with PC audio |
 | 🎮 | **Jogos** | All your games from every store (Steam, Epic, Riot, GOG, Ubisoft, EA, Battle.net, Xbox...) in one library, with play time |
 | ⚡ | **Desempenho** | Speeds up your PC for gaming: health check-up, safe cleanup and Windows tweaks you can undo |
-| 🛡️ | **Proteção** | Checks your PC for intrusion signs and security holes. It only looks: nothing changes unless you say so |
+| 🛡️ | **Proteção** *(deprecated, now part of Segurança)* | Checks your PC for intrusion signs and security holes. It only looks: nothing changes unless you say so |
 | 💰 | **Finanças** | Personal and business finances in separate wallets: accounts, cards, bills with reminders, budgets, goals and reports |
 | ⌨️ | **Macros** | Keyboard and mouse macros, recorder, autoclicker and an anti-macro analyzer to test your own games |
 | 🖥️ | **Hardware** | Hardware info, live sensors, a quick benchmark and an in-game FPS overlay |

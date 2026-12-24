@@ -196,6 +196,8 @@ Há dois jeitos:
 | `install.versionFile` / `versionPattern` | Versão instalada: JSON com `"version"`, texto com uma regex de um grupo (`"VERSION = \"([^\"]+)\""`) ou só o número na primeira linha |
 | `private` | (Hub 1.11.0) `true` para um repositório privado: o app só aparece para quem coloca em Configurações um token do GitHub com acesso ao repositório (ou já tem o app instalado). Para liberar alguém, convide a pessoa no repositório (Settings → Collaborators, permissão Read) e peça um token *classic* com o escopo `repo` |
 | `supports` | (temas) sistemas suportados: `[{ "id": "zorin", "name": "Zorin OS", "versions": ["17", "18"] }]`; a Central compara com o `ID`/`VERSION_ID` do os-release e mostra "seu sistema" ou "não testado" |
+| `deprecated` | Texto curto dizendo por que o app foi descontinuado. Ele sai da Loja (fica só no filtro **Descontinuados**) e das sugestões do Início, mas continua funcionando e atualizando para quem já tem. Nada é desinstalado. Traduções em `t.<idioma>.deprecated`. Centrais antigas ignoram o campo |
+| `replacedBy` | (com `deprecated`) `id` do item que ficou no lugar; a janela de detalhes mostra o link para ele |
 | `t` | Traduções do card: `{ "en": { "description": "...", "category": "..." }, "th": {...} }` (Hub 1.8.0; sem tradução, fica o português) |
 
 **Temas** ficam numa lista própria, `"themes"`, com os mesmos campos de um app `script` (Hubs antigos ignoram a lista). Aparecem no filtro **Temas** da Loja.
