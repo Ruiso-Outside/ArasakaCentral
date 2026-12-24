@@ -16,10 +16,7 @@ let view = "home";
 let storeFilter = "all";
 let storeQuery = "";
 let drawerId = null;
-// quem prefere tudo parado (também vale para quem tinha desligado os efeitos do visual antigo)
-let calm = ls.get("calm", localStorage.getItem("cy-fx") === "off");
-let spots = ls.get("spots", {}); // lanternas que a pessoa mudou de lugar no lago: id -> { x, y } em frações
-const lit = new Set(); // recém-instalados: acendem com brilho na primeira vez que aparecem
+let collapsed = ls.get("collapsed", false);
 const jobs = {}; // id -> { phase, pct, text }
 
 // ------------------------------------------------------------------ dados
@@ -41,11 +38,11 @@ const app = (id) => snap.apps.find((a) => a.id === id);
 const st = (a) => a.status || {};
 const installedModules = () => (snap.modules || []).map((m) => ({ ...m, cat: app(m.id), name: (app(m.id) && app(m.id).name) || m.name })).filter((m) => m.cat || m.name);
 const iconOf = (a, m) => { const inst = m || (a && (snap.modules || []).find((x) => x.id === a.id)); return (inst && inst.icon) || (a && a.iconUrl) || null; };
-const metaOf = (a, m) => Lanterns.meta((a || m).id, (a || m).accent);
-// lanterna de um app ou módulo: figura do catálogo da Central ou, nos que a pessoa adicionou, o ícone próprio (ou a inicial)
-function lantern(a, m, on = true) {
-  const t = metaOf(a, m), img = t.glyph ? null : iconOf(a, m), name = (a || m).name || "?";
-  return `<span class="lan ${on ? "on" : "off"}" style="--c:${t.color};--cy:${Lanterns.BODY[t.shape].cy}">${Lanterns.svg(t, { lit: on })}${t.glyph ? `<i class="i i-${t.glyph}"></i>` : img ? `<img src="${esc(img)}" alt="">` : `<b data-noi18n>${esc(name[0])}</b>`}</span>`;
+const metaOf = (a, m) => ModuleMeta.meta((a || m).id);
+// figura de um app ou módulo: a do catálogo da Central ou, nos que a pessoa adicionou, o ícone próprio (ou a inicial)
+function mark(a, m) {
+  const t = metaOf(a, m), img = t.glyph ? null : iconOf(a, m);
+  return `<span class="mi">${t.glyph ? `<i class="i i-${t.glyph}"></i>` : img ? `<img src="${esc(img)}" alt="">` : `<b data-noi18n>${esc(((a || m).name || "?")[0])}</b>`}</span>`;
 }
 
 const STORE_KIND = { module: ["puzzle", "Módulo"], app: ["app-window", "App"], theme: ["palette", "Tema"] };
@@ -85,7 +82,6 @@ async function act(kind, id, opts = {}) {
         return act(kind, id, { closeIfRunning: true });
       return load();
     }
-    if (r.ok && a.kind === "module" && kind === "install") lit.add(id);
     if (r.ok) toast(`${a.name} ${kind === "update" ? "atualizado" : "instalado"} · v${r.data.version}`, "ok");
     else if (r.error !== "Cancelado") toast(r.error, "err");
     return load();
@@ -166,30 +162,22 @@ function go(v) {
   render(true);
 }
 
-async function openModule(id, from) {
+async function openModule(id) {
   stopMediaPlayer();
-  if (from) bloom(from, id);
   view = "module:" + id;
   closeDrawer();
   render(true);
   const r = await hub.openModule(id);
   if (!r.ok) { toast(r.error, "err"); view = "home"; render(true); }
 }
-// a luz da lanterna se abre enquanto o módulo entra
-function bloom(el, id) {
-  if (calm) return;
-  const b = document.createElement("div"), q = (el.querySelector(".lan") || el).getBoundingClientRect();
-  b.className = "bloom";
-  b.style.cssText = `left:${q.x + q.width / 2}px;top:${q.y + q.height / 2}px;--c:${metaOf(app(id), { id }).color}`;
-  document.body.appendChild(b);
-  setTimeout(() => b.remove(), 520);
-}
-
-function setCalm(on) {
-  calm = on;
-  ls.set("calm", on);
-  document.body.classList.toggle("calm", on);
-  Lake.play();
+// a área do módulo acompanha a largura da barra lateral
+function setCollapsed(on) {
+  collapsed = on;
+  ls.set("collapsed", on);
+  document.body.classList.toggle("collapsed", on);
+  $("#collapse").innerHTML = `<i class="i i-panel-left-${on ? "open" : "close"}"></i>`;
+  $("#collapse").title = on ? "Expandir a barra lateral" : "Recolher a barra lateral";
+  hub.layout({ left: on ? 60 : 236 });
 }
 
 function shortcut(k) {
@@ -205,14 +193,15 @@ function render(fresh) {
   renderSide();
   const main = $("#main");
   const mid = modOf();
+  if (view !== "home") Relief.stop();
+  document.body.classList.toggle("in-module", !!mid);
   if (mid) {
     const m = (snap.modules || []).find((x) => x.id === mid);
     const a = app(mid);
-    main.innerHTML = `<div class="mod-loading"><div class="box">${a || m ? lantern(a, m) : `<div class="spin"></div>`}
-      <span>Abrindo ${esc((a && a.name) || (m && m.name) || "módulo")}...</span></div></div>`;
+    main.innerHTML = `<div class="mod-loading"><div class="box">${a || m ? mark(a, m) : ""}
+      <span>Abrindo ${esc((a && a.name) || (m && m.name) || "módulo")}...</span><div class="progress indet"><i></i></div></div></div>`;
     return;
   }
-  if (view !== "home") Lake.stop();
   const scroll = fresh ? 0 : main.scrollTop;
   if (view === "home") renderHome(main);
   else if (view === "store") renderStore(main);
@@ -226,32 +215,22 @@ function render(fresh) {
 
 function renderSide() {
   $("#navDev").hidden = !(snap.settings && snap.settings.devMode);
-  $$(".bar [data-view]").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
+  $$(".side [data-view]").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
   const updates = snap.apps.filter((a) => st(a).updateAvailable).length;
   $("#updCount").hidden = !updates;
   $("#updCount").textContent = updates;
+  $("#hubVer").textContent = snap.hubVersion ? "v" + snap.hubVersion : "";
   const mods = installedModules();
-  const cur = modOf();
-  const STATE = { running: "Funcionando", starting: "Iniciando", crashed: "Parou", stopped: "Parado" };
-  $("#modNav").innerHTML = mods.map((m, i) => {
-    // o fio pende: mais baixo no meio
-    const u = (i + 1) / (mods.length + 1), y = 4 + 32 * u * (1 - u);
-    return `<button class="hang ${m.id === cur ? "active" : ""}" data-mod="${esc(m.id)}" style="--y:${y.toFixed(1)};--c:${metaOf(m.cat, m).color}" title="${esc(m.name)}${i < 9 ? ` (Ctrl+${i + 1})` : ""}" ${m.id === cur ? `aria-current="page"` : ""}>
-      <span class="swing">${lantern(m.cat, m, m.state === "running" || m.state === "starting")}<span class="nm" data-noi18n>${esc(shortName(m.name))}</span></span>${m.state === "crashed" ? `<i class="warn" title="${esc(m.error || STATE.crashed)}"></i>` : ""}</button>`;
-  }).join("");
-  drawCord();
-  $("#modNav .hang.active")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  const cur = modOf(), curMod = mods.find((m) => m.id === cur);
+  $("#tbTitle").textContent = curMod ? shortName(curMod.name) : "";
+  const STATE = { running: ["ok", "Funcionando"], starting: ["warn", "Iniciando"], crashed: ["err", "Parou"] };
+  $("#modNav").innerHTML = mods.length ? mods.map((m, i) => `<button class="nav-item ${m.id === cur ? "active" : ""}" data-mod="${esc(m.id)}" title="${esc(m.name)}${i < 9 ? ` (Ctrl+${i + 1})` : ""}" ${m.id === cur ? `aria-current="page"` : ""}>
+      ${mark(m.cat, m)}<span data-noi18n>${esc(shortName(m.name))}</span>${STATE[m.state] ? `<i class="dot ${STATE[m.state][0]}" title="${esc(m.error || STATE[m.state][1])}"></i>` : ""}</button>`).join("")
+    : `<div class="side-empty">Nenhum módulo instalado.</div>`;
   renderHubUpdate();
 }
 
 const shortName = (n) => String(n).replace(/^(Arasaka|Piphin) /, "");
-function drawCord() {
-  const box = $(".string"), n = $$("#modNav .hang").length;
-  box.style.setProperty("--gap", Math.max(31, Math.min(46, (box.clientWidth - 40) / (n || 1))).toFixed(1) + "px"); // aperta as lanternas antes de precisar rolar
-  box.classList.toggle("over", box.scrollWidth > box.clientWidth + 2);
-  const w = $(".string-in").clientWidth;
-  $("#cord path").setAttribute("d", `M0 4Q${w / 2} 20 ${w} 4`);
-}
 
 function renderHubUpdate() {
   const box = $("#hubUpdate");
@@ -283,33 +262,6 @@ function greeting() {
   return h < 5 ? "Boa madrugada" : h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
 }
 
-const lakeCanvas = document.createElement("canvas"); // um só para a vida toda: redesenhar a tela não pisca o lago
-
-// onde cada lanterna boia: fileiras da linha do horizonte até perto da gente (as de longe são menores)
-function floatSpots(mods, W, H) {
-  const hy = H * Lake.HORIZON, near = H - 86, far = hy + 58, n = mods.length;
-  const per = Math.max(3, Math.floor((W - 70) / 136));
-  const rows = lakeRows(n, W);
-  const scale = (y) => .74 + .36 * Math.max(0, Math.min(1, (y - far) / Math.max(1, near - far)));
-  const out = new Map();
-  let i = 0;
-  for (let r = 0; r < rows; r++) {
-    const left = n - i, count = Math.floor(left / (rows - r)); // as de trás levam menos
-    const y = rows === 1 ? (far + near) / 2 + 24 : far + (near - far) * (r / (rows - 1));
-    const gap = Math.min((W - 70) / count, Math.max(215, W * .175)), shift = rows > 1 ? (r % 2 ? 1 : -1) * Math.min(gap * .2, (W - 70 - gap * (count - 1) - 132) / 2) : 0;
-    for (let k = 0; k < count; k++, i++) {
-      const wob = Math.sin(i * 12.9898) * 43758.5453, j = wob - Math.floor(wob) - .5; // irregular, mas sempre igual
-      out.set(mods[i].id, { x: W / 2 + (k - (count - 1) / 2) * gap + Math.max(0, shift ? shift : 0) + (shift < 0 ? shift : 0), y: y + j * 14 });
-    }
-  }
-  for (const [id, p] of Object.entries(spots)) if (out.has(id)) out.set(id, { x: p.x * W, y: Math.max(far - 10, p.y * H) });
-  for (const p of out.values()) { p.x = Math.max(66, Math.min(W - 66, p.x)); p.y = Math.min(near + 6, p.y); p.s = scale(p.y); }
-  return { spots: out, scale, far: far - 10, near: near + 6, size: Math.min((n > 12 ? 82 : n > 6 ? 94 : 110) * Math.max(.9, Math.min(1.35, W / 1280)), rows > 1 ? ((near - far) / (rows - 1) - 44) / 1.08 : 200) };
-}
-const lakeRows = (n, W) => Math.max(Math.ceil(n / Math.max(3, Math.floor((W - 70) / 136))), n > 11 ? 3 : n > 4 ? 2 : 1);
-// altura em que as fileiras não encostam uma na outra
-const lakeHeight = (n, W, room) => Math.max(500, room, Math.round(((lakeRows(n, W) - 1) * 128 + 144) / (1 - Lake.HORIZON)));
-
 function renderHome(main) {
   const mods = installedModules();
   const notInstalled = snap.apps.filter((a) => a.kind === "module" && !st(a).installed && !jobs[a.id]);
@@ -318,101 +270,36 @@ function renderHome(main) {
   const updates = snap.apps.filter((a) => st(a).updateAvailable);
   const date = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
   const p = pulseData;
-  const W = main.clientWidth, H = lakeHeight(mods.length, W, main.clientHeight - 34);
-  const banner = blockedBanner();
   main.innerHTML = `<div class="home">
-    <section class="lake" id="lake" style="height:${H}px">
-      <div class="sky"><div><h1><em><span>${greeting()}</span>${p ? `, <span data-noi18n>${esc(p.user)}</span>` : ""}</em></h1><p>${esc(date.charAt(0).toUpperCase() + date.slice(1))}</p></div>
-        <dl class="pulse"><div><dt>CPU</dt><dd id="pCpu"></dd></div><div><dt>Memória</dt><dd id="pRam"></dd></div><div><dt>Ligado há</dt><dd id="pUp"></dd></div></dl></div>
-      ${mods.length ? "" : `<div class="first">${Lanterns.svg({ shape: "globo", color: "#ffb454" }, { lit: false }).replace("<svg ", '<svg width="110" height="132" ')}
-        <h2>Acenda a sua primeira lanterna</h2><p>Cada ferramenta é um módulo que roda aqui dentro. Instale só o que você usa.</p>
-        <button class="btn primary lg" data-goto="store"><i class="i i-store"></i>Abrir a Loja</button></div>`}
-      ${mods.some((m) => spots[m.id]) ? `<button class="btn sm ghost tidy" data-tidy="1"><i class="i i-rotate-ccw"></i>Arrumar as lanternas</button>` : ""}
+    ${blockedBanner()}
+    <section class="top"><canvas id="relief" aria-hidden="true"></canvas>
+      <p class="date">${esc(date.charAt(0).toUpperCase() + date.slice(1))}</p>
+      <h1><span>${greeting()}</span>${p ? `, <span data-noi18n>${esc(p.user)}</span>` : ""}</h1>
+      <button class="ask" data-ask="1"><i class="i i-search"></i><span>O que você quer abrir?</span><kbd>Ctrl K</kbd></button>
+      <dl class="pc"><div><dt>CPU</dt><dd id="pCpu"></dd></div><div><dt>Memória</dt><dd id="pRam"></dd></div><div><dt>Ligado há</dt><dd id="pUp"></dd></div></dl>
     </section>
-    ${banner ? `<div class="zone">${banner}</div>` : ""}
-    <div class="shore">
-      ${busy.length ? `<div class="p-section">Em andamento</div><div class="goods">${busy.map(good).join("")}</div>` : ""}
-      ${homeRecent()}
-      <div class="home-cols">
-        <section><div class="card-title"><span>Atualizações</span>
-          ${updates.length ? `<button class="btn sm primary" data-act-all="1"><i class="i i-download"></i>Atualizar tudo</button>` : `<button class="btn sm ghost" data-check="1"><i class="i i-refresh-cw"></i>Verificar</button>`}</div>
-          ${updates.length ? updates.map((a) => `<div class="list-item">${lantern(a)}<div class="t"><b data-noi18n>${esc(a.name)}</b>
-            <span>v${esc(st(a).version)} → v${esc(st(a).latest.version)}</span></div>${primaryButton(a, true)}</div>`).join("")
-            : `<div class="row muted"><i class="i i-circle-check" style="color:var(--p-ok)"></i>Tudo em dia.</div>`}
-          ${apps.length ? `<div class="p-section">Apps separados</div>${apps.map((a) => `<div class="list-item">${lantern(a)}
-            <div class="t"><b data-noi18n>${esc(a.name)}</b><span>v${esc(st(a).version || "?")} · fora da Central</span></div><button class="btn sm" data-act="launch" data-id="${esc(a.id)}"><i class="i i-external-link"></i>Abrir</button></div>`).join("")}` : ""}
-        </section>
-        <section><div class="card-title"><span>Atalhos</span></div>
-          <div class="tips">
-            <div><span>Pesquisar e executar</span><span><kbd>Ctrl</kbd><kbd>K</kbd></span></div>
-            <div><span>Ir para um módulo</span><span><kbd>Ctrl</kbd><kbd>1</kbd>…<kbd>9</kbd></span></div>
-            <div><span>Configurações</span><span><kbd>Ctrl</kbd><kbd>,</kbd></span></div>
-            ${mods.length ? `<div><span>Mudar uma lanterna de lugar</span><span>arraste</span></div>` : ""}
-            ${mods.some((m) => m.id === "llm-local") ? `<div><span>Pergunta rápida da IA</span><span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Espaço</kbd></span></div>` : ""}
-            ${mods.some((m) => m.id === "infohardware") ? `<div><span>Overlay de jogo</span><span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>O</kbd></span></div>` : ""}
-            ${mods.some((m) => m.id === "macro") ? `<div><span>Parar todas as macros</span><span><kbd>F12</kbd></span></div>` : ""}
-          </div></section>
-      </div>
-      ${notInstalled.length ? `<div class="p-section">Esperando para acender</div><div class="goods">${notInstalled.map(good).join("")}</div>` : ""}
-    </div>
+    ${busy.length ? `<div class="sec"><h2>Em andamento</h2></div><div class="goods">${busy.map(good).join("")}</div>` : ""}
+    ${mods.length ? `<div class="sec"><h2>Módulos<small>${mods.length}</small></h2>${updateBar(updates)}</div><div class="sheet">${mods.map(cell).join("")}</div>`
+      : `${updates.length ? `<div class="sec"><h2>Atualizações</h2>${updateBar(updates)}</div>` : ""}<div class="first"><h2>Monte a sua Central</h2><p>Cada ferramenta é um módulo que roda aqui dentro. Instale só o que você usa.</p><button class="btn primary lg" data-goto="store">Abrir a Loja</button></div>`}
+    ${apps.length ? `<div class="sec"><h2>Apps separados</h2></div>${apps.map((a) => `<div class="list-item">${mark(a)}<div class="t"><b data-noi18n>${esc(a.name)}</b><span>v${esc(st(a).version || "?")} · fora da Central</span></div>
+      <button class="btn sm" data-act="launch" data-id="${esc(a.id)}"><i class="i i-external-link"></i>Abrir</button></div>`).join("")}` : ""}
+    ${homeRecent()}
+    ${notInstalled.length ? `<div class="sec"><h2>Disponíveis para instalar</h2></div><div class="goods">${notInstalled.map(good).join("")}</div>` : ""}
   </div>`;
-  const lake = $("#lake");
-  lake.prepend(lakeCanvas);
-  placeFloats(lake, mods, W, H);
-  Lake.mount(lakeCanvas);
+  Relief.mount($("#relief"));
   showPulse();
   startPulse();
   watchThumbs(main);
 }
 
-function placeFloats(lake, mods, W, H) {
-  const lay = floatSpots(mods, W, H), t = performance.now() / 1000;
-  $$(".float", lake).forEach((x) => x.remove());
-  const TXT = { starting: "iniciando", crashed: "parou", stopped: "parado" };
-  mods.forEach((m, i) => {
-    const p = lay.spots.get(m.id), meta = metaOf(m.cat, m), on = m.state === "running" || m.state === "starting";
-    const el = document.createElement("button"), upd = m.cat && st(m.cat).updateAvailable;
-    el.className = `float ${m.state === "starting" ? "starting" : ""} ${lit.has(m.id) ? "lit" : ""}`;
-    el.dataset.mod = m.id;
-    el.style.cssText = `left:${p.x}px;top:${p.y}px;--s:${p.s.toFixed(3)};--sz:${(lay.size * p.s).toFixed(1)}px;--c:${meta.color}`;
-    if (m.error) el.title = m.error; else if (m.keepAlive) el.title = "Continua funcionando com a janela fechada";
-    el.innerHTML = `<span class="bob" style="animation-delay:-${((t + i * 1.37) % 6).toFixed(2)}s">${lantern(m.cat, m, on)}</span>
-      <span class="lb"><span data-noi18n>${esc(shortName(m.name))}</span>${TXT[m.state] ? `<small class="${m.state === "crashed" ? "err" : ""}">${TXT[m.state]}</small>` : upd ? `<small class="new">versão nova</small>` : meta.what ? `<small>${esc(meta.what)}</small>` : ""}</span>`;
-    lake.appendChild(el);
-    dragFloat(el, m.id, lay, W, H, mods);
-    lit.delete(m.id);
-  });
-  reflectFloats(lake);
-}
-const reflectFloats = (lake) => Lake.reflect($$(".float", lake).map((el) => ({ x: parseFloat(el.style.left), y: parseFloat(el.style.top) + 4, s: parseFloat(el.style.getPropertyValue("--s")),
-  color: el.style.getPropertyValue("--c").trim(), lit: !!$(".lan.on", el) })));
+const updateBar = (list) => list.length ? `<div class="row"><a class="link" data-updates="1">${list.length === 1 ? `<span data-noi18n>${esc(shortName(list[0].name))} ${esc(st(list[0]).latest.version)}</span>` : `${list.length} atualizações`}</a><button class="btn sm primary" data-act-all="1">${list.length === 1 ? "Atualizar" : "Atualizar tudo"}</button></div>`
+  : `<button class="btn sm ghost" data-check="1">Verificar atualizações</button>`;
 
-// arrastar uma lanterna: ela cresce ao chegar perto e diminui ao ir para longe, e fica onde for solta
-let dragging = false;
-function dragFloat(el, id, lay, W, H) {
-  let from = null;
-  el.addEventListener("pointerdown", (e) => { if (e.button) return; from = { x: e.clientX, y: e.clientY, l: parseFloat(el.style.left), t: parseFloat(el.style.top) }; el.setPointerCapture(e.pointerId); });
-  el.addEventListener("pointermove", (e) => {
-    if (!from) return;
-    const dx = e.clientX - from.x, dy = e.clientY - from.y;
-    if (!dragging && Math.hypot(dx, dy) < 6) return;
-    dragging = true;
-    el.classList.add("drag");
-    const x = Math.max(66, Math.min(W - 66, from.l + dx)), y = Math.max(lay.far, Math.min(lay.near, from.t + dy)), s = lay.scale(y);
-    el.style.left = x + "px"; el.style.top = y + "px";
-    el.style.setProperty("--s", s.toFixed(3)); el.style.setProperty("--sz", (lay.size * s).toFixed(1) + "px");
-    reflectFloats(el.parentElement);
-  });
-  const end = () => {
-    if (dragging && from) {
-      spots[id] = { x: parseFloat(el.style.left) / W, y: parseFloat(el.style.top) / H };
-      ls.set("spots", spots);
-      setTimeout(() => { dragging = false; if (view === "home") render(); }, 0); // depois do clique que o navegador ainda manda
-    }
-    from = null;
-  };
-  el.addEventListener("pointerup", end);
-  el.addEventListener("pointercancel", end);
+function cell(m, i) {
+  const meta = metaOf(m.cat, m), upd = m.cat && st(m.cat).updateAvailable;
+  const tag = m.state === "crashed" ? `<span class="tag err">Parou</span>` : m.state === "starting" ? `<span class="tag">Iniciando</span>` : upd ? `<span class="tag new">Versão nova</span>`
+    : `<span class="tag">${i < 9 ? `<span class="key" data-noi18n>Ctrl ${i + 1}</span>` : ""}${m.state === "running" ? `<i class="dot ok" title="Funcionando"></i>` : ""}</span>`;
+  return `<button class="cell" data-mod="${esc(m.id)}" title="${esc(m.error || (m.keepAlive ? "Continua funcionando com a janela fechada" : ""))}">${mark(m.cat, m)}${tag}<b data-noi18n>${esc(shortName(m.name))}</b><small>${esc(meta.what || shortDesc((m.cat || {}).description))}</small></button>`;
 }
 
 // Hub extraído de um .zip baixado: com o Controle Inteligente de Aplicativos, o Windows bloqueia os atalhos
@@ -459,8 +346,7 @@ async function pulseTick() {
   if (!r.ok) return;
   const first = !pulseData;
   pulseData = r.data;
-
-  if (pulseData.cpu != null) Lake.wind(pulseData.cpu);
+  if (pulseData.cpu != null) Relief.load(pulseData.cpu);
   if ($("#pCpu") && first) render(); // chegou o nome da pessoa
   else showPulse();
 }
@@ -523,10 +409,10 @@ function primaryButton(a, sm) {
   switch (stateOf(a)) {
     case "busy": return jobs[a.id].phase === "download" || jobs[a.id].phase === "terminal" ? `<button class="btn${cls}" data-act="cancel" data-id="${a.id}"><i class="i i-x"></i>Cancelar</button>` : `<button class="btn${cls}" disabled><span class="spin" style="width:14px;height:14px"></span>Aguarde</button>`;
     case "update": return `<button class="btn primary${cls}" data-act="update" data-id="${a.id}"><i class="i i-download"></i>Atualizar</button>`;
-    case "installed": return canOpen(a) ? `<button class="btn primary${cls}" data-act="launch" data-id="${a.id}"><i class="i i-${a.kind === "module" ? "arrow-right" : "external-link"}"></i>Abrir</button>`
+    case "installed": return canOpen(a) ? `<button class="btn${sm ? "" : " primary"}${cls}" data-act="launch" data-id="${a.id}">${a.kind === "module" ? "" : `<i class="i i-external-link"></i>`}Abrir</button>`
       : `<button class="btn${cls}" data-act="install" data-id="${a.id}" title="Roda o instalador de novo"><i class="i i-refresh-cw"></i>Reaplicar</button>`;
     case "loading": return `<button class="btn${cls}" disabled>...</button>`;
-    default: return `<button class="btn primary${cls}" data-act="install" data-id="${a.id}" ${s.latest ? "" : "disabled"}><i class="i i-download"></i>Instalar</button>`;
+    default: return `<button class="btn${sm ? "" : " primary"}${cls}" data-act="install" data-id="${a.id}" ${s.latest ? "" : "disabled"}><i class="i i-download"></i>Instalar</button>`;
   }
 }
 
@@ -550,16 +436,14 @@ function shelves(list) {
 function good(a) {
   const s = st(a), t = metaOf(a);
   const ver = s.installed ? `v${esc(s.version || "?")}${s.updateAvailable ? ` → ${esc(s.latest.version)}` : ""}`
-    : s.latest ? `v${esc(s.latest.version)}${s.latest.size ? " · " + mb(s.latest.size) : ""}` : "";
-  return `<div class="good" data-open="${a.id}" style="--c:${t.color}">${lantern(a, null, !!s.installed)}
-    <div><h3><span data-noi18n>${esc(a.name)}</span>${a.kind === "module" ? "" : `<span class="badge">${kindBadge(a)}</span>`}${a.origin === "custom" ? `<span class="badge info">seu</span>` : ""}${s.installed && !s.updateAvailable && s.moduleState !== "crashed" ? "" : statusBadge(a)}</h3>
-      ${t.what ? `<div class="what">${esc(t.what)}</div>` : ""}
-      <p class="desc">${esc(shortDesc(a.description))}</p>
-      ${a.supports ? `<div class="sys"><span class="faint"><span>Para</span> <span data-noi18n>${esc(supportsText(a))}</span></span>${compatBadge(a)}</div>` : ""}
-      ${jobHtml(a)}
-      <div class="foot">${primaryButton(a, true)}<span class="ver">${ver}</span></div></div></div>`;
+    : s.latest ? `v${esc(s.latest.version)}${s.latest.size ? "<br>" + mb(s.latest.size) : ""}` : "";
+  return `<div class="good ${s.installed ? "on" : ""}" data-open="${a.id}">${mark(a)}
+    <div><h3 data-noi18n>${esc(shortName(a.name))}</h3>${t.what ? `<div class="what">${esc(t.what)}</div>` : ""}</div>
+    <div class="mid"><p class="desc">${esc(shortDesc(a.description))}</p>${jobHtml(a)}
+      <div class="tags">${a.kind === "module" ? "" : `<span class="badge">${kindBadge(a)}</span>`}${a.origin === "custom" ? `<span class="badge info">seu</span>` : ""}${s.installed && s.moduleState !== "crashed" ? "" : statusBadge(a)}${a.supports ? `<span class="faint"><span>Para</span> <span data-noi18n>${esc(supportsText(a))}</span></span>${compatBadge(a)}` : ""}</div></div>
+    <span class="ver">${ver}</span><div class="foot">${primaryButton(a, true)}</div></div>`;
 }
-const addTile = () => `<div class="good add" data-add="1"><div class="hole"><i class="i i-plus"></i></div><div><h3>Adicionar app</h3><p class="desc">De um repositório do GitHub ou de uma pasta</p></div></div>`;
+const addTile = () => `<div class="good add" data-add="1"><span class="mi"><i class="i i-plus"></i></span><div><h3>Adicionar app</h3></div><div class="mid"><p class="desc">De um repositório do GitHub ou de uma pasta</p></div></div>`;
 
 // atualiza só a barra de progresso (sem redesenhar a tela inteira)
 function updateJobUi(id) {
@@ -589,7 +473,6 @@ async function renderDrawer() {
   if (!a) return closeDrawer();
   const s = st(a), d = $("#drawer");
   d.hidden = false;
-  d.style.setProperty("--c", metaOf(a).color);
   const src = a.source.type === "github" ? `<a href="https://github.com/${esc(a.source.repo)}" target="_blank">${esc(a.source.repo)}</a>` : esc(a.source.path);
   const more = [];
   if (s.installed) {
@@ -606,7 +489,7 @@ async function renderDrawer() {
   if (a.origin === "custom") more.push(`<button class="btn danger" data-act="removeCustom" data-id="${a.id}"><i class="i i-x"></i>Remover da Loja</button>`);
 
   d.innerHTML = `<button class="btn icon sm ghost close" data-close="1" title="Fechar"><i class="i i-x"></i></button>
-    <div class="head">${lantern(a, null, !!s.installed)}
+    <div class="head">${mark(a)}
       <div><h2 data-noi18n>${esc(a.name)}</h2>${metaOf(a).what ? `<div class="what">${esc(metaOf(a).what)}</div>` : ""}<div class="row" style="margin-top:10px;flex-wrap:wrap"><span class="badge">${kindBadge(a)}</span>${a.private ? `<span class="badge info"><i class="i i-lock"></i>acesso restrito</span>` : ""}
       ${a.kind === "theme" && a.category === "Tema" ? "" : `<span class="badge">${esc(a.category || "Outros")}</span>`}${statusBadge(a)}</div></div></div>
     <div class="inner">
@@ -639,7 +522,6 @@ function renderSettings(main) {
     <div>
       <div class="p-section">Geral</div>
       ${row("globe", "Idioma", "A Central e os módulos aparecem neste idioma.", `<select id="sLang"><option value="auto">${LINUX ? "Automático (idioma do sistema)" : "Automático (idioma do Windows)"}</option>${(snap.langs || []).map((l) => `<option value="${esc(l.code)}" data-noi18n>${esc(l.name)}</option>`).join("")}</select>`)}
-      ${row("waves", "Movimento", "A água, as lanternas e a luz ao abrir um módulo. Desligado, o lago fica parado.", sw("sMove", !calm))}
       ${LINUX ? row("power", "Iniciar ao entrar no Linux", "Abre a Central escondida no ícone da barra quando você entra na sessão, para os atalhos dos módulos funcionarem desde o início.", sw("sBoot", s.startWithWindows))
         : row("power", "Iniciar com o Windows", "Abre a Central escondida perto do relógio quando o PC liga, para os atalhos dos módulos funcionarem desde o início.", sw("sBoot", s.startWithWindows))}
       ${LINUX ? row("app-window", "Atalhos da Central", "Cria ou recria a Central no menu de aplicativos e na Área de Trabalho.", `<button class="btn" id="sHubLnk">Criar atalhos</button>`)
@@ -670,7 +552,6 @@ function renderSettings(main) {
         <div class="wide"><input type="password" id="sTok" value="${esc(s.githubToken)}" placeholder="ghp_..." autocomplete="off"></div></div>
     </div></div>`;
   const save = async (patch, msg = "Configuração salva") => { const r = await hub.setSettings(patch); if (!r.ok) toast(r.error, "err"); else { toast(msg, "ok"); load(); } };
-  $("#sMove").onchange = (e) => setCalm(!e.target.checked);
   $("#sBoot").onchange = (e) => save({ startWithWindows: e.target.checked });
   $("#sLang").value = s.language || "auto";
   $("#sLang").onchange = (e) => save({ language: e.target.value }, "Idioma alterado");
@@ -898,7 +779,7 @@ function toast(msg, kind = "") {
 let palItems = [], palSel = 0;
 function paletteCommands() {
   const cmds = [];
-  installedModules().forEach((m, i) => cmds.push({ group: "Módulos", label: m.name, sub: metaOf(m.cat, m).what, icon: lantern(m.cat, m, m.state === "running"), hint: i < 9 ? `Ctrl ${i + 1}` : "", run: () => openModule(m.id), keys: "abrir modulo " + m.id }));
+  installedModules().forEach((m, i) => cmds.push({ group: "Módulos", label: m.name, sub: metaOf(m.cat, m).what, icon: mark(m.cat, m), hint: i < 9 ? `Ctrl ${i + 1}` : "", run: () => openModule(m.id), keys: "abrir modulo " + m.id }));
   cmds.push({ group: "Ir para", label: "Início", ico: "house", run: () => go("home") });
   cmds.push({ group: "Ir para", label: "Loja", ico: "store", run: () => go("store"), keys: "explorar instalar baixar" });
   cmds.push({ group: "Ir para", label: "Mídia", ico: "images", run: () => go("media"), keys: "musicas sons prints gravacoes imagens videos arquivos biblioteca" });
@@ -907,14 +788,14 @@ function paletteCommands() {
   const upd = snap.apps.filter((a) => st(a).updateAvailable);
   if (upd.length) cmds.push({ group: "Ações", label: `Atualizar tudo (${upd.length})`, ico: "download", run: updateAll });
   cmds.push({ group: "Ações", label: "Verificar atualizações", ico: "refresh-cw", run: checkUpdates, keys: "update" });
-  cmds.push({ group: "Ações", label: calm ? "Ligar o movimento" : "Desligar o movimento", ico: "waves", run: () => { setCalm(!calm); render(); }, keys: "animacao efeitos lago" });
+  cmds.push({ group: "Ações", label: collapsed ? "Expandir a barra lateral" : "Recolher a barra lateral", ico: "panel-left-close", run: () => setCollapsed(!collapsed) });
   cmds.push({ group: "Ações", label: "Adicionar app à Loja", ico: "plus", run: () => { go("store"); openAddForm(); } });
   if (snap.hubUpdate && snap.hubUpdate.ready) cmds.push({ group: "Ações", label: `Reiniciar e atualizar a Central (v${snap.hubUpdate.version})`, ico: "sparkles", run: () => hub.selfRestart() });
   for (const a of snap.apps) {
     const s = st(a);
-    if (a.kind === "app" && canOpen(a) && s.installed) cmds.push({ group: "Apps", label: a.name, sub: "abrir", icon: lantern(a), run: () => act("launch", a.id) });
-    if (!s.installed && s.latest && !jobs[a.id]) cmds.push({ group: "Instalar", label: a.name, sub: a.kind === "module" ? "módulo" : a.kind === "theme" ? "tema" : "app", icon: lantern(a, null, false), run: () => act("install", a.id) });
-    if (s.updateAvailable) cmds.push({ group: "Atualizar", label: a.name, sub: `v${s.version} → v${s.latest.version}`, icon: lantern(a), run: () => act("update", a.id) });
+    if (a.kind === "app" && canOpen(a) && s.installed) cmds.push({ group: "Apps", label: a.name, sub: "abrir", icon: mark(a), run: () => act("launch", a.id) });
+    if (!s.installed && s.latest && !jobs[a.id]) cmds.push({ group: "Instalar", label: a.name, sub: a.kind === "module" ? "módulo" : a.kind === "theme" ? "tema" : "app", icon: mark(a), run: () => act("install", a.id) });
+    if (s.updateAvailable) cmds.push({ group: "Atualizar", label: a.name, sub: `v${s.version} → v${s.latest.version}`, icon: mark(a), run: () => act("update", a.id) });
   }
   return cmds;
 }
@@ -978,6 +859,7 @@ document.addEventListener("click", (e) => {
   if (btn) { e.stopPropagation(); act(btn.dataset.act, btn.dataset.id); return; }
   if (e.target.closest("[data-act-all]")) return updateAll();
   if (e.target.closest("[data-check]")) return checkUpdates();
+  if (e.target.closest("[data-updates]")) { storeFilter = "updates"; return go("store"); }
   const unb = e.target.closest("[data-unblock]");
   if (unb) return unblockHub(unb);
   const nav = e.target.closest("[data-view]");
@@ -985,8 +867,8 @@ document.addEventListener("click", (e) => {
   const goto = e.target.closest("[data-goto]");
   if (goto) return go(goto.dataset.goto);
   const mod = e.target.closest("[data-mod]");
-  if (mod) return dragging ? undefined : openModule(mod.dataset.mod, mod);
-  if (e.target.closest("[data-tidy]")) { spots = {}; ls.set("spots", spots); return render(); }
+  if (mod) return openModule(mod.dataset.mod);
+  if (e.target.closest("[data-ask]")) return openPalette();
   const filt = e.target.closest("[data-filter]");
   if (filt) { storeFilter = filt.dataset.filter; return render(); }
   if (e.target.closest("[data-add]")) return openAddForm();
@@ -1002,12 +884,7 @@ document.addEventListener("keydown", (e) => {
   }
   if (e.key === "Escape") { if (!$("#modal").hidden) closeModal(false); else closeDrawer(); }
 });
-// roda do mouse no varal: anda para os lados quando não cabem todos
-$("#string").addEventListener("wheel", (e) => { if (e.deltaY) $("#string").scrollLeft += e.deltaY; }, { passive: true });
-let resizing = null;
-window.addEventListener("resize", () => { drawCord(); clearTimeout(resizing); resizing = setTimeout(() => { if (view === "home") render(); }, 120); });
-document.addEventListener("keydown", (e) => { if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "f") { e.preventDefault(); setCalm(!calm); } });
+$("#collapse").onclick = () => setCollapsed(!collapsed);
 
-$("#brandLan").innerHTML = `<span class="lan on">${Lanterns.svg({ shape: "globo", color: "#ffb454" })}</span>`;
-setCalm(calm);
+setCollapsed(collapsed);
 load();

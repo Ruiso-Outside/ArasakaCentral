@@ -102,7 +102,7 @@ function mediaEmpty() {
     const a = app(id);
     if (!a) return "";
     const m = (snap.modules || []).find((x) => x.id === id);
-    return `<div class="list-item">${lantern(a, m, !!m)}<div class="t"><b data-noi18n>${esc(a.name)}</b><span>${esc(what)}</span></div>${primaryButton(a, true)}</div>`;
+    return `<div class="list-item">${mark(a, m)}<div class="t"><b data-noi18n>${esc(a.name)}</b><span>${esc(what)}</span></div>${primaryButton(a, true)}</div>`;
   }).join("");
   return `<div class="card flat media-empty"><div class="row" style="gap:14px;margin-bottom:6px"><i class="i i-images" style="font-size:28px;color:var(--p-accent-2)"></i>
     <div><b>Ainda não tem nada aqui</b><div class="muted" style="font-size:13px">As músicas que você baixar, os sons que criar, os prints, as gravações e as imagens e vídeos que exportar aparecem aqui sozinhos, prontos para usar em qualquer módulo.</div></div></div>

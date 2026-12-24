@@ -1,10 +1,10 @@
-// Desenha os ícones dos módulos e apps (lanternas de web/lanterns.js) e grava em icons/ e em cada repositório clonado ao lado.
+// Desenha os ícones dos módulos e apps (figuras de web/modules-meta.js) e grava em icons/ e em cada repositório clonado ao lado.
 // Uso: npm run module-icons [-- pasta-dos-repositórios] [-- --previa=pasta]   (padrão: a pasta de cima)
 // O Construct e o tema do sistema têm ícone próprio e não entram aqui.
 const { app, BrowserWindow } = require("electron");
 const fs = require("fs");
 const path = require("path");
-const L = require("../web/lanterns.js");
+const L = require("../web/modules-meta.js");
 
 const HUB = path.join(__dirname, "..");
 const args = process.argv.slice(2).filter((a) => !a.startsWith("-") && !a.endsWith(".js"));
@@ -28,17 +28,14 @@ const OUT = {
 for (const n of ["daemon", "bridge", "blackwall", "relic", "cyberdeck", "ripperdoc", "shard", "uplink", "gigs", "techie"]) OUT["arasaka-" + n] = qt(n);
 const HUB_FILES = { "llm-local": ["llm-local.png"], macro: ["macro.png"], infohardware: ["infohardware.png"] };
 
-function glyph(meta) {
-  const cy = L.BODY[meta.shape].cy, k = 38 / 24;
-  const body = fs.readFileSync(path.join(GLYPHS, meta.glyph + ".svg"), "utf8").replace(/<!--[\s\S]*?-->/g, "").replace(/^[\s\S]*?<svg[^>]*>|<\/svg>\s*$/g, "").replace(/\s+/g, " ").trim();
-  return `<g transform="translate(${50 - 12 * k} ${cy - 12 * k}) scale(${k.toFixed(3)})" fill="none" stroke="#40200f" stroke-opacity=".86" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${body}</g>`;
-}
-// lanterna num quadrado de 256, com o brilho dela em volta; tile: com o fundo do lago (ícones "maskable" do celular)
-function icon(id, tile) {
-  const meta = L.META[id], inner = L.svg(meta, { inner: glyph(meta) }).replace(/^<svg[^>]*>|<\/svg>$/g, "").replace(/ln\d+/g, "papel");
-  const k = tile ? 1.3 : 1.98;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><defs><radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${meta.color}" stop-opacity=".6"/><stop offset="1" stop-color="${meta.color}" stop-opacity="0"/></radialGradient></defs>
-  ${tile ? `<rect width="256" height="256" fill="#12323d"/>` : ""}<circle cx="128" cy="130" r="126" fill="url(#halo)"/><g transform="translate(${128 - 50 * k} ${128 - 65 * k}) scale(${k})">${inner}</g></svg>\n`;
+// quadrado escuro com a figura em linha clara; maskable: sem cantos (o celular recorta)
+function icon(id, maskable) {
+  const body = fs.readFileSync(path.join(GLYPHS, L.META[id].glyph + ".svg"), "utf8").replace(/<!--[\s\S]*?-->/g, "").replace(/^[\s\S]*?<svg[^>]*>|<\/svg>\s*$/g, "").replace(/\s+/g, " ").trim();
+  const k = maskable ? 4.6 : 5.6, o = 128 - 12 * k;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  ${maskable ? `<rect width="256" height="256" fill="#121223"/>` : `<rect x="9" y="9" width="238" height="238" rx="54" fill="#121223" stroke="#34344f" stroke-width="2"/>`}
+  <g transform="translate(${o} ${o}) scale(${k})" fill="none" stroke="#f1f1f6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${body}</g>
+</svg>\n`;
 }
 function ico(pngs) {
   const head = Buffer.alloc(6 + 16 * pngs.length);

@@ -106,11 +106,11 @@ function createWindow() {
     height: 820,
     minWidth: 900,
     minHeight: 560,
-    backgroundColor: "#0c2630",
+    backgroundColor: "#07070f",
     title: "Central",
     icon: nativeImage.createFromPath(ICON),
     titleBarStyle: "hidden",
-    titleBarOverlay: { color: "#0c2630", symbolColor: "#fbf1df", height: 64 },
+    titleBarOverlay: { color: "#07070f", symbolColor: "#a9aabd", height: 44 },
     show: false,
     webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, sandbox: true },
   });

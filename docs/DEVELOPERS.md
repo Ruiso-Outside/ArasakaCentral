@@ -25,7 +25,7 @@ Igual ao Oráculo: o `.exe` é o do Electron oficial, sem modificações, por is
 - **O próprio Hub se atualiza sozinho**: ao abrir e a cada hora ele consulta os Releases de `Ruiso-Outside/ArasakaCentral`, baixa a versão nova em segundo plano (conferindo o SHA-256) e pergunta se pode reiniciar. Se você escolher "Depois", ela entra quando o Hub for fechado. Só a pasta `resources\app` é trocada; se algo falhar, a versão atual continua.
 
 ## Módulos
-Módulos são partes do Piphin que rodam **dentro do Hub**, com uma área própria na janela e uma lanterna no lago e na barra de cima. Como usam o Electron do próprio Hub, cada um tem poucos KB (o Autômato tem 120 KB como módulo, contra 146 MB como app separado). Instalar, atualizar e remover um módulo não reinicia o Hub.
+Módulos são partes do Piphin que rodam **dentro do Hub**, com uma área própria na janela e um lugar no Início e na barra lateral. Como usam o Electron do próprio Hub, cada um tem poucos KB (o Autômato tem 120 KB como módulo, contra 146 MB como app separado). Instalar, atualizar e remover um módulo não reinicia o Hub.
 
 - O motor de cada módulo roda num **processo separado**: se ele travar, o Hub e os outros módulos continuam funcionando (o card mostra "parou" e há o botão **Reiniciar módulo**).
 - Os motores começam junto com o Hub. Quando um módulo precisa continuar trabalhando (ex.: atalhos de macro ligados), fechar a janela só esconde o Hub no ícone perto do relógio; **Sair** pelo menu do ícone fecha tudo.

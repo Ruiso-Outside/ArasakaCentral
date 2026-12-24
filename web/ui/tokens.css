@@ -1,54 +1,53 @@
 /* Central · tokens (cores, forma, tipografia). Também usado sozinho por módulos que já têm o próprio CSS
    (ex.: a IA local), para adotarem a paleta da Central sem trocar os componentes.
-   A ideia do visual: um lago à noite. As superfícies são a água (azul-petróleo), o texto é papel e o destaque é a chama. */
+   A ideia do visual: quase preto azulado, linhas finas, um só azul e hierarquia feita pela tipografia. */
 @import url("fonts/fonts.css");
 :root {
   color-scheme: dark;
-  /* camadas: do fundo da água para a superfície */
-  --p-bg: #0c2630;
-  --p-bg-2: #102f3a;
-  --p-surface-1: #163a46;
-  --p-surface-2: #1d4753;
-  --p-surface-3: #295864;
-  --p-hover: rgba(255, 241, 214, .07);
-  --p-line: rgba(196, 228, 222, .13);
-  --p-line-2: rgba(196, 228, 222, .26);
-  /* texto: papel */
-  --p-text: #fbf1df;
-  --p-text-2: #c0d3ce;
-  --p-text-3: #96b1b1;
-  /* destaque: a chama. Cada módulo acende tudo com a cor da lanterna dele: basta definir --p-module no :root da página.
-     --p-ink é o texto em cima do destaque */
-  --p-module: #ffb454;
+  /* camadas: moldura da janela, painel, superfícies */
+  --p-bg: #0c0c1a;
+  --p-bg-2: #07070f;
+  --p-surface-1: #121223;
+  --p-surface-2: #19192d;
+  --p-surface-3: #24243b;
+  --p-hover: rgba(226, 228, 255, .055);
+  --p-line: rgba(226, 228, 255, .09);
+  --p-line-2: rgba(226, 228, 255, .17);
+  /* texto */
+  --p-text: #f1f1f6;
+  --p-text-2: #a9aabd;
+  --p-text-3: #818298;
+  /* destaque: um azul só, na Central e em todos os módulos. --p-ink é o texto em cima dele */
+  --p-module: #2a2fff;
   --p-accent: var(--p-module);
-  --p-accent-2: color-mix(in srgb, var(--p-accent) 66%, #fff3dc);
-  --p-accent-soft: color-mix(in srgb, var(--p-accent) 14%, transparent);
-  --p-accent-line: color-mix(in srgb, var(--p-accent) 50%, transparent);
-  --p-active: color-mix(in srgb, var(--p-accent) 16%, transparent);
-  --p-ink: #2b1906;
-  --p-grad: linear-gradient(180deg, color-mix(in srgb, var(--p-accent) 58%, #fff3dc), var(--p-accent));
+  --p-accent-2: color-mix(in srgb, var(--p-accent) 50%, #fff);
+  --p-accent-soft: color-mix(in srgb, var(--p-accent) 22%, transparent);
+  --p-accent-line: color-mix(in srgb, var(--p-accent) 65%, transparent);
+  --p-active: rgba(226, 228, 255, .09);
+  --p-ink: #ffffff;
+  --p-grad: var(--p-accent);
   /* estados */
-  --p-ok: #7edca8;   --p-ok-soft: rgba(126, 220, 168, .14);
-  --p-warn: #f4e06a; --p-warn-soft: rgba(244, 224, 106, .13);
-  --p-err: #ff8f7a;  --p-err-soft: rgba(255, 143, 122, .14);
-  --p-info: #86d0f2; --p-info-soft: rgba(134, 208, 242, .13);
+  --p-ok: #45c48a;   --p-ok-soft: rgba(69, 196, 138, .13);
+  --p-warn: #e6b455; --p-warn-soft: rgba(230, 180, 85, .12);
+  --p-err: #ff7a7a;  --p-err-soft: rgba(255, 122, 122, .12);
+  --p-info: #a3a6ff; --p-info-soft: rgba(42, 47, 255, .22);
   /* paleta de dados (gráficos e sensores): ordem conferida para daltonismo */
   --p-c1: #c98420; --p-c2: #dc6a8c; --p-c3: #9a7fe0; --p-c4: #46a067; --p-c5: #5b8de6; --p-c6: #d26a45; --p-c7: #2a97bd; --p-c8: #a8931c;
   /* forma */
-  --p-r-s: 8px; --p-r-m: 12px; --p-r-l: 18px; --p-r-xl: 26px;
+  --p-r-s: 5px; --p-r-m: 6px; --p-r-l: 8px; --p-r-xl: 12px;
   --p-shadow: none;
-  --p-shadow-pop: 0 30px 70px -20px rgba(2, 14, 20, .8), 0 4px 14px rgba(2, 14, 20, .35);
-  --p-ring: 0 0 0 2px var(--p-bg), 0 0 0 4px var(--p-accent);
+  --p-shadow-pop: 0 24px 64px -12px rgba(0, 0, 0, .75), 0 2px 8px rgba(0, 0, 0, .4);
+  --p-ring: 0 0 0 2px var(--p-bg), 0 0 0 3.5px var(--p-accent-2);
   /* tipografia */
-  --p-font: "Alegreya Sans", "Segoe UI", "Ubuntu", system-ui, sans-serif;
-  --p-font-display: "Alegreya", "Georgia", "Noto Serif", serif;
+  --p-font: "Mona Sans", "Segoe UI", "Ubuntu", system-ui, sans-serif;
+  --p-font-display: "Oswald", "Mona Sans", "Segoe UI", system-ui, sans-serif;
   --p-mono: "Cascadia Mono", "Ubuntu Mono", Consolas, monospace;
   --p-ease: cubic-bezier(.2, .8, .2, 1);
 
   /* nomes antigos (módulos feitos antes do kit) */
   --bg: var(--p-bg); --bg2: var(--p-bg-2); --panel: var(--p-surface-1); --panel2: var(--p-surface-2); --line: var(--p-line); --line2: var(--p-line-2);
   --text: var(--p-text); --muted: var(--p-text-2); --dim: var(--p-text-3);
-  --accent: var(--p-accent); --accent2: var(--p-accent-2); --glow: 0 0 0 1px var(--p-accent-line), 0 0 18px color-mix(in srgb, var(--p-accent) 28%, transparent);
+  --accent: var(--p-accent); --accent2: var(--p-accent-2); --glow: 0 0 0 1px var(--p-accent-line);
   --ok: var(--p-ok); --warn: var(--p-warn); --err: var(--p-err); --radius: var(--p-r-m);
   --purple: var(--p-c3); --cyan: var(--p-c7); --pink: var(--p-c2); --green: var(--p-c4); --orange: var(--p-c1); --blue: var(--p-c5); --yellow: var(--p-c8); --red: var(--p-c6);
 }
