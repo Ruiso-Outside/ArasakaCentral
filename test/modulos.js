@@ -138,7 +138,7 @@ async function main() {
     try {
       const bytes = Buffer.from(await limit(host.htmlToPdf(`<html><head><style>@page { size: A4; }</style><link rel="stylesheet" href="piphin://ui/fonts/fonts.css"></head><body style="font-family: 'Mona Sans'">Olá<p style="break-before: page">Página 2</p></body></html>`), 70000, "htmlToPdf"), "base64"), pdf = bytes.toString("latin1");
       if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); fs.writeFileSync(path.join(SHOTS, "html-vira-pdf.pdf"), bytes); }
-      const paginas = (pdf.match(/\/Type\s*\/Page\b(?!s)/g) || []).length, fonte = /MonaSans/.test(pdf);
+      const paginas = (pdf.match(/\/Type\s*\/Page\b(?!s)/g) || []).length, fonte = /\+Mona-?Sans/.test(pdf);
       ok = pdf.startsWith("%PDF-") && paginas === 2 && fonte; extra = `${paginas} páginas, ${fonte ? "com" : "sem"} a fonte do kit (${[...new Set([...pdf.matchAll(/\/(?:FontName|BaseFont|FontFamily)\s*(\/[^\s/>]+|\([^)]*\))/g)].map((m) => m[1]))].join(" ") || "sem nome"}), ${Date.now() - t0} ms`;
     } catch (e) { extra = e.message; }
     console.log(`Central\n  ${ok ? "ok   " : "FALHA"} HTML vira PDF  ${extra}`);
