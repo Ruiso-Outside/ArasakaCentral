@@ -1,0 +1,497 @@
+{
+ "schema": 1,
+ "apps": {
+  "ArasakaMikoshi": {
+   "version": "1.38.0",
+   "commit": "b8c2820284e13e271aa2a43dacdfb172121aeeae",
+   "impressao": "787644ecc92241f0f9258370dac7998338369c21838654a6d5d9845225458d34",
+   "publishedAt": "2026-12-22T23:43:27Z",
+   "notes": "## ✨ Interface nova, escolha do que carregar e muitas correções\n\n### Interface nova\n- **Tela inicial** com a caixa de mensagem no centro: anexo, pasta, base e Web ficam dentro dela.\n- **Modelo no topo:** um botão mostra o modelo e abre a lista; clicar em um já carrega (**Ctrl+M**).\n- **Conversas:** o botão **⋯** fixa no alto, renomeia, move para um grupo ou exclui.\n- **Etapas do Codex e dos agentes** ficam numa linha só, que abre ao clicar. Pedidos de confirmação continuam sempre visíveis.\n- **Comandos com `/`**, **↑** para repetir o último pedido e lista de atalhos em **Ctrl+/**.\n- Visual mais limpo: superfícies neutras e ícones de linha.\n\n### O que carregar (Configurações → O que carregar)\n- Interruptores para Pergunta rápida, Assistente de voz, Codex, Agentes, Imagem, RAG, MCP, Sprites, Fine-tuning e API local. Desligar vale na hora, libera a memória e não apaga nada. Tudo vem ligado.\n- O assistente de voz não carrega mais um modelo sozinho ao abrir o app: só no primeiro uso.\n- Descarregar um modelo mantido funciona de verdade; antes ele voltava em 30 segundos.\n- Com a janela fechada, o app consulta bem menos o servidor e a placa de vídeo.\n- Opção para tirar o modelo principal da memória quando ficar parado (desligada por padrão).\n\n### Desempenho\n- **Modelos MoE maiores que a placa** podem usar o cache de especialistas; o **Otimizar** mede com e sem.\n- A memória para conversas já lidas acompanha a RAM do PC.\n- Opções novas: prioridade baixa de CPU, detector de fala no Whisper e reaproveitamento de passos na geração de imagens (esta muda um pouco a imagem e vem desligada).\n- Cada opção só é usada se o motor instalado tiver suporte.\n\n## Correções\n\n- **Chats travados:** Parar libera o motor na hora, e uma queda do motor aparece como erro em vez de resposta cortada.\n- **Crashes:** duas cargas de modelo ao mesmo tempo não deixam mais um motor perdido ocupando a placa; falhas ao iniciar o Python ou gravar o log não derrubam o app.\n- **Conversas e configurações** são gravadas de forma segura, e a pergunta é salva antes da resposta.\n- **Agentes:** ferramentas MCP que alteram algo voltam a pedir permissão, sem pasta escolhida o agente não mexe em arquivos, e Parar interrompe as ferramentas.\n- **Jarvis:** a resposta não é mais cortada depois de poucas palavras, a voz lê tudo e o atalho funciona na primeira vez.\n- **Grupos:** as conversas voltam a aparecer dentro do grupo. **Pipes:** o \"+ Novo\" funciona.\n- **Esc** numa janela aberta não interrompe mais a resposta, e a tela não pula para o fim enquanto você lê.\n",
+   "page": "https://github.com/Ruiso-Outside/ArasakaMikoshi/releases/tag/v1.38.0",
+   "files": [
+    {
+     "name": "piphin-module-llm-1.38.0.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaMikoshi/releases/download/v1.38.0/piphin-module-llm-1.38.0.zip",
+     "size": 1446026,
+     "sha256": "1c898d2f1057619a823ca905105bcd033aef68720d9ad0bb3646105e905661c7"
+    }
+   ],
+   "anterior": []
+  },
+  "ArasakaSandevistan": {
+   "version": "1.5.2",
+   "commit": "bdcc264f340a5b379ee63367750340338950e859",
+   "impressao": "fa4a3f73e7c79eafe708ab258b3a2fbf55f31e470bef93b2ceea0c898040a9b5",
+   "publishedAt": "2026-11-19T11:07:07Z",
+   "notes": "- Nome **Arasaka Sandevistan** também dentro do módulo (antes aparecia Arasaka Daemon).",
+   "page": "https://github.com/Ruiso-Outside/ArasakaSandevistan/releases/tag/v1.5.2",
+   "files": [
+    {
+     "name": "piphin-module-macro-1.5.2.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaSandevistan/releases/download/v1.5.2/piphin-module-macro-1.5.2.zip",
+     "size": 149354,
+     "sha256": "7542bfe35f857d208a4ab7e5afd744c007051d592bcca4830cb5cb9ef4949019"
+    }
+   ],
+   "anterior": []
+  },
+  "ArasakaBiomonitor": {
+   "version": "1.7.0",
+   "commit": "2bed6233d586a972fe7199203a7a96f17da771f1",
+   "impressao": "895d3722d92534d6ed142e9837def24a75bc2624c478cf11569a221cc0062b3f",
+   "publishedAt": "2026-11-19T08:27:31Z",
+   "notes": "- **Nova aba GPU: gerenciador de tarefas da placa de vídeo.** Mostra cada placa (uso, memória de vídeo, temperatura, codificador e decodificador) e todos os programas que estão usando a GPU, com uso, VRAM e tipo (gráfico ou computação). Dá para filtrar, ordenar e encerrar um programa (com confirmação; Shift+clique força). A sessão gráfica e os processos do sistema ficam protegidos.\n- Jogos do Wine/Proton aparecem pelo nome do .exe.\n- Linux: NVIDIA pelo nvidia-smi; AMD e Intel pelas estatísticas do kernel. Windows: pelos contadores de GPU do Windows.\n\nO app Windows separado continua na versão 1.6.0.",
+   "page": "https://github.com/Ruiso-Outside/ArasakaBiomonitor/releases/tag/v1.7.0",
+   "files": [
+    {
+     "name": "piphin-module-infohardware-1.7.0.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaBiomonitor/releases/download/v1.7.0/piphin-module-infohardware-1.7.0.zip",
+     "size": 4879647,
+     "sha256": "ef788301792604a1f274b152777b2e979baae85452e43a538d21a82cead5b0ab"
+    }
+   ],
+   "anterior": []
+  },
+  "ArasakaOptics": {
+   "version": "1.4.3",
+   "commit": "4a89d004669b1e95962b233aea8c2938abbb416e",
+   "impressao": "7de462e0a3310fb0e501f97a05d702800702fd80f5ec9afc1b2e6c506dde9ff3",
+   "publishedAt": "2026-11-19T11:07:02Z",
+   "notes": "- Nome **Arasaka Optics** também dentro do módulo (antes aparecia Arasaka Holo).",
+   "page": "https://github.com/Ruiso-Outside/ArasakaOptics/releases/tag/v1.4.3",
+   "files": [
+    {
+     "name": "piphin-module-foto-1.4.3.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaOptics/releases/download/v1.4.3/piphin-module-foto-1.4.3.zip",
+     "size": 179458,
+     "sha256": "045d796cee95003dec3ccd0012f792c4c06a470060daa2c635043ba95609699f"
+    }
+   ],
+   "anterior": []
+  },
+  "ArasakaBraindance": {
+   "version": "1.3.1",
+   "commit": "4546e8d1393b054f55af59ab4a002417b30302f4",
+   "impressao": "394f5184109e137c8546a2fcb7dd88a7921544cda2ba1100d2115cbb829fb890",
+   "publishedAt": "2026-11-19T00:13:26Z",
+   "notes": "- No Linux, os arquivos vão para as pastas do usuário no idioma do sistema (~/Imagens, ~/Músicas, ~/Vídeos, ~/Documentos...) em vez de ~/Pictures, ~/Music etc. em inglês. Quem já tem a pasta antiga continua nela.\n- Novo nome e tema Arasaka.",
+   "page": "https://github.com/Ruiso-Outside/ArasakaBraindance/releases/tag/v1.3.1",
+   "files": [
+    {
+     "name": "piphin-module-video-1.3.1.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaBraindance/releases/download/v1.3.1/piphin-module-video-1.3.1.zip",
+     "size": 289991,
+     "sha256": "f78b94364a24ee553cd4549d3945eadfee1c85d9daaff45d1aea41fb7ea95a56"
+    }
+   ],
+   "anterior": []
+  },
+  "ArasakaSynth": {
+   "version": "1.3.1",
+   "commit": "37514f500215a2afd5a1d77a80c4db4119603ce6",
+   "impressao": "7ab27db6bfbdf4f472a6cdae27c40bdc80204635684ca190985512647f681bcd",
+   "publishedAt": "2026-11-19T00:13:29Z",
+   "notes": "- No Linux, os arquivos vão para as pastas do usuário no idioma do sistema (~/Imagens, ~/Músicas, ~/Vídeos, ~/Documentos...) em vez de ~/Pictures, ~/Music etc. em inglês. Quem já tem a pasta antiga continua nela.\n- Novo nome e tema Arasaka.",
+   "page": "https://github.com/Ruiso-Outside/ArasakaSynth/releases/tag/v1.3.1",
+   "files": [
+    {
+     "name": "piphin-module-som-1.3.1.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaSynth/releases/download/v1.3.1/piphin-module-som-1.3.1.zip",
+     "size": 457890,
+     "sha256": "14fcaba84ffea291797e95ad2c4292514dac5f3fd469ab283676a6b13c3f4515"
+    }
+   ],
+   "anterior": []
+  },
+  "ArasakaOverclock": {
+   "version": "1.2.1",
+   "commit": "dead13542d292151eaeee16d1798348b8331f172",
+   "impressao": "05d0667b43cf7351cd5cb3bbc731af9d5d6228955c905ca8c10a8fcb6378805e",
+   "publishedAt": "2026-11-19T02:06:24Z",
+   "notes": "- Linux: nomes com acento aparecem certos.\n- Tema Arasaka (novo nome, ícone e cores) no módulo.",
+   "page": "https://github.com/Ruiso-Outside/ArasakaOverclock/releases/tag/v1.2.1",
+   "files": [
+    {
+     "name": "piphin-module-turbo-1.2.1.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaOverclock/releases/download/v1.2.1/piphin-module-turbo-1.2.1.zip",
+     "size": 142533,
+     "sha256": "f7b1658cbb08ed6dddfab97acb811ea1d960226f2e9ced0e3575fa321c9dc49c"
+    }
+   ],
+   "anterior": []
+  },
+  "ArasakaNetrunner": {
+   "version": "1.1.1",
+   "commit": "ceeae49bdde6f361868e1a71e02bac3f954d691d",
+   "impressao": "55fc867b2d6c408a36d2771712cd87ad0d56a9db20c02ee5e6c9af364e552520",
+   "publishedAt": "2026-11-19T02:06:27Z",
+   "notes": "- Linux: o nome da conexão aparece com acento (antes: \"Conex?o cabeada\").\n- Tema Arasaka (novo nome, ícone e cores) no módulo.",
+   "page": "https://github.com/Ruiso-Outside/ArasakaNetrunner/releases/tag/v1.1.1",
+   "files": [
+    {
+     "name": "piphin-module-rede-1.1.1.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaNetrunner/releases/download/v1.1.1/piphin-module-rede-1.1.1.zip",
+     "size": 137615,
+     "sha256": "bbf08564788b761f88577d0578bd6cffa118dfb25def79eec92c5bbec60c0ef0"
+    }
+   ],
+   "anterior": []
+  },
+  "ArasakaRadioport": {
+   "version": "1.2.3",
+   "commit": "e7404c6ec3ee4eefe935abed6374ca3bf2fcd791",
+   "impressao": "fbe624f8e05c7e5c552dab6e69f184d529ccf487c75fd90157d7323c48fe4349",
+   "publishedAt": "2026-12-24T02:49:09.212Z",
+   "notes": "- Atualiza links para os repositórios com nomes Arasaka",
+   "page": "https://github.com/Ruiso-Outside/ArasakaRadioport/commits/e7404c6ec3ee4eefe935abed6374ca3bf2fcd791",
+   "files": [
+    {
+     "name": "piphin-module-musica-1.2.3.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaCentral/releases/download/canal/piphin-module-musica-1.2.3.zip",
+     "size": 289152,
+     "sha256": "d85e69aef4994b1599c9d3b23c4f4976af698235a50e9fe3c2b45d4a04bc2f30"
+    }
+   ],
+   "anterior": []
+  },
+  "ArasakaArcade": {
+   "version": "1.4.1",
+   "commit": "dbb88941480f0da4abbd7e1fb39ca3fbf6893dea",
+   "impressao": "cd700d31828a0d2c5e02c5796b7169a82024a2e5b44ea9b068cfb762518cd537",
+   "publishedAt": "2026-11-19T02:06:31Z",
+   "notes": "- Tema Arasaka (novo nome, ícone e cores) no módulo.",
+   "page": "https://github.com/Ruiso-Outside/ArasakaArcade/releases/tag/v1.4.1",
+   "files": [
+    {
+     "name": "piphin-module-jogos-1.4.1.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaArcade/releases/download/v1.4.1/piphin-module-jogos-1.4.1.zip",
+     "size": 110290,
+     "sha256": "b8af535dc3d8bcd0391ead64a3f424ebc18b60b47992f57fd9c8a1ad9962bf14"
+    }
+   ],
+   "anterior": []
+  },
+  "ArasakaScanner": {
+   "version": "1.3.1",
+   "commit": "a6367c8d23458a0839792583c0a10db272864e99",
+   "impressao": "acf7fbd9eaf9510bdc72a3e6c4362cac64e0f4d08a27183d4d85459fff2799c5",
+   "publishedAt": "2026-11-19T00:13:14Z",
+   "notes": "- No Linux, os arquivos vão para as pastas do usuário no idioma do sistema (~/Imagens, ~/Músicas, ~/Vídeos, ~/Documentos...) em vez de ~/Pictures, ~/Music etc. em inglês. Quem já tem a pasta antiga continua nela.\n- Novo nome e tema Arasaka.",
+   "page": "https://github.com/Ruiso-Outside/ArasakaScanner/releases/tag/v1.3.1",
+   "files": [
+    {
+     "name": "piphin-module-captura-1.3.1.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaScanner/releases/download/v1.3.1/piphin-module-captura-1.3.1.zip",
+     "size": 264956,
+     "sha256": "b3d5b6280aa0764d509d39361cd325d6e21a81d4c33d22cdd2db59d96657dba6"
+    }
+   ],
+   "anterior": []
+  },
+  "ArasakaICE": {
+   "version": "1.2.2",
+   "commit": "50d83b3ea4a0cb177731c379e77a52b185799e3f",
+   "impressao": "f60f2894be2b75b726fe4eee4bfdb35aca1d46a2b9ad8f096026fc270fd0fcb6",
+   "publishedAt": "2026-11-19T02:06:34Z",
+   "notes": "- Linux: nomes e caminhos com acento aparecem certos nos avisos.",
+   "page": "https://github.com/Ruiso-Outside/ArasakaICE/releases/tag/v1.2.2",
+   "files": [
+    {
+     "name": "piphin-module-escudo-1.2.2.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaICE/releases/download/v1.2.2/piphin-module-escudo-1.2.2.zip",
+     "size": 235719,
+     "sha256": "9985c60a30c4467ba82ef866c07ba80035c22c1f229d63832b7322502f88d624"
+    }
+   ],
+   "anterior": []
+  },
+  "ArasakaEurodolar": {
+   "version": "1.1.2",
+   "commit": "0d59e6c04dd5e2b2be41346732dcfab66a47c9c1",
+   "impressao": "067dcb79caf7594e0fe44a6cafc57fb3eca9089bb3908b22a86ef5ae5a5172a9",
+   "publishedAt": "2026-12-05T14:20:04Z",
+   "notes": "## Apagar carteira mais facil e segura\n\n- O menu Carteiras ganhou o atalho Ajustes, onde fica o botao Apagar esta carteira\n- Nao deixa apagar a unica carteira\n- Avisa antes se houver transferencias ou pro-labore ligados a outra carteira\n- Volta para a Visao geral depois de apagar\n- Avisa quando a carteira foi apagada",
+   "page": "https://github.com/Ruiso-Outside/ArasakaEurodolar/releases/tag/v1.1.2",
+   "files": [
+    {
+     "name": "piphin-module-financas-1.1.2.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaEurodolar/releases/download/v1.1.2/piphin-module-financas-1.1.2.zip",
+     "size": 178132,
+     "sha256": "67d5c6f18db0abd3eccd430e62e7175d0b04de689c07b3ec03f89aba20b5937c"
+    }
+   ],
+   "anterior": []
+  },
+  "ArasakaFaceplate": {
+   "version": "1.0.0",
+   "commit": "e7bb270906813c102064b2bb03f9e49e412d3aba",
+   "impressao": "fce0da28d9af242d0835c35b4feb4d6e14779d2cc0a4ed7e0c89cfd00bbc85ea",
+   "publishedAt": "2026-11-24T23:45:37Z",
+   "notes": "Conversor de arquivos da Arasaka Central: imagens, vídeos, áudios, objetos 3D, PDF, dados, legendas e fontes. Instale pela Central.",
+   "page": "https://github.com/Ruiso-Outside/ArasakaFaceplate/releases/tag/v1.0.0",
+   "files": [
+    {
+     "name": "piphin-module-conversor-1.0.0.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaFaceplate/releases/download/v1.0.0/piphin-module-conversor-1.0.0.zip",
+     "size": 2510138,
+     "sha256": "bf9d5e67af8bb599f14596946c2cd6b7d0f34c1b9b3d10fa2e5307403f9505ec"
+    }
+   ],
+   "anterior": []
+  },
+  "ArasakaHolo": {
+   "version": "2.8.1",
+   "commit": "24a2cc816c59dd1674eaf0a2333986640107e879",
+   "impressao": "57dc14550dc4c827b2ba31352eaecf8985a2d32c0c13c751199e6ecac9d58872",
+   "publishedAt": "2026-12-02T16:58:17Z",
+   "notes": "**Full Changelog**: https://github.com/Ruiso-Outside/ArasakaHolo/compare/v2.8.0...v2.8.1",
+   "page": "https://github.com/Ruiso-Outside/ArasakaHolo/releases/tag/v2.8.1",
+   "files": [
+    {
+     "name": "piphin-module-holo-2.8.1.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaHolo/releases/download/v2.8.1/piphin-module-holo-2.8.1.zip",
+     "size": 874085,
+     "sha256": "73b35fcfa26e5b92ddfdf20a1add8567ce231414db3ff4447f68dd21ff9cbb23"
+    }
+   ],
+   "anterior": []
+  },
+  "ArasakaAudio": {
+   "version": "1.1.2",
+   "commit": "32db01901c627b8afe4351a09bb6722cd9cdd0cf",
+   "impressao": "621f8e65f86856628e6eec78772769d46464e6e15880be6f53855f4b2d18331e",
+   "publishedAt": "2026-12-02T14:12:15Z",
+   "notes": "Correção: a música não perde mais pedaços no modo fino.\n\n- Quando um app tinha som em duas saídas (ex.: Edge tocando no fone e parado nas caixas), o modo fino trocava a cópia de uma saída para a outra a cada 3 segundos, e a música perdia um pedaço. Agora cada app tem uma cópia só, na saída onde está tocando, e ela acompanha o app se ele mudar de saída.\n- Aba ou vídeo novo do mesmo app entra sem calar a música que já está tocando.\n- O Arasaka Audio nunca mexe na cópia do modo fino de outro Arasaka Audio.\n\nInstale ou atualize pela Arasaka Central (Explorar › Arasaka Audio).",
+   "page": "https://github.com/Ruiso-Outside/ArasakaAudio/releases/tag/v1.1.2",
+   "files": [
+    {
+     "name": "piphin-module-audio-1.1.2.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaAudio/releases/download/v1.1.2/piphin-module-audio-1.1.2.zip",
+     "size": 41074,
+     "sha256": "da51665dc3abc4b4de64d3ab8883f917a8232d9c9897e4fe6e52e777bace1c9a"
+    }
+   ],
+   "anterior": []
+  },
+  "ArasakaDaemon": {
+   "version": "2.0.1",
+   "commit": "392a0ce3a9d9b23e651164ee65d1b00562162794",
+   "impressao": "3cc1991d2efa1ed9e6351d045a184661f5bb7467b26ca1d3f966ce30623d3b69",
+   "publishedAt": "2026-12-24T02:49:10.812Z",
+   "notes": "- Testes no GitHub antes de cada Release e visual do ArasakaKit",
+   "page": "https://github.com/Ruiso-Outside/ArasakaDaemon/commits/392a0ce3a9d9b23e651164ee65d1b00562162794",
+   "files": [
+    {
+     "name": "ArasakaDaemon-v2.0.1-linux.tar.gz",
+     "url": "https://github.com/Ruiso-Outside/ArasakaCentral/releases/download/canal/ArasakaDaemon-v2.0.1-linux.tar.gz",
+     "size": 129753,
+     "sha256": "99c742259b2417b641d42533b246a80bc636cb6016541647d1001608faca9807"
+    },
+    {
+     "name": "ArasakaDaemon-v2.0.1-windows.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaCentral/releases/download/canal/ArasakaDaemon-v2.0.1-windows.zip",
+     "size": 142077,
+     "sha256": "d24a3febdd12679c8a0638ddc650c6218998cb425842d4f33e13e11473e98531"
+    }
+   ],
+   "anterior": []
+  },
+  "ArasakaBridge": {
+   "version": "1.0.0",
+   "commit": "2da4d9b3a550d228b8983f6b2dc93734c4bdd8e1",
+   "impressao": "5223292cb262d32126768ffcb219bca4f27f1faf034e19a55211a603060b3e57",
+   "publishedAt": "2026-11-19T10:52:14Z",
+   "notes": "**Full Changelog**: https://github.com/Ruiso-Outside/ArasakaBridge/commits/v1.0.0",
+   "page": "https://github.com/Ruiso-Outside/ArasakaBridge/releases/tag/v1.0.0",
+   "files": [
+    {
+     "name": "ArasakaBridge-v1.0.0-linux.tar.gz",
+     "url": "https://github.com/Ruiso-Outside/ArasakaBridge/releases/download/v1.0.0/ArasakaBridge-v1.0.0-linux.tar.gz",
+     "size": 41278,
+     "sha256": "d9399401099099e496a8742a24bd28fff3639eecd2e7fa4eb1e8cccbc6cd8286"
+    }
+   ],
+   "anterior": []
+  },
+  "ArasakaBlackwall": {
+   "version": "1.1.0",
+   "commit": "0add469d5b0b18e76f36550391c6dc760fa8dd52",
+   "impressao": "8cc39925a8ec7db68fc2f698f83fb239e48250c6bfc79e3b9f43db3f01215760",
+   "publishedAt": "2026-11-22T15:47:09Z",
+   "notes": "**Full Changelog**: https://github.com/Ruiso-Outside/ArasakaBlackwall/compare/v1.0.0...v1.1.0",
+   "page": "https://github.com/Ruiso-Outside/ArasakaBlackwall/releases/tag/v1.1.0",
+   "files": [
+    {
+     "name": "ArasakaBlackwall-v1.1.0-linux.tar.gz",
+     "url": "https://github.com/Ruiso-Outside/ArasakaBlackwall/releases/download/v1.1.0/ArasakaBlackwall-v1.1.0-linux.tar.gz",
+     "size": 52384,
+     "sha256": "77a07b13de0854063c344547496de8e9d5d1bdc31cdc9b6e9dba4a7da3a0279a"
+    },
+    {
+     "name": "ArasakaBlackwall-v1.1.0-windows.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaBlackwall/releases/download/v1.1.0/ArasakaBlackwall-v1.1.0-windows.zip",
+     "size": 58403,
+     "sha256": "47fdf1ee7df198cc6927054b4cc7c3f3ed10b8a91f0296c59c7190a6f8512b17"
+    }
+   ],
+   "anterior": []
+  },
+  "ArasakaRelic": {
+   "version": "1.1.1",
+   "commit": "7cafa179623b235546407ce7b82a5346abcd70c8",
+   "impressao": "e90abe91183cc5058a4fc493a2d7280aa2882f0e2bb77e6d2a39f99b04cb33f8",
+   "publishedAt": "2026-11-22T15:48:45Z",
+   "notes": "**Full Changelog**: https://github.com/Ruiso-Outside/ArasakaRelic/compare/v1.1.0...v1.1.1",
+   "page": "https://github.com/Ruiso-Outside/ArasakaRelic/releases/tag/v1.1.1",
+   "files": [
+    {
+     "name": "ArasakaRelic-v1.1.1-linux.tar.gz",
+     "url": "https://github.com/Ruiso-Outside/ArasakaRelic/releases/download/v1.1.1/ArasakaRelic-v1.1.1-linux.tar.gz",
+     "size": 36192,
+     "sha256": "80b94c5f98ae09b87a9adf6824737e189162fe504827ceeed6354f20dc2adb44"
+    },
+    {
+     "name": "ArasakaRelic-v1.1.1-windows.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaRelic/releases/download/v1.1.1/ArasakaRelic-v1.1.1-windows.zip",
+     "size": 42100,
+     "sha256": "775f07d59eb2880264cda32d0a31d44d6e3f951c3bc91562440eb91ff587f60f"
+    }
+   ],
+   "anterior": []
+  },
+  "ArasakaCyberdeck": {
+   "version": "1.1.0",
+   "commit": "7c45b895394503d9206e97d85804d15bd0161661",
+   "impressao": "7b39a41ad1700ed0430477642df36e2ab102babe9e17c04cdf7a82d50cb6b955",
+   "publishedAt": "2026-11-22T15:29:26Z",
+   "notes": "**Full Changelog**: https://github.com/Ruiso-Outside/ArasakaCyberdeck/compare/v1.0.0...v1.1.0",
+   "page": "https://github.com/Ruiso-Outside/ArasakaCyberdeck/releases/tag/v1.1.0",
+   "files": [
+    {
+     "name": "ArasakaCyberdeck-v1.1.0-linux.tar.gz",
+     "url": "https://github.com/Ruiso-Outside/ArasakaCyberdeck/releases/download/v1.1.0/ArasakaCyberdeck-v1.1.0-linux.tar.gz",
+     "size": 34272,
+     "sha256": "beb3aadcbca9cc2e82884cd065009d3395ea00d8d303df340a6bd42c029e2d8d"
+    },
+    {
+     "name": "ArasakaCyberdeck-v1.1.0-windows.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaCyberdeck/releases/download/v1.1.0/ArasakaCyberdeck-v1.1.0-windows.zip",
+     "size": 41038,
+     "sha256": "751ed3d7627ffc18925177a48350a6e9bba790ff6ef61f8a88f49c208534f938"
+    }
+   ],
+   "anterior": []
+  },
+  "ArasakaRipperdoc": {
+   "version": "1.0.0",
+   "commit": "a6722b359f079cfe2c2ac733db9b15c3a0111ed6",
+   "impressao": "b72554388ece57c6b9abfcb6ee9ee870461b2716f5bf456d8c52bf4ee9a43fd8",
+   "publishedAt": "2026-11-19T12:25:02Z",
+   "notes": "**Full Changelog**: https://github.com/Ruiso-Outside/ArasakaRipperdoc/commits/v1.0.0",
+   "page": "https://github.com/Ruiso-Outside/ArasakaRipperdoc/releases/tag/v1.0.0",
+   "files": [
+    {
+     "name": "ArasakaRipperdoc-v1.0.0-linux.tar.gz",
+     "url": "https://github.com/Ruiso-Outside/ArasakaRipperdoc/releases/download/v1.0.0/ArasakaRipperdoc-v1.0.0-linux.tar.gz",
+     "size": 35198,
+     "sha256": "08fe4164695f4c11a6615b8f846864741db597effa79a9e5dfdde41b26f91b58"
+    }
+   ],
+   "anterior": []
+  },
+  "ArasakaShard": {
+   "version": "1.1.0",
+   "commit": "a0c30d380a145e8cacd9ab6d9c871432da1a5482",
+   "impressao": "c466dd602159b3c929cca07270c4aa15ce11ade1a841044aa198df3a3d0982e8",
+   "publishedAt": "2026-11-22T15:25:25Z",
+   "notes": "**Full Changelog**: https://github.com/Ruiso-Outside/ArasakaShard/compare/v1.0.0...v1.1.0",
+   "page": "https://github.com/Ruiso-Outside/ArasakaShard/releases/tag/v1.1.0",
+   "files": [
+    {
+     "name": "ArasakaShard-v1.1.0-linux.tar.gz",
+     "url": "https://github.com/Ruiso-Outside/ArasakaShard/releases/download/v1.1.0/ArasakaShard-v1.1.0-linux.tar.gz",
+     "size": 35156,
+     "sha256": "ba5c82960229e8a04526497b9b825e635ff60c5df048f3fce336b3170dc84a83"
+    },
+    {
+     "name": "ArasakaShard-v1.1.0-windows.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaShard/releases/download/v1.1.0/ArasakaShard-v1.1.0-windows.zip",
+     "size": 41032,
+     "sha256": "e527e35701d4aa23df47736742bfd3d916f258f9c0f03206712c914ab1bcd592"
+    }
+   ],
+   "anterior": []
+  },
+  "ArasakaUplink": {
+   "version": "1.3.0",
+   "commit": "fdd0a4b8193df7f0f9c6087baa34e85b61868a41",
+   "impressao": "0abf6be72517ae21596f63d3daaf32f9547bf40f6f2edbf3e406dddfed62e693",
+   "publishedAt": "2026-11-22T15:43:03Z",
+   "notes": "**Full Changelog**: https://github.com/Ruiso-Outside/ArasakaUplink/compare/v1.2.4...v1.3.0",
+   "page": "https://github.com/Ruiso-Outside/ArasakaUplink/releases/tag/v1.3.0",
+   "files": [
+    {
+     "name": "ArasakaUplink-v1.3.0-linux.tar.gz",
+     "url": "https://github.com/Ruiso-Outside/ArasakaUplink/releases/download/v1.3.0/ArasakaUplink-v1.3.0-linux.tar.gz",
+     "size": 78082,
+     "sha256": "0d325076394cc4bd9a4dc334378c808a3fe02bafa28280fa563eddc50c7fe981"
+    },
+    {
+     "name": "ArasakaUplink-v1.3.0-windows.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaUplink/releases/download/v1.3.0/ArasakaUplink-v1.3.0-windows.zip",
+     "size": 90949,
+     "sha256": "5a153eb866e04979dd010253fb77d0c20092dade43ae3330b08b52403c1b1c67"
+    }
+   ],
+   "anterior": []
+  },
+  "ArasakaGigs": {
+   "version": "1.1.0",
+   "commit": "148f68c1b6fc2d07de66c005bf89d09ccf6be4d6",
+   "impressao": "48a75906e633b4cdefe5410b00ae4af8b72cdd8a26ebbaf57114123b06ad0bd9",
+   "publishedAt": "2026-11-22T15:25:32Z",
+   "notes": "**Full Changelog**: https://github.com/Ruiso-Outside/ArasakaGigs/compare/v1.0.0...v1.1.0",
+   "page": "https://github.com/Ruiso-Outside/ArasakaGigs/releases/tag/v1.1.0",
+   "files": [
+    {
+     "name": "ArasakaGigs-v1.1.0-linux.tar.gz",
+     "url": "https://github.com/Ruiso-Outside/ArasakaGigs/releases/download/v1.1.0/ArasakaGigs-v1.1.0-linux.tar.gz",
+     "size": 30343,
+     "sha256": "6660e808edb88d27bddc084ee33e33713ca1c79e104067d828fa04a5c81d46ed"
+    },
+    {
+     "name": "ArasakaGigs-v1.1.0-windows.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaGigs/releases/download/v1.1.0/ArasakaGigs-v1.1.0-windows.zip",
+     "size": 36275,
+     "sha256": "4b47a3cc249a9ac252527ac1965ed31f3c185a4de896d6178e8f39ac99814d8f"
+    }
+   ],
+   "anterior": []
+  },
+  "ArasakaTechie": {
+   "version": "1.3.1",
+   "commit": "a3def0a268fc7e7f5102f5382d6c24a7723c394d",
+   "impressao": "9623c5a9664c87719d6d63264ccf680f80cb893b81390093ef004f8ab09def82",
+   "publishedAt": "2026-11-22T15:48:47Z",
+   "notes": "**Full Changelog**: https://github.com/Ruiso-Outside/ArasakaTechie/compare/v1.3.0...v1.3.1",
+   "page": "https://github.com/Ruiso-Outside/ArasakaTechie/releases/tag/v1.3.1",
+   "files": [
+    {
+     "name": "ArasakaTechie-v1.3.1-linux.tar.gz",
+     "url": "https://github.com/Ruiso-Outside/ArasakaTechie/releases/download/v1.3.1/ArasakaTechie-v1.3.1-linux.tar.gz",
+     "size": 104139,
+     "sha256": "ec69bbb630f9868b995adfa6a6d5a5bacda861f5b0f192f66541d7ce6cbef730"
+    },
+    {
+     "name": "ArasakaTechie-v1.3.1-windows.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaTechie/releases/download/v1.3.1/ArasakaTechie-v1.3.1-windows.zip",
+     "size": 117699,
+     "sha256": "70ec01dc3fa3b67641dfcee33fbfb92adb213cd17eef9bef4a4bd18a1197b170"
+    }
+   ],
+   "anterior": []
+  }
+ },
+ "falhas": {},
+ "gerado": "2026-12-24T02:49:16.494Z"
+}
