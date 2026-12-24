@@ -41,6 +41,7 @@
 | 🎮 | **Jogos** | All your games from every store (Steam, Epic, Riot, GOG, Ubisoft, EA, Battle.net, Xbox...) in one library, with play time |
 | ⚡ | **Desempenho** | Speeds up your PC for gaming: health check-up, safe cleanup and Windows tweaks you can undo |
 | 🛡️ | **Proteção** *(deprecated, now part of Segurança)* | Checks your PC for intrusion signs and security holes. It only looks: nothing changes unless you say so |
+| 🗂️ | **Organizador** | Tidies Downloads and other folders by your own rules, with a preview, undo, automatic mode and duplicate finder. Nothing is deleted |
 | 💰 | **Finanças** | Personal and business finances in separate wallets: accounts, cards, bills with reminders, budgets, goals and reports |
 | ⌨️ | **Macros** | Keyboard and mouse macros, recorder, autoclicker and an anti-macro analyzer to test your own games |
 | 🖥️ | **Hardware** | Hardware info, live sensors, a quick benchmark and an in-game FPS overlay |

@@ -1,0 +1,32 @@
+{
+  "id": "organizador",
+  "name": "Organizador",
+  "version": "0.0.0",
+  "description": "Arruma Downloads e outras pastas pelas suas regras, com prévia e desfazer.",
+  "main": "backend.js",
+  "ui": "web/index.html",
+  "icon": "icons/organizador.png",
+  "accent": "#2a2fff",
+  "minHub": "1.8.0",
+  "tools": [
+    {
+      "name": "organizer_preview",
+      "title": "Ver o que seria organizado",
+      "readOnly": true,
+      "description": "Mostra, sem mover nada, para onde iriam os arquivos soltos de uma pasta pelas regras da pessoa. Sem folder, usa a primeira pasta da lista (em geral, Downloads).",
+      "input": { "type": "object", "properties": { "folder": { "type": "string", "description": "Nome ou caminho de uma pasta que já está no Organizador" } } }
+    },
+    {
+      "name": "organize_folder",
+      "title": "Organizar uma pasta",
+      "description": "Move os arquivos soltos de uma pasta para os destinos das regras da pessoa. Ela confirma numa janela antes; nada é apagado e dá para desfazer.",
+      "input": { "type": "object", "properties": { "folder": { "type": "string", "description": "Nome ou caminho de uma pasta que já está no Organizador" } } }
+    },
+    {
+      "name": "undo_organize",
+      "title": "Desfazer a última organização",
+      "description": "Devolve para onde estavam os arquivos movidos na última vez que o Organizador rodou (a pessoa confirma).",
+      "input": { "type": "object", "properties": {} }
+    }
+  ]
+}
