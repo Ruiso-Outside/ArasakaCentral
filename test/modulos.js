@@ -106,7 +106,7 @@ async function main() {
   for (const f of fs.readdirSync(ZIPS).filter((x) => /^piphin-module-.*\.zip$/.test(x)).sort()) {
     const tmp = path.join(TMP, "x" + ids.length);
     unzip(path.join(ZIPS, f), tmp);
-    const mf = JSON.parse(fs.readFileSync(path.join(tmp, "module.json"), "utf8"));
+    const mf = JSON.parse(fs.readFileSync(path.join(tmp, "module.json"), "utf8").replace(/^\uFEFF/, ""));
     if (ONLY.length && !ONLY.includes(mf.id)) continue;
     if (mf.platforms && !mf.platforms.includes(process.platform)) { console.log(`\n${mf.id}: não é para este sistema`); continue; }
     fs.mkdirSync(dir, { recursive: true });
