@@ -20,7 +20,7 @@ mic volume-2 brain code terminal arrow-down-to-line arrow-up-from-line keyboard-
 rocket heart-pulse layout-dashboard microchip box-select hand gauge-circle chart-no-axes-column calendar-clock history
 globe book-open flask-conical message-square square-terminal palette users library brain-circuit hard-drive-download
 images music film audio-lines square-arrow-out-up-right
-wind waypoints anchor camera coins archive wrench key-round send list-checks wine blocks refresh-ccw-dot moon sun package-open folder-tree
+wind waypoints anchor camera coins archive wrench key-round send list-checks wine blocks refresh-ccw-dot moon sun package-open folder-tree file-pen-line
 `.split(/\s+/).filter(Boolean);
 
 const css = [`/* Piphin UI · ícones (Lucide ${require("lucide-static/package.json").version}, ISC) · gerado por scripts/make-ui-icons.js */`,

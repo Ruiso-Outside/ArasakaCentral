@@ -18,6 +18,7 @@
     financas: { glyph: "coins", what: "Suas finanças" },
     conversor: { glyph: "refresh-cw", what: "Conversor de arquivos" },
     organizador: { glyph: "folder-tree", what: "Pastas arrumadas" },
+    propostas: { glyph: "file-pen-line", what: "Orçamentos, contratos e recibos" },
     transcricao: { glyph: "mic", what: "Fala vira texto e legenda" },
     netwatch: { glyph: "radio", what: "Central de segurança" },
     holo: { glyph: "message-square", what: "Salas de conversa" },

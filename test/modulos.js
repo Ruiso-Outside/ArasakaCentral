@@ -132,6 +132,17 @@ async function main() {
     hubVersion: require(path.join(CENTRAL, "package.json")).version, getWindow: () => win });
   host.library = new MediaLibrary({ file: path.join(TMP, "midia.json"), nativeImage });
   host.insetLeft = 0;
+  { // o PDF que os módulos pedem à Central (ctx.host.htmlToPdf)
+    const t0 = Date.now();
+    let ok = false, extra;
+    try {
+      const pdf = Buffer.from(await limit(host.htmlToPdf(`<html><head><style>@page { size: A4; }</style><link rel="stylesheet" href="piphin://ui/fonts/fonts.css"></head><body style="font-family: 'Mona Sans'">Olá<p style="break-before: page">Página 2</p></body></html>`), 70000, "htmlToPdf"), "base64").toString("latin1");
+      const paginas = (pdf.match(/\/Type\s*\/Page\b(?!s)/g) || []).length, fonte = /MonaSans/.test(pdf);
+      ok = pdf.startsWith("%PDF-") && paginas === 2 && fonte; extra = `${paginas} páginas, ${fonte ? "com" : "sem"} a fonte do kit, ${Date.now() - t0} ms`;
+    } catch (e) { extra = e.message; }
+    console.log(`Central\n  ${ok ? "ok   " : "FALHA"} HTML vira PDF  ${extra}`);
+    if (!ok) results.push({ id: "central", ok: false, checks: [{ name: "HTML vira PDF", ok, extra }] });
+  }
   for (const id of ids) {
     console.log(`\n${id}`);
     try { results.push(await testModule(host, id)); }

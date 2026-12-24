@@ -18,7 +18,8 @@
     { "repo": "ArasakaHolo", "versao": "web/js/app.js", "padrao": "const VERSION = \"([^\"]+)\"", "montar": ["node", "scripts/build.js"] },
     { "repo": "ArasakaAudio" },
     { "repo": "Organizador", "origem": "ArasakaCentral", "pasta": "modulos/organizador" },
-    { "repo": "Transcricao", "origem": "ArasakaCentral", "pasta": "modulos/transcricao" }
+    { "repo": "Transcricao", "origem": "ArasakaCentral", "pasta": "modulos/transcricao" },
+    { "repo": "Propostas", "origem": "ArasakaCentral", "pasta": "modulos/propostas" }
   ],
   "apps": [
     { "repo": "ArasakaDaemon", "versao": "arasaka_daemon/app.py", "windows": true },

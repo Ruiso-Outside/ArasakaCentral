@@ -1,7 +1,7 @@
 {
   "name": "piphin-hub",
   "productName": "Central",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Central: baixe, atualize e gerencie seus apps",
   "main": "main.js",
   "author": "Piphin Studio",
