@@ -44,6 +44,7 @@
 | 🗂️ | **Organizador** | Tidies Downloads and other folders by your own rules, with a preview, undo, automatic mode and duplicate finder. Nothing is deleted |
 | ⏱️ | **Tempo de trabalho** | Shows how many hours went to each project and program, from the window you are using. Stops when you leave the PC, exports a spreadsheet, and everything stays on your PC |
 | 💰 | **Finanças** | Personal and business finances in separate wallets: accounts, cards, bills with reminders, budgets, goals and reports |
+| 🧾 | **Propostas** | Quotes, contracts and receipts as PDF, with a live preview. An accepted quote becomes a contract and a receipt with no retyping (documents in Portuguese) |
 | ⌨️ | **Macros** | Keyboard and mouse macros, recorder, autoclicker and an anti-macro analyzer to test your own games |
 | 🖥️ | **Hardware** | Hardware info, live sensors, a quick benchmark and an in-game FPS overlay |
 | 🤖 | **IA local** | Local AI on your PC: chat with attachments, a coding agent, image generation and quick questions. Nothing is sent online |

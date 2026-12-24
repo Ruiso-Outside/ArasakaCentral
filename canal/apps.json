@@ -19,7 +19,8 @@
     { "repo": "ArasakaAudio" },
     { "repo": "Organizador", "origem": "ArasakaCentral", "pasta": "modulos/organizador" },
     { "repo": "Transcricao", "origem": "ArasakaCentral", "pasta": "modulos/transcricao" },
-    { "repo": "Tempo", "origem": "ArasakaCentral", "pasta": "modulos/tempo" }
+    { "repo": "Tempo", "origem": "ArasakaCentral", "pasta": "modulos/tempo" },
+    { "repo": "Propostas", "origem": "ArasakaCentral", "pasta": "modulos/propostas" }
   ],
   "apps": [
     { "repo": "ArasakaDaemon", "versao": "arasaka_daemon/app.py", "windows": true },

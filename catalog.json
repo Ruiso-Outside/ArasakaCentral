@@ -2641,6 +2641,66 @@
           "description": "Показывает, сколько часов ушло на каждый проект и каждую программу. Считает, только пока вы за ПК, различает проекты по заголовкам окон, добавляет время вне ПК и экспортирует таблицу. Всё остаётся на вашем ПК."
         }
       }
+    },
+    {
+      "id": "propostas",
+      "name": "Propostas",
+      "description": "Orçamentos, contratos e recibos em PDF para os seus clientes. Você preenche os itens e vê a folha mudar na hora; o orçamento aceito vira contrato e recibo sem digitar de novo. Tudo fica guardado só no PC. Roda dentro da Central (cerca de 80 KB) e precisa da Central 2.1.0.",
+      "category": "Finanças",
+      "icon": "https://raw.githubusercontent.com/Ruiso-Outside/ArasakaCentral/main/modulos/propostas/icons/propostas.png",
+      "accent": "#2a2fff",
+      "source": {
+        "type": "github",
+        "repo": "Ruiso-Outside/ArasakaCentral",
+        "canal": "Propostas",
+        "asset": "^piphin-module-propostas-.*\\.zip$"
+      },
+      "t": {
+        "en": {
+          "name": "Proposals",
+          "description": "Quotes, contracts and receipts as PDF for your customers. Fill in the items and see the page change as you type; an accepted quote becomes a contract and a receipt with no retyping. Documents are in Portuguese and in Brazilian reais."
+        },
+        "es": {
+          "name": "Propuestas",
+          "description": "Presupuestos, contratos y recibos en PDF para tus clientes. Completa los ítems y ve la hoja cambiar al momento; el presupuesto aceptado se convierte en contrato y recibo sin volver a escribir. Los documentos salen en portugués y en reales."
+        },
+        "th": {
+          "name": "ข้อเสนอ",
+          "description": "ใบเสนอราคา สัญญา และใบเสร็จเป็น PDF สำหรับลูกค้า กรอกรายการแล้วเห็นหน้าเอกสารเปลี่ยนทันที ใบเสนอราคาที่ตอบรับแล้วเปลี่ยนเป็นสัญญาและใบเสร็จได้โดยไม่ต้องพิมพ์ใหม่ เอกสารเป็นภาษาโปรตุเกสและสกุลเงินเรียลบราซิล"
+        },
+        "zh": {
+          "name": "提案",
+          "description": "为客户制作 PDF 报价单、合同和收据。填写项目时页面实时更新；客户接受的报价单无需重新输入即可变成合同和收据。文件使用葡萄牙语和巴西雷亚尔。"
+        },
+        "ja": {
+          "name": "提案書",
+          "description": "顧客向けの見積書・契約書・領収書を PDF で作成。入力すると紙面がすぐに変わり、承諾された見積書は入力し直さずに契約書や領収書にできます。書類はポルトガル語、通貨はブラジルレアルです。"
+        },
+        "ko": {
+          "name": "제안서",
+          "description": "고객용 견적서, 계약서, 영수증을 PDF로 만듭니다. 항목을 입력하면 문서가 바로 바뀌고, 수락된 견적서는 다시 입력하지 않고 계약서와 영수증이 됩니다. 문서는 포르투갈어와 브라질 헤알로 작성됩니다."
+        },
+        "id": {
+          "name": "Proposal",
+          "description": "Penawaran, kontrak, dan kuitansi dalam PDF untuk pelanggan. Isi item dan lihat halamannya berubah saat mengetik; penawaran yang diterima menjadi kontrak dan kuitansi tanpa mengetik ulang. Dokumen dalam bahasa Portugis dan real Brasil."
+        },
+        "vi": {
+          "name": "Đề xuất",
+          "description": "Báo giá, hợp đồng và biên nhận dạng PDF cho khách hàng. Điền các mục và thấy trang thay đổi ngay; báo giá được chấp nhận thành hợp đồng và biên nhận mà không cần gõ lại. Tài liệu bằng tiếng Bồ Đào Nha và đồng real Brazil."
+        },
+        "fr": {
+          "name": "Propositions",
+          "description": "Devis, contrats et reçus en PDF pour vos clients. Remplissez les lignes et voyez la page changer aussitôt ; le devis accepté devient contrat et reçu sans ressaisie. Les documents sont en portugais et en réaux brésiliens."
+        },
+        "de": {
+          "name": "Angebote & Verträge",
+          "description": "Angebote, Verträge und Quittungen als PDF für deine Kunden. Posten eintragen und die Seite ändert sich sofort; aus dem angenommenen Angebot werden ohne Abtippen Vertrag und Quittung. Die Dokumente sind auf Portugiesisch und in brasilianischen Real."
+        },
+        "ru": {
+          "name": "Предложения",
+          "description": "Сметы, договоры и расписки в PDF для клиентов. Заполняйте позиции и сразу смотрите, как меняется страница; принятая смета становится договором и распиской без повторного ввода. Документы на португальском и в бразильских реалах."
+        }
+      }
     }
   ],
   "themes": [

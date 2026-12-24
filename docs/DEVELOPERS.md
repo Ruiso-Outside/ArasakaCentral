@@ -58,6 +58,7 @@ web/             interface
 | `ctx.host.openWindow(nome, { url ou file, width, height, frame, transparent, alwaysOnTop, ... })` | janela extra (ex.: pergunta rápida do LLM), também com `window.piphin` |
 | `ctx.host.showWindow(nome, { placement: "cursor-top" })`, `hideWindow`, `setWindowBounds`, `windowState`, `sendToWindow` | controle das janelas extras |
 | `ctx.host.captureScreen({ hide, format, maxWidth, display })`, `ctx.host.readClipboard()`, `ctx.host.writeClipboardImage(png)` | print de um monitor (JPEG até 1920 px por padrão; `format: "png", maxWidth: 0` no tamanho real); ler e copiar |
+| `ctx.host.htmlToPdf(html)` | transforma uma página HTML pronta em PDF (base64). Folha, margens e rodapé vêm do `@page` do CSS; as fontes do kit funcionam por `piphin://ui/fonts/fonts.css` e imagens só como `data:`. Precisa de `"minHub": "2.1.0"` (Central 2.1.0) |
 | `ctx.host.displays()`, `ctx.host.cursorPoint()` | monitores (posição, escala, principal, o do mouse) e a posição do mouse |
 | `ctx.host.listCaptureSources({ types })`, `ctx.host.setCaptureSource({ id, audio })` | monitores e janelas para gravar (com miniatura) e a fonte do próximo `getDisplayMedia` das páginas do módulo, com o som do PC se `audio`; precisa de `"permissions": ["screenCapture"]` no module.json (Hub 1.6.0) |
 | `openWindow` com `contentProtection`, `x`, `y` | janela que não aparece em prints e gravações; posição |
