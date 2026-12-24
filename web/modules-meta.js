@@ -19,6 +19,7 @@
     conversor: { glyph: "refresh-cw", what: "Conversor de arquivos" },
     organizador: { glyph: "folder-tree", what: "Pastas arrumadas" },
     transcricao: { glyph: "mic", what: "Fala vira texto e legenda" },
+    tempo: { glyph: "timer", what: "Horas por projeto" },
     netwatch: { glyph: "radio", what: "Central de segurança" },
     holo: { glyph: "message-square", what: "Salas de conversa" },
     audio: { glyph: "volume-2", what: "Volume sob controle" },

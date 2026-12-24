@@ -2578,6 +2578,69 @@
           "description": "Превращает длинные записи, встречи, лекции и видео в текст и субтитры. Записывает микрофон и звук ПК, разделяя, кто говорил, позволяет править во время прослушивания, сохраняет SRT и VTT и отправляет субтитры прямо в Видео. Ничего не покидает ваш ПК."
         }
       }
+    },
+    {
+      "id": "tempo",
+      "name": "Tempo de trabalho",
+      "description": "Mostra quantas horas foram para cada projeto e cada programa. Só conta enquanto você mexe no PC, separa projetos pelo título da janela, soma o tempo longe do PC e exporta uma planilha. Nada sai do PC. Roda dentro da Central (cerca de 70 KB).",
+      "category": "Produtividade",
+      "icon": "https://raw.githubusercontent.com/Ruiso-Outside/ArasakaCentral/main/modulos/tempo/icons/tempo.png",
+      "accent": "#2a2fff",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "type": "github",
+        "repo": "Ruiso-Outside/ArasakaCentral",
+        "canal": "Tempo",
+        "asset": "^piphin-module-tempo-.*\\.zip$"
+      },
+      "t": {
+        "en": {
+          "name": "Work time",
+          "description": "Shows how many hours went to each project and each program. Counts only while you use the PC, separates projects by window title, adds time spent away and exports a spreadsheet. Everything stays on your PC."
+        },
+        "es": {
+          "name": "Tiempo de trabajo",
+          "description": "Muestra cuántas horas fueron a cada proyecto y cada programa. Solo cuenta mientras usas el PC, separa proyectos por el título de la ventana, suma el tiempo fuera del PC y exporta una hoja de cálculo. Todo queda en tu PC."
+        },
+        "th": {
+          "name": "เวลาทำงาน",
+          "description": "แสดงว่าใช้กี่ชั่วโมงกับแต่ละโปรเจกต์และแต่ละโปรแกรม นับเฉพาะตอนใช้พีซี แยกโปรเจกต์ตามชื่อหน้าต่าง เพิ่มเวลาที่ทำนอกพีซี และส่งออกสเปรดชีต ทุกอย่างอยู่ในพีซีของคุณ"
+        },
+        "zh": {
+          "name": "工作时间",
+          "description": "显示每个项目和每个程序用了多少小时。只在使用电脑时计时，按窗口标题区分项目，可补充离开电脑的时间，并导出表格。所有内容都留在你的电脑上。"
+        },
+        "ja": {
+          "name": "作業時間",
+          "description": "プロジェクトごと、プログラムごとに何時間使ったかを表示。PC の操作中だけ計測し、ウィンドウのタイトルでプロジェクトを分け、PC 外の時間も追加でき、表に書き出せます。すべて PC の中だけに残ります。"
+        },
+        "ko": {
+          "name": "작업 시간",
+          "description": "프로젝트와 프로그램마다 몇 시간을 썼는지 보여 줍니다. PC를 사용할 때만 기록하고, 창 제목으로 프로젝트를 구분하고, PC 밖의 시간을 더하고, 스프레드시트로 내보냅니다. 모든 내용은 PC에만 남습니다."
+        },
+        "id": {
+          "name": "Waktu kerja",
+          "description": "Menunjukkan berapa jam untuk setiap proyek dan program. Hanya menghitung saat PC dipakai, memisahkan proyek lewat judul jendela, menambah waktu di luar PC, dan mengekspor lembar kerja. Semua tetap di PC Anda."
+        },
+        "vi": {
+          "name": "Thời gian làm việc",
+          "description": "Cho biết bao nhiêu giờ dành cho từng dự án và chương trình. Chỉ tính khi bạn dùng PC, tách dự án theo tiêu đề cửa sổ, thêm thời gian ngoài PC và xuất bảng tính. Mọi thứ ở lại trên PC của bạn."
+        },
+        "fr": {
+          "name": "Temps de travail",
+          "description": "Montre combien d'heures sont allées à chaque projet et à chaque programme. Ne compte que lorsque vous utilisez le PC, sépare les projets selon le titre des fenêtres, ajoute le temps passé ailleurs et exporte une feuille de calcul. Tout reste sur votre PC."
+        },
+        "de": {
+          "name": "Arbeitszeit",
+          "description": "Zeigt, wie viele Stunden in jedes Projekt und jedes Programm geflossen sind. Zählt nur, während du den PC benutzt, trennt Projekte nach Fenstertitel, ergänzt Zeit abseits des PCs und exportiert eine Tabelle. Alles bleibt auf deinem PC."
+        },
+        "ru": {
+          "name": "Рабочее время",
+          "description": "Показывает, сколько часов ушло на каждый проект и каждую программу. Считает, только пока вы за ПК, различает проекты по заголовкам окон, добавляет время вне ПК и экспортирует таблицу. Всё остаётся на вашем ПК."
+        }
+      }
     }
   ],
   "themes": [
