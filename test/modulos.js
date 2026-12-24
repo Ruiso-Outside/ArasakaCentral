@@ -30,6 +30,8 @@ shell.openExternal = async () => {};
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const limit = (p, ms, what) => Promise.race([p, wait(ms).then(() => { throw new Error(`${what}: passou de ${ms / 1000} s`); })]);
+// ferramentas que dependem de um aparelho que o PC do teste não tem: a resposta certa é este aviso
+const SEM_APARELHO = { "netwatch:audit_phone": /^Nenhum celular conectado/ };
 const results = [];
 const arquivos = {}; // id -> pacote testado (o canal de atualização usa para saber o que pode publicar)
 let incompleto = false;
@@ -86,7 +88,7 @@ async function testModule(host, id) {
     try {
       const out = await limit(host.callTool(id, t.name, {}), TOOL_LIMIT, t.name);
       check(`ferramenta ${t.name}`, out !== undefined, `${Date.now() - t0} ms  ${JSON.stringify(out).slice(0, 160)}`);
-    } catch (e) { check(`ferramenta ${t.name}`, false, e.message); }
+    } catch (e) { const aviso = SEM_APARELHO[`${id}:${t.name}`]; check(`ferramenta ${t.name}`, !!aviso && aviso.test(e.message), e.message); }
   }
   check("motor continua ligado", host.status().find((x) => x.id === id).state === "running", host.status().find((x) => x.id === id).error || "");
   await limit(host.stop(id), 20000, "desligar").then(() => check("motor desligou", true), (e) => check("motor desligou", false, e.message));
