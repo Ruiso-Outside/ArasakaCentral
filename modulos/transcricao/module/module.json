@@ -1,0 +1,50 @@
+{
+  "id": "transcricao",
+  "name": "Transcrição",
+  "version": "1.0.0",
+  "description": "Gravações longas, reuniões e vídeos viram texto e legenda, tudo no seu PC.",
+  "main": "backend.js",
+  "ui": "web/index.html",
+  "icon": "icons/transcricao.png",
+  "accent": "#2a2fff",
+  "minHub": "1.8.0",
+  "opens": ["audio", "video"],
+  "permissions": ["screenCapture"],
+  "i18nSkip": ".notranslate",
+  "tools": [
+    {
+      "name": "list_transcriptions",
+      "title": "Ver as transcrições",
+      "readOnly": true,
+      "description": "Lista as transcrições guardadas no app Transcrição (id, título, duração, idioma, estado e data), da mais nova para a mais antiga.",
+      "input": { "type": "object", "properties": {} }
+    },
+    {
+      "name": "get_transcript",
+      "title": "Ler uma transcrição",
+      "readOnly": true,
+      "description": "Devolve o texto de uma transcrição, com horários e quem falou quando existir. Serve para resumir reuniões, achar decisões e tarefas. Textos longos vêm em partes: use part para pedir as próximas.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "description": "id da transcrição (veja list_transcriptions)" },
+          "part": { "type": "integer", "minimum": 1, "description": "Parte do texto (padrão 1)" }
+        },
+        "required": ["id"]
+      }
+    },
+    {
+      "name": "transcribe_file",
+      "title": "Transcrever arquivo",
+      "description": "Transcreve um áudio ou vídeo do PC (reunião, aula, entrevista) e guarda o resultado no app Transcrição. Gravações longas podem continuar depois da resposta: consulte com list_transcriptions.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "path": { "type": "string", "description": "Caminho completo do arquivo" },
+          "language": { "type": "string", "description": "Idioma falado, em código: pt, en, es... Sem isso, é detectado" }
+        },
+        "required": ["path"]
+      }
+    }
+  ]
+}

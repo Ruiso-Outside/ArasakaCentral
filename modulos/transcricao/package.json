@@ -1,0 +1,12 @@
+{
+  "name": "central-transcricao",
+  "productName": "Transcrição",
+  "version": "1.0.0",
+  "description": "Transcrição da Central: gravações longas, reuniões e vídeos viram texto e legenda, tudo no PC",
+  "private": true,
+  "scripts": {
+    "module": "node scripts/make-module.js",
+    "test": "node --test",
+    "ensaio": "electron scripts/ensaio.js"
+  }
+}

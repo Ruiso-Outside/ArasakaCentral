@@ -2518,6 +2518,66 @@
           "description": "Наводит порядок в Загрузках и других папках по вашим правилам: тип, имя, возраст или размер. Сначала предпросмотр, отмена в один клик, может работать сам и отделяет повторы. Ничего не удаляется."
         }
       }
+    },
+    {
+      "id": "transcricao",
+      "name": "Transcrição",
+      "description": "Gravações longas, reuniões, aulas e vídeos viram texto e legenda. Grava o microfone e o som do PC separando quem falou, deixa corrigir ouvindo, salva em SRT e VTT e leva a legenda pronta para o Vídeo. Nada sai do PC. Roda dentro da Central (o motor é baixado no primeiro uso).",
+      "category": "Criação",
+      "icon": "https://raw.githubusercontent.com/Ruiso-Outside/ArasakaCentral/main/modulos/transcricao/module/icons/transcricao.png",
+      "accent": "#2a2fff",
+      "source": {
+        "type": "github",
+        "repo": "Ruiso-Outside/ArasakaCentral",
+        "canal": "Transcricao",
+        "asset": "^piphin-module-transcricao-.*\\.zip$"
+      },
+      "t": {
+        "en": {
+          "name": "Transcription",
+          "description": "Turns long recordings, meetings, classes and videos into text and captions. Records the microphone and the PC sound separating who spoke, lets you correct while listening, exports SRT and VTT and sends captions straight to Video. Nothing leaves your PC."
+        },
+        "es": {
+          "name": "Transcripción",
+          "description": "Convierte grabaciones largas, reuniones, clases y videos en texto y subtítulos. Graba el micrófono y el sonido del PC separando quién habló, permite corregir mientras escuchas, exporta SRT y VTT y lleva los subtítulos directo a Video. Nada sale de tu PC."
+        },
+        "th": {
+          "name": "ถอดเสียง",
+          "description": "เปลี่ยนการบันทึกยาว การประชุม ชั้นเรียน และวิดีโอเป็นข้อความและคำบรรยาย บันทึกไมโครโฟนและเสียงพีซีโดยแยกผู้พูด แก้ไขขณะฟัง ส่งออก SRT และ VTT และส่งคำบรรยายไปที่วิดีโอได้ทันที ไม่มีอะไรออกจากพีซีของคุณ"
+        },
+        "zh": {
+          "name": "语音转写",
+          "description": "把长录音、会议、课程和视频变成文本和字幕。同时录制麦克风和电脑声音并区分说话人，可边听边改，导出 SRT 和 VTT，并把字幕直接送到视频。一切都留在你的电脑上。"
+        },
+        "ja": {
+          "name": "文字起こし",
+          "description": "長い録音、会議、授業、動画をテキストと字幕に。マイクと PC の音を話者別に録音し、聞きながら修正でき、SRT・VTT を書き出し、字幕を動画へ直接送れます。何も PC の外には出ません。"
+        },
+        "ko": {
+          "name": "받아쓰기",
+          "description": "긴 녹음, 회의, 수업, 비디오를 텍스트와 자막으로 바꿉니다. 마이크와 PC 소리를 말한 사람별로 녹음하고, 들으면서 고치고, SRT와 VTT로 내보내고, 자막을 비디오로 바로 보냅니다. 아무것도 PC 밖으로 나가지 않습니다."
+        },
+        "id": {
+          "name": "Transkripsi",
+          "description": "Mengubah rekaman panjang, rapat, kelas, dan video menjadi teks dan takarir. Merekam mikrofon dan suara PC dengan memisahkan siapa yang bicara, bisa dikoreksi sambil mendengar, mengekspor SRT dan VTT, dan mengirim takarir langsung ke Video. Tidak ada yang keluar dari PC Anda."
+        },
+        "vi": {
+          "name": "Chép lời",
+          "description": "Biến bản ghi dài, cuộc họp, bài giảng và video thành văn bản và phụ đề. Ghi micrô và âm thanh PC, tách riêng người nói, sửa trong lúc nghe, xuất SRT và VTT và đưa phụ đề thẳng vào Video. Không gì rời khỏi PC của bạn."
+        },
+        "fr": {
+          "name": "Transcription",
+          "description": "Transforme de longs enregistrements, réunions, cours et vidéos en texte et sous-titres. Enregistre le micro et le son du PC en distinguant qui a parlé, se corrige à l'écoute, exporte en SRT et VTT et envoie les sous-titres dans Vidéo. Rien ne quitte votre PC."
+        },
+        "de": {
+          "name": "Transkription",
+          "description": "Macht aus langen Aufnahmen, Meetings, Vorlesungen und Videos Text und Untertitel. Nimmt Mikrofon und PC-Ton getrennt nach Sprecher auf, lässt sich beim Hören korrigieren, exportiert SRT und VTT und bringt Untertitel direkt in Video. Nichts verlässt deinen PC."
+        },
+        "ru": {
+          "name": "Расшифровка",
+          "description": "Превращает длинные записи, встречи, лекции и видео в текст и субтитры. Записывает микрофон и звук ПК, разделяя, кто говорил, позволяет править во время прослушивания, сохраняет SRT и VTT и отправляет субтитры прямо в Видео. Ничего не покидает ваш ПК."
+        }
+      }
     }
   ],
   "themes": [

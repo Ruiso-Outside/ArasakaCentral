@@ -1,0 +1,68 @@
+/* Transcrição · o que o kit da Central não tem */
+:root { --p-module: #2a2fff; }
+body { display: flex; flex-direction: column; overflow: hidden; }
+.tela { flex: 1; min-height: 0; display: grid; grid-template-columns: 300px minmax(0, 1fr); }
+.tela.rola { display: block; overflow: auto; }
+.min0 { min-width: 0; }
+.caminho { font-family: var(--p-mono); font-size: 12px !important; word-break: break-all; }
+
+/* lista */
+.lado { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--p-line); background: var(--p-bg-2); }
+.acoes { padding: 14px; display: grid; gap: 8px; border-bottom: 1px solid var(--p-line); }
+.acoes .par { display: flex; gap: 8px; } .acoes .par .btn { flex: 1; padding: 0 8px; }
+.lista { flex: 1; overflow: auto; padding: 8px; }
+.item { position: relative; display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 10px 12px; border-radius: var(--p-r-m); cursor: pointer; }
+.item:hover { background: var(--p-hover); } .item.sel { background: var(--p-active); }
+.item b { display: block; font-weight: 550; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item .sub { display: flex; gap: 8px; font-size: 12px; color: var(--p-text-3); } .item .err { color: var(--p-err); }
+.item .progress { margin-top: 8px; }
+
+/* folha */
+.papel { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.cab { display: flex; align-items: center; gap: 12px; padding: 16px 24px 12px; flex-wrap: wrap; }
+.cab .quem { flex: 1 1 260px; min-width: 0; }
+.cab input.titulo { width: 100%; height: auto; padding: 2px 6px; margin-left: -7px; border-color: transparent; background: transparent; font: 300 26px/1.25 var(--p-font-display); }
+.cab input.titulo:hover, .cab input.titulo:focus { border-color: var(--p-line-2); }
+.cab .meta { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12.5px; color: var(--p-text-2); }
+.cab .botoes { display: flex; gap: 6px; flex-wrap: wrap; }
+.toca { padding: 0 24px 12px; position: relative; }
+.toca audio { width: 100%; height: 40px; display: block; }
+.toca .cena { position: relative; background: #000; border-radius: var(--p-r-m); overflow: hidden; height: clamp(160px, 32vh, 340px); }
+.toca video { width: 100%; height: 100%; display: block; }
+.toca .leg { position: absolute; left: 0; right: 0; bottom: 48px; text-align: center; pointer-events: none; font-size: 17px; line-height: 1.35; white-space: pre-line; }
+.toca .leg span { background: rgba(0, 0, 0, .72); padding: 3px 9px; border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ferramentas { display: flex; align-items: center; gap: 8px; padding: 10px 24px; border-block: 1px solid var(--p-line); flex-wrap: wrap; }
+.ferramentas input { height: 30px; } .ferramentas .search input { width: 190px; }
+.ferramentas .nomes { display: flex; gap: 6px; align-items: center; } .ferramentas .nomes input { width: 104px; }
+.trechos { flex: 1; overflow: auto; padding: 12px 24px 40px; }
+.trecho { display: grid; grid-template-columns: 62px auto minmax(0, 1fr); gap: 10px; padding: 4px 8px; border-radius: var(--p-r-s); content-visibility: auto; contain-intrinsic-size: auto 32px; max-width: 900px; }
+.trecho:hover { background: var(--p-hover); } .trecho.agora { background: var(--p-active); }
+.trecho > button { border: 0; background: none; color: var(--p-text-3); font: 500 12px/24px var(--p-mono); padding: 0; cursor: pointer; text-align: right; align-self: start; }
+.trecho > button:hover, .trecho.agora > button.hora { color: var(--p-accent-2); }
+.trecho > button.voz { font: 600 12px/24px var(--p-font); color: var(--p-c1); text-align: left; min-width: 52px; } .trecho > button.voz.v1 { color: var(--p-c7); }
+.trecho p { grid-column: 3; margin: 0; font-size: 15px; line-height: 24px; outline: none; border-radius: 3px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.trecho p:focus { box-shadow: 0 0 0 4px var(--p-bg), 0 0 0 5px var(--p-accent-line); }
+::highlight(achado) { background: #6b5310; color: #fff; }
+.vivo { padding: 24px; overflow: auto; flex: 1; } .vivo .and { max-width: 640px; margin-bottom: 22px; } .vivo .and .row { justify-content: space-between; margin-bottom: 8px; }
+.vivo p { max-width: 760px; margin: 0 0 8px; font-size: 15px; line-height: 1.6; color: var(--p-text-2); } .vivo p:last-child { color: var(--p-text); }
+
+/* começo */
+.ola { flex: 1; display: grid; place-items: center; padding: 24px; }
+.ola > div { width: min(560px, 100%); border: 1px dashed var(--p-line-2); border-radius: var(--p-r-l); padding: 48px 28px; text-align: center; }
+.ola .i.g { font-size: 38px; color: var(--p-accent-2); } .ola h2 { font: 300 27px/1.2 var(--p-font-display); margin: 14px 0 8px; } .ola p { color: var(--p-text-2); margin: 0 0 22px; }
+.ola .row { justify-content: center; }
+
+.set.coluna { flex-direction: column; align-items: stretch; }
+.modelos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.modelo { text-align: left; border: 1px solid var(--p-line-2); background: var(--p-bg-2); border-radius: var(--p-r-m); padding: 12px 14px; cursor: pointer; display: grid; gap: 3px; align-content: start; }
+.modelo:hover { background: var(--p-hover); } .modelo.on { border-color: var(--p-accent-2); background: var(--p-accent-soft); }
+.modelo b { font-weight: 600; } .modelo span { font-size: 12.5px; color: var(--p-text-2); } .modelo small { font-size: 12px; color: var(--p-text-3); }
+.modal-box .modelos { margin: 16px 0 4px; } .modal-box .toggle { margin-top: 14px; } .modal-box select { width: 100%; }
+.modal-box .nota { font-size: 12.5px; margin-top: 16px; }
+
+.grav { display: flex; align-items: center; gap: 12px; }
+.nivel { display: inline-flex; align-items: center; gap: 6px; color: var(--p-text-2); } .nivel > span { width: 44px; height: 4px; border-radius: 9px; background: var(--p-surface-3); overflow: hidden; } .nivel > span > i { display: block; height: 100%; width: 0; background: var(--p-ok); }
+.solte { position: fixed; inset: 0; z-index: 60; background: rgba(5, 5, 12, .85); display: grid; place-items: center; pointer-events: none; }
+.solte > div { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 46px 80px; border: 2px dashed var(--p-accent-2); border-radius: var(--p-r-l); color: var(--p-text-2); }
+.solte .i { font-size: 40px; color: var(--p-accent-2); } .solte b { font-size: 20px; color: #fff; }
+@media (max-width: 860px) { .tela { grid-template-columns: 220px minmax(0, 1fr); } .modelos { grid-template-columns: 1fr; } }

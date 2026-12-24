@@ -112,7 +112,7 @@ No `.zip` do módulo vão só os `i18n/<idioma>.json`.
 Se a interface vem de um servidor local do próprio módulo (como a IA local), declare o endereço em `"allowOrigins": ["http://127.0.0.1:8765"]` no `module.json`; qualquer outro endereço abre no navegador.
 
 **Interface**: uma página comum (sem barra de título; a barra de cima já é a do Hub) com `window.piphin`:
-`piphin.invoke(canal, ...args)` → `{ ok, data }` ou `{ ok: false, error }`, `piphin.on(canal, fn)` e `piphin.info`.
+`piphin.invoke(canal, ...args)` → `{ ok, data }` ou `{ ok: false, error }`, `piphin.on(canal, fn)` e `piphin.info`. `piphin.pathForFile(file)` dá o caminho no disco de um arquivo solto na tela com o mouse (a Central 2.0.0 e as anteriores não têm a função; confira se ela existe).
 
 **No catálogo**, módulos ficam em `"modules"` (o Hub antigo ignora essa lista). Um módulo com o mesmo `id` de um app separado substitui o app no Hub:
 ```json
