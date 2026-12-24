@@ -97,7 +97,7 @@ function applyLanguage() {
 let tray = null;
 let quitting = false;
 let modulesStopped = false;
-const CHECK_EVERY = 6 * 60 * 60 * 1000; // apps
+const CHECK_EVERY = 60 * 60 * 1000; // apps (uma consulta só, ao canal de atualização)
 const HUB_CHECK_EVERY = 60 * 60 * 1000; // o próprio Hub (1 consulta, pacote pequeno)
 
 function createWindow() {
@@ -359,6 +359,7 @@ async function askRestart() {
   if (r.response === 0 && !hub.jobs.size) { await stopModules(); selfupdate.restartNow(app); }
 }
 
+let notified = ""; // o que já foi avisado: a mesma atualização não vira um aviso por hora
 // Verificação periódica: avisa (ou atualiza, se ligado) os apps com versão nova
 async function periodicCheck(first) {
   try {
@@ -371,6 +372,9 @@ async function periodicCheck(first) {
         try { await hub.install(a.id, { closeIfRunning: false }); } catch { /* aberto ou sem rede: fica para depois */ }
       }
     } else if (pending.length && !first && Notification.isSupported() && !(win && win.isFocused())) {
+      const now = pending.map((a) => a.id + "@" + a.status.latest.version).sort().join(" ");
+      if (now === notified) return;
+      notified = now;
       const n = new Notification({ title: "Central", body: T(`Atualização disponível: ${pending.map((a) => a.name).join(", ")}`), icon: ICON });
       n.on("click", () => { if (win) { win.show(); win.focus(); } });
       n.show();

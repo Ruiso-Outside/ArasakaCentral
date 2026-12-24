@@ -381,7 +381,7 @@ function renderStore(main) {
   const focused = document.activeElement && document.activeElement.id === "storeSearch";
   const list = storeList();
   main.innerHTML = `<div class="page">
-    <div class="p-head"><div><h1>Loja</h1><p>Módulos rodam dentro da Central; apps abrem separados; temas mudam o visual do sistema. Tudo vem dos Releases do GitHub.</p></div>
+    <div class="p-head"><div><h1>Loja</h1><p>Módulos rodam dentro da Central; apps abrem separados; temas mudam o visual do sistema. Tudo vem do GitHub.</p></div>
       <div class="actions"><label class="search"><i class="i i-search"></i><input id="storeSearch" type="search" placeholder="Buscar" value="${esc(storeQuery)}" style="width:220px"></label>
         <button class="btn" data-check="1"><i class="i i-refresh-cw"></i>Verificar</button>
         ${snap.apps.some((a) => st(a).updateAvailable) ? `<button class="btn primary" data-act-all="1"><i class="i i-download"></i>Atualizar tudo</button>` : ""}</div></div>
@@ -540,7 +540,7 @@ function renderSettings(main) {
 
       <div class="p-section">Atualizações</div>
       ${row("sparkles", `Central v${esc(snap.hubVersion)}`, "A Central se atualiza sozinha: consulta o GitHub ao abrir e a cada hora e pergunta se pode reiniciar.", `<button class="btn" id="sSelf"><i class="i i-refresh-cw"></i>Verificar agora</button>`)}
-      ${row("bell", "Verificar módulos e apps ao abrir", "Consulta o GitHub ao abrir a Central e a cada 6 horas.", sw("sCheck", s.checkOnStart))}
+      ${row("bell", "Verificar módulos e apps ao abrir", "Consulta o GitHub ao abrir a Central e a cada hora.", sw("sCheck", s.checkOnStart))}
       ${row("download", "Atualizar automaticamente", "Instala as versões novas sozinho. Apps abertos ficam para a próxima verificação.", sw("sAuto", s.autoUpdate))}
 
       <div class="p-section">Apps</div>
@@ -646,7 +646,7 @@ function renderDev(main) {
         <a class="btn icon sm" href="https://github.com/${esc(r.repo)}/actions" target="_blank" title="GitHub Actions"><i class="i i-external-link"></i></a>
       </div></div>`;
   }).join("");
-  main.innerHTML = `<div class="page"><div class="p-head"><div><h1>Desenvolvedor</h1><p>Os seus repositórios clonados no PC: a versão no código, a publicada e o que mudou. Publicar troca a versão, faz o commit, envia e publica o Release.</p></div>
+  main.innerHTML = `<div class="page"><div class="p-head"><div><h1>Desenvolvedor</h1><p>Os seus repositórios clonados no PC: a versão no código, a publicada e o que mudou. Os apps do canal saem sozinhos quando a mudança entra no main.</p></div>
       <div class="actions"><button class="btn" data-dev-scan="1"><i class="i i-refresh-cw"></i>Atualizar</button></div></div>
     ${devLoading && !devList ? `<div class="p-empty"><div class="spin"></div><span>Lendo os repositórios...</span></div>`
       : devList && !devList.length ? `<div class="p-empty"><i class="i i-code"></i><h3>Nenhum repositório encontrado</h3><span>Clone os repositórios dos seus apps na pasta escolhida em Configurações (padrão: ~/piphin).</span></div>`
