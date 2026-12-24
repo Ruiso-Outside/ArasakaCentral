@@ -78,22 +78,22 @@
    ]
   },
   "ArasakaBraindance": {
-   "version": "1.3.2",
-   "commit": "fbbd1d85927a00dd25bc47a4a29bac094a57f7cb",
-   "impressao": "57c358905bcbbe66f8d588ed57801e9d4f46e81ab3f960023f966d43bfe25d0f",
-   "publishedAt": "2026-12-24T03:10:11.987Z",
-   "notes": "- Vídeo: salvar projeto com segurança\n- Vídeo: recuperar trabalho não salvo e não escrever por cima\n- Vídeo: nome direto e visual novo\n- Película: novo nome e novo visual, sem o tema Arasaka",
-   "page": "https://github.com/Ruiso-Outside/ArasakaBraindance/commits/fbbd1d85927a00dd25bc47a4a29bac094a57f7cb",
+   "version": "1.3.3",
+   "commit": "b13bc291e320cd8c5bd02af22e3bdd97a29b270f",
+   "impressao": "8cbe4b8771ac162caa106b3253c85eaa0c49972bd53fcc89150566743f8e217f",
+   "publishedAt": "2026-12-24T22:20:06.932Z",
+   "notes": "- Legenda pronta: importa .srt e .vtt, e recebe a do Transcrição junto com o vídeo",
+   "page": "https://github.com/Ruiso-Outside/ArasakaBraindance/commits/b13bc291e320cd8c5bd02af22e3bdd97a29b270f",
    "files": [
     {
-     "name": "piphin-module-video-1.3.2.zip",
-     "url": "https://github.com/Ruiso-Outside/ArasakaCentral/releases/download/canal/piphin-module-video-1.3.2.zip",
-     "size": 297630,
-     "sha256": "6c98f5b1777915098c8a49a2837d4e5b09ad9f63ddcd5ebbad8540c2c77305ed"
+     "name": "piphin-module-video-1.3.3.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaCentral/releases/download/canal/piphin-module-video-1.3.3.zip",
+     "size": 300202,
+     "sha256": "15cb7ac971a259b8768ba28446b4395fc182f00f9c24263b72dccd1e8ef2f8bb"
     }
    ],
    "anterior": [
-    "piphin-module-video-1.3.1.zip"
+    "piphin-module-video-1.3.2.zip"
    ]
   },
   "ArasakaSynth": {
@@ -550,8 +550,25 @@
     "ArasakaTechie-v1.3.1-linux.tar.gz",
     "ArasakaTechie-v1.3.1-windows.zip"
    ]
+  },
+  "Organizador": {
+   "version": "1.0.0",
+   "commit": "e2b34992dd62052505940f8ceaa974b8b5cf9773",
+   "impressao": "e0462c1dd306496f0325d823e18d594c271e034a1ae21f9ad837cb1e1403394d",
+   "publishedAt": "2026-12-24T22:20:07.005Z",
+   "notes": "- Organizador: ordem do histórico certa com duas organizações no mesmo instante\n- Organizador: módulo novo que arruma pastas por regras, com prévia e desfazer",
+   "page": "https://github.com/Ruiso-Outside/ArasakaCentral/commits/e2b34992dd62052505940f8ceaa974b8b5cf9773/modulos/organizador",
+   "files": [
+    {
+     "name": "piphin-module-organizador-1.0.0.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaCentral/releases/download/canal/piphin-module-organizador-1.0.0.zip",
+     "size": 70016,
+     "sha256": "4d81fdc2b94e399200fe14b5d680b9e227fb7985ae44d2971ee5b38bf7f6a1e0"
+    }
+   ],
+   "anterior": []
   }
  },
  "falhas": {},
- "gerado": "2026-12-24T09:32:25.693Z"
+ "gerado": "2026-12-24T22:20:09.610Z"
 }
