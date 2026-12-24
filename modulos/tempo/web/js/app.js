@@ -59,7 +59,7 @@ function pintarAgora() {
   const e = S.e, a = e.agora, el = $("#agora");
   if (!e.ligado) { el.innerHTML = ""; return; }
   const txt = { contando: () => `<span class="cor ${corDe(a.p)}"></span><span class="trunc" data-noi18n title="${esc(nomeApp(a.app))}">${esc(nomeApp(a.app))}</span>`,
-    pausado: () => "<span>Pausado</span>", ausente: () => "<span>Esperando você voltar</span>", fora: () => `<span class="trunc" data-noi18n>${esc(nomeApp(a.app))}</span><span class="badge">Não conta</span>`, parado: () => "<span>Ligando...</span>" }[a.estado]();
+    pausado: () => "<span>Pausado</span>", ausente: () => "<span>Esperando você voltar</span>", fora: () => `<span class="trunc" data-noi18n>${esc(nomeApp(a.app))}</span><span class="badge">Não conta</span>`, parado: () => "<span>Ligando...</span>", erro: () => `<span class="dot err"></span><span>O Windows não deixou ler as janelas</span>` }[a.estado]();
   el.innerHTML = `<div class="txt">${txt}</div>
     <select id="fixo" aria-label="Projeto de agora" title="Projeto de agora" ${e.pausado ? "disabled" : ""}>${opcoes(e.fixo, "Projeto automático")}</select>
     <button class="btn sm icon" data-act="pausar" title="${e.pausado ? "Voltar a contar" : "Pausar"}"><i class="i ${e.pausado ? "i-play" : "i-pause"}"></i></button>`;

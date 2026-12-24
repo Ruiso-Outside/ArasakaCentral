@@ -42,6 +42,7 @@ exports.activate = async (ctx) => {
   }
   const leitor = vigiarJanela({
     log: ctx.log,
+    aoParar: () => { contagem.parar(); anunciar({ estado: "erro" }); }, // tenta de novo sozinho; a tela avisa enquanto isso
     aoConhecer: (m) => {
       const id = path.win32.basename(m.novo).toLowerCase();
       apps[id] = { nome: String(m.nome || "").slice(0, 80) || (apps[id] || {}).nome || path.win32.basename(m.novo).replace(/\.exe$/i, ""), icone: m.icone || (apps[id] || {}).icone || "", jogo: ehJogo(m.novo) };

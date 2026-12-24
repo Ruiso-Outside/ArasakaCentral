@@ -55,7 +55,7 @@ namespace Central {
       catch { return ""; }
     }
 
-    public static void Main(int intervalo) {
+    public static void Vigiar(int intervalo) {
       StreamWriter sai = new StreamWriter(Console.OpenStandardOutput(), new UTF8Encoding(false));
       sai.AutoFlush = true;
       HashSet<string> vistos = new HashSet<string>(StringComparer.OrdinalIgnoreCase);

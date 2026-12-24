@@ -4,9 +4,9 @@ const { spawn } = require("child_process");
 
 const INTERVALO = 5000;
 const POWERSHELL = path.join(process.env.SystemRoot || "C:\\Windows", "System32", "WindowsPowerShell", "v1.0", "powershell.exe");
-const COMANDO = `$ErrorActionPreference='Stop';Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition ([IO.File]::ReadAllText($env:CENTRAL_JANELA));[Central.Janela]::Main(${INTERVALO})`;
+const COMANDO = `$ErrorActionPreference='Stop';Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition ([IO.File]::ReadAllText($env:CENTRAL_JANELA));[Central.Janela]::Vigiar(${INTERVALO})`;
 
-function vigiarJanela({ aoVer, aoConhecer, log = () => {} }) {
+function vigiarJanela({ aoVer, aoConhecer, aoParar = () => {}, log = () => {} }) {
   let proc = null, parado = true, espera = null;
   function ligar() {
     parado = false;
@@ -33,6 +33,7 @@ function vigiarJanela({ aoVer, aoConhecer, log = () => {} }) {
       proc = null;
       if (parado) return;
       log("o leitor de janelas parou", erro.trim());
+      aoParar();
       espera = setTimeout(ligar, 10000);
     };
     p.on("error", (e) => { erro += e.message; fim(); });
