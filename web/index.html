@@ -3,40 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: https: data:; media-src file:; style-src 'self' 'unsafe-inline'; script-src 'self'">
-  <title>Arasaka Central</title>
+  <title>Central</title>
   <link rel="stylesheet" href="ui/kit.css">
   <link rel="stylesheet" href="ui/icons.css">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="cyber.css">
 </head>
 <body>
-  <header class="titlebar">
-    <div class="tb-brand" data-noi18n><img src="../icons/logo.png" alt=""><span class="tb-word">Arasaka Central</span><span class="tb-kanji" lang="ja">荒坂</span></div>
-    <button class="tb-search" id="cmdOpen" title="Pesquisar módulos, apps e ações (Ctrl+K)">
-      <i class="i i-search"></i><span>Pesquisar módulos, apps e ações</span><kbd>Ctrl</kbd><kbd>K</kbd>
-    </button>
+  <!-- barra de cima: o varal com os módulos instalados e as telas da Central -->
+  <header class="bar">
+    <button class="brand" data-view="home" title="Início"><span id="brandLan"></span><span data-noi18n>Central</span></button>
+    <nav class="string" id="string" aria-label="Módulos"><div class="string-in"><svg class="cord" id="cord" aria-hidden="true"><path fill="none"/></svg><div id="modNav"></div></div></nav>
+    <div id="hubUpdate"></div>
+    <nav class="places" aria-label="Central">
+      <button class="place" id="cmdOpen" title="Pesquisar módulos, apps e ações (Ctrl+K)"><i class="i i-search"></i><span>Buscar</span></button>
+      <button class="place" data-view="store" title="Loja"><i class="i i-store"></i><span>Loja</span><b class="nav-count" id="updCount" hidden></b></button>
+      <button class="place" data-view="media" title="Mídia: o que os módulos criaram e baixaram"><i class="i i-images"></i><span>Mídia</span></button>
+      <button class="place" data-view="dev" id="navDev" title="Desenvolvedor: publicar versões" hidden><i class="i i-code"></i><span>Desenvolvedor</span></button>
+      <button class="place" data-view="settings" title="Configurações"><i class="i i-settings"></i><span>Configurações</span></button>
+    </nav>
   </header>
 
-  <div class="shell" id="shell">
-    <nav class="side" id="side">
-      <div class="side-group">
-        <button class="nav-item" data-view="home" title="Início"><i class="i i-house"></i><span>Início</span></button>
-        <button class="nav-item" data-view="store" title="Loja"><i class="i i-store"></i><span>Loja</span><b class="nav-count" id="updCount" hidden></b></button>
-        <button class="nav-item" data-view="media" title="Mídia: o que os módulos criaram e baixaram"><i class="i i-images"></i><span>Mídia</span></button>
-        <button class="nav-item" data-view="dev" id="navDev" title="Desenvolvedor: publicar versões" hidden><i class="i i-code"></i><span>Desenvolvedor</span></button>
-        <button class="nav-item" data-view="settings" title="Configurações"><i class="i i-settings"></i><span>Configurações</span></button>
-      </div>
-      <div class="side-label"><span>Módulos</span></div>
-      <div class="side-group side-mods" id="modNav"></div>
-      <div class="spacer"></div>
-      <div id="hubUpdate"></div>
-      <div class="side-foot">
-        <button class="nav-item" id="collapse" title="Recolher a barra lateral"><i class="i i-panel-left-close"></i><span>Recolher</span></button>
-        <span class="side-ver" id="hubVer"></span>
-      </div>
-    </nav>
-    <main id="main"></main>
-  </div>
+  <main id="main"></main>
 
   <aside id="drawer" class="drawer" hidden></aside>
   <div id="modal" class="modal" hidden><div class="modal-box" id="modalBox"></div></div>
@@ -51,8 +38,9 @@
   <div id="mPlayer" class="m-player" hidden><span class="mp-cover" id="mpCover"></span><div class="mp-t"><b id="mpTitle"></b><span id="mpSub"></span></div>
     <audio controls></audio><button class="btn icon sm ghost" id="mpClose" title="Fechar"><i class="i i-x"></i></button></div>
 
+  <script src="lanterns.js"></script>
+  <script src="lake.js"></script>
   <script src="media.js"></script>
   <script src="app.js"></script>
-  <script src="cyber.js"></script>
 </body>
 </html>

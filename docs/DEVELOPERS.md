@@ -1,6 +1,6 @@
-# Piphin Hub — guia técnico
+# Central — guia técnico
 
-Como o Piphin Hub funciona por dentro, como fazer módulos, como acrescentar apps ao catálogo e como gerar uma versão. Para usar o Hub, veja o [README](../README.md).
+Como a Central funciona por dentro, como fazer módulos, como acrescentar apps ao catálogo e como gerar uma versão. Para usar o Hub, veja o [README](../README.md).
 
 O código está publicado para consulta. O uso é regido pela [licença](../LICENSE.md) (PolyForm Strict 1.0.0): modificações, redistribuição e uso comercial não são permitidos.
 
@@ -8,10 +8,10 @@ Central dos apps da **Piphin Studio** no PC: baixa, instala, atualiza, abre e de
 
 ## Instalar
 1. Antes de extrair, clique com o botão direito no `.zip` baixado, escolha **Propriedades**, marque **Desbloquear** e clique em **OK**.
-2. Extraia `Piphin-Hub-X.Y.Z-win-x64.zip` numa pasta fixa (ex.: `F:\Softwares\Piphin Hub`).
-3. Abra o **`Piphin Hub.exe`**.
+2. Extraia `Central-X.Y.Z-win-x64.zip` numa pasta fixa (ex.: `F:\Softwares\Central`).
+3. Abra o **`Central.exe`**.
 
-Igual ao Piphin LLM: o `.exe` é o do Electron oficial, sem modificações, por isso o **Controle Inteligente de Aplicativos** do Windows não bloqueia o `.exe`. Mas, se o `.zip` não for desbloqueado antes de extrair, cada arquivo fica marcado como "baixado da internet" e o Windows bloqueia os **atalhos** do Hub (Área de Trabalho e Menu Iniciar) com a mensagem "Uma política de Controle de Aplicativo bloqueou este arquivo". Nesse caso a tela Início mostra um aviso com o botão **Desbloquear arquivos do Hub**, que tira a marca só dos arquivos da pasta do Hub (o mesmo que Propriedades → Desbloquear). Os dados do Hub ficam em `%APPDATA%\Piphin Hub`.
+Igual ao Oráculo: o `.exe` é o do Electron oficial, sem modificações, por isso o **Controle Inteligente de Aplicativos** do Windows não bloqueia o `.exe`. Mas, se o `.zip` não for desbloqueado antes de extrair, cada arquivo fica marcado como "baixado da internet" e o Windows bloqueia os **atalhos** do Hub (Área de Trabalho e Menu Iniciar) com a mensagem "Uma política de Controle de Aplicativo bloqueou este arquivo". Nesse caso a tela Início mostra um aviso com o botão **Desbloquear arquivos do Hub**, que tira a marca só dos arquivos da pasta do Hub (o mesmo que Propriedades → Desbloquear). Os dados do Hub ficam em `%APPDATA%\Arasaka Central`.
 
 ## O que ele faz
 - **Biblioteca**: apps instalados, com botão **Abrir**. Instalações feitas antes do Hub são encontradas pelos atalhos do Menu Iniciar/Área de Trabalho (ou pelo botão **Já tenho instalado...**).
@@ -25,7 +25,7 @@ Igual ao Piphin LLM: o `.exe` é o do Electron oficial, sem modificações, por 
 - **O próprio Hub se atualiza sozinho**: ao abrir e a cada hora ele consulta os Releases de `Ruiso-Outside/ArasakaCentral`, baixa a versão nova em segundo plano (conferindo o SHA-256) e pergunta se pode reiniciar. Se você escolher "Depois", ela entra quando o Hub for fechado. Só a pasta `resources\app` é trocada; se algo falhar, a versão atual continua.
 
 ## Módulos
-Módulos são partes do Piphin que rodam **dentro do Hub**, com uma área própria na janela e um item em **Módulos** na barra lateral. Como usam o Electron do próprio Hub, cada um tem poucos KB (o Piphin Macro tem 120 KB como módulo, contra 146 MB como app separado). Instalar, atualizar e remover um módulo não reinicia o Hub.
+Módulos são partes do Piphin que rodam **dentro do Hub**, com uma área própria na janela e uma lanterna no lago e na barra de cima. Como usam o Electron do próprio Hub, cada um tem poucos KB (o Autômato tem 120 KB como módulo, contra 146 MB como app separado). Instalar, atualizar e remover um módulo não reinicia o Hub.
 
 - O motor de cada módulo roda num **processo separado**: se ele travar, o Hub e os outros módulos continuam funcionando (o card mostra "parou" e há o botão **Reiniciar módulo**).
 - Os motores começam junto com o Hub. Quando um módulo precisa continuar trabalhando (ex.: atalhos de macro ligados), fechar a janela só esconde o Hub no ícone perto do relógio; **Sair** pelo menu do ícone fecha tudo.
@@ -64,7 +64,7 @@ web/             interface
 | `ctx.host.setStartWithWindows(ligado)` | liga "Iniciar com o Windows" do Hub |
 | `ctx.host.on(evento, fn)` | `hotkey`, `window-blur`, `window-show`, `window-hide`, `view-shown` / `view-hidden` (a tela do módulo apareceu / sumiu: bom para ligar e desligar o que só serve enquanto alguém olha) |
 | janelas de overlay | `openWindow` com `clickThrough: true` (cliques passam) e `topLevel: "screen-saver"` (acima de jogos); `showWindow` com `placement: "top-left"`, `"top-right"`, `"bottom-left"` ou `"bottom-right"` e `focus: false`; `setWindowOpacity` |
-| `ctx.log(...)` | registro em `%APPDATA%\Piphin Hub\logs\<id>.log` |
+| `ctx.log(...)` | registro em `%APPDATA%\Arasaka Central\logs\<id>.log` |
 | `ctx.lang`, `ctx.t(texto, ...valores)` | idioma escolhido no Hub (`pt`, `en`, `th`...) e tradução pelo dicionário do módulo; ao trocar de idioma chega o evento `language` (Hub 1.8.0) |
 
 | `ctx.host.library.add(itens)` / `sync(itens)` / `remove(caminhos)` | põe na **Mídia** o que o módulo criou ou baixou (Hub 1.7.0); `sync` troca a lista inteira do módulo |
@@ -79,14 +79,14 @@ O Hub guarda um índice (`midia.json`) do que os módulos criam ou baixam; os ar
 A tela **Mídia** mostra tudo junto (tocar, ver, abrir em outro módulo, mostrar na pasta, **arrastar para qualquer programa**) e o Início mostra o que foi criado por último.
 
 - **Pôr na Mídia**: `ctx.host.library.add({ path, title, sub: "Efeito sonoro", duration, license, credit, videoOk, cover, game, tags })` (`kind` sai da extensão: `audio`, `video` ou `image`).
-  Quem mantém uma lista própria (Piphin Música, Piphin Captura) usa `sync(lista)` ao abrir e a cada mudança: o que sumiu da lista sai da Mídia. Arquivo apagado sai sozinho.
+  Quem mantém uma lista própria (Serenata, Instante) usa `sync(lista)` ao abrir e a cada mudança: o que sumiu da lista sai da Mídia. Arquivo apagado sai sozinho.
 - **Usar da Mídia**: `await ctx.host.library.pick({ kinds: ["audio"], multi: true })` abre a janela do Hub por cima do módulo e devolve os itens (`path`, `title`, `credit`, `byName`...).
 - **Abrir no ...**: o módulo declara no `module.json` o que sabe abrir, `"opens": ["image"]`. Outro módulo (ou a tela Mídia) chama `ctx.host.openIn("foto", { path })`: o Hub mostra o módulo e o motor dele recebe `ctx.host.on("open-file", ({ path, kind, title, fromName }) => ...)`.
 - **Mudou**: todos os motores recebem o evento `library-changed`.
 - **IA**: a ferramenta `hub_media_library` (do próprio Hub) lista a Mídia com o caminho de cada arquivo, para a IA usar nas ferramentas dos módulos ("coloque a música que eu baixei no vídeo").
 - Num Hub antigo `ctx.host.library` não existe: teste antes (`const lib = ctx.host.library || null`) e esconda o que depende dela.
 
-Hoje: o **Piphin Música** põe as músicas baixadas (com licença e crédito), o **Piphin Som** as músicas exportadas e os efeitos sonoros, o **Piphin Captura** os prints e gravações (com o jogo aberto, pelo Piphin Jogos), o **Piphin Foto** as imagens exportadas e o **Piphin Vídeo** os vídeos exportados.
+Hoje: a **Serenata** põe as músicas baixadas (com licença e crédito), o **Maestro** as músicas exportadas e os efeitos sonoros, o **Instante** os prints e gravações (com o jogo aberto, pelo Recreio), o **Ateliê** as imagens exportadas e a **Película** os vídeos exportados.
 O Vídeo usa tudo isso e, ao exportar, entrega o texto dos créditos das músicas para a descrição; o Som importa áudios; o Foto abre prints; o Música toca o que veio do Som; o Jogos mostra os prints e gravações de cada jogo.
 
 ### Idiomas (Hub 1.8.0)
@@ -97,7 +97,7 @@ O módulo é escrito em português e leva um dicionário por idioma em `i18n/<id
 - **Datas e números**: `toLocaleString("pt-BR")`, `Intl.DateTimeFormat("pt-BR")` etc. passam a usar o idioma escolhido (dinheiro continua na moeda pedida).
 - **Motor**: `ctx.t("Pronto: {0}", nome)` para textos montados no motor que vão para a tela; `ctx.lang` e a variável `PIPHIN_LANG` para quem precisa saber o idioma.
 - Para a tradução encontrar o texto, escreva frases inteiras: `n > 1 ? "3 arquivos" : "1 arquivo"` em vez de `"arquivo" + (n > 1 ? "s" : "")`.
-- Quem já traduz sozinho (como o Piphin LLM) usa `piphin.info.lang` e põe `"i18n": "self"` no `module.json` para o Hub não mexer na tela.
+- Quem já traduz sozinho (como o Oráculo) usa `piphin.info.lang` e põe `"i18n": "self"` no `module.json` para o Hub não mexer na tela.
 - Num Hub antigo nada disso existe e o módulo continua em português.
 
 A ferramenta `scripts/i18n.js` do Hub acha os textos e monta os dicionários:
@@ -109,23 +109,23 @@ node scripts/i18n.js build <pasta>                   # gera i18n/<idioma>.json (
 ```
 No `.zip` do módulo vão só os `i18n/<idioma>.json`.
 
-Se a interface vem de um servidor local do próprio módulo (como o Piphin LLM), declare o endereço em `"allowOrigins": ["http://127.0.0.1:8765"]` no `module.json`; qualquer outro endereço abre no navegador.
+Se a interface vem de um servidor local do próprio módulo (como o Oráculo), declare o endereço em `"allowOrigins": ["http://127.0.0.1:8765"]` no `module.json`; qualquer outro endereço abre no navegador.
 
-**Interface**: uma página comum (sem barra de título; a barra lateral já é a do Hub) com `window.piphin`:
+**Interface**: uma página comum (sem barra de título; a barra de cima já é a do Hub) com `window.piphin`:
 `piphin.invoke(canal, ...args)` → `{ ok, data }` ou `{ ok: false, error }`, `piphin.on(canal, fn)` e `piphin.info`.
 
 **No catálogo**, módulos ficam em `"modules"` (o Hub antigo ignora essa lista). Um módulo com o mesmo `id` de um app separado substitui o app no Hub:
 ```json
-"modules": [{ "id": "macro", "name": "Piphin Macro", "category": "Jogos", "icon": "icons/macro.png",
+"modules": [{ "id": "macro", "name": "Autômato", "category": "Jogos", "icon": "icons/macro.png",
   "source": { "type": "github", "repo": "Ruiso-Outside/ArasakaSandevistan", "asset": "^piphin-module-macro-.*\\.zip$" } }]
 ```
-Exemplos completos: `module/` e `scripts/make-module.js` no repositório do Piphin Macro, `desktop/module/` e `desktop/scripts/make-module.js` no do Piphin LLM, e `module/`, `src/InfoHardware.Engine` e `build-module.ps1` no do InfoHardware (motor .NET que roda dentro do PowerShell do Windows, com administrador pelo UAC: o jeito de usar código .NET sem criar um `.exe` que o Controle Inteligente de Aplicativos bloquearia).
+Exemplos completos: `module/` e `scripts/make-module.js` no repositório do Autômato, `desktop/module/` e `desktop/scripts/make-module.js` no do Oráculo, e `module/`, `src/InfoHardware.Engine` e `build-module.ps1` no do InfoHardware (motor .NET que roda dentro do PowerShell do Windows, com administrador pelo UAC: o jeito de usar código .NET sem criar um `.exe` que o Controle Inteligente de Aplicativos bloquearia).
 
 Enquanto um módulo ainda não tem Release (e não está instalado), o Hub continua mostrando o app separado de mesmo `id`, se houver.
 
 Em **Configurações → Iniciar com o Windows**, o Hub abre escondido no ícone perto do relógio quando o PC liga, para os atalhos dos módulos funcionarem desde o início.
 
-## Piphin UI (kit de interface)
+## Kit (kit de interface)
 O Hub e os módulos usam o mesmo visual. O kit fica em `web/ui/` e o Hub o serve para as páginas dos módulos pelo endereço `piphin://ui/`:
 
 | Arquivo | Conteúdo |
@@ -140,13 +140,13 @@ Uma página de módulo usa assim (a CSP precisa liberar `piphin:` em `style-src`
 <link rel="stylesheet" href="piphin://ui/icons.css">
 <style>:root { --p-module: #e879f9; } /* cor do módulo: realces e abas */</style>
 ```
-Módulos com CSS próprio grande (como o Piphin LLM) podem carregar só `tokens.css` para adotar a paleta.
+Módulos com CSS próprio grande (como o Oráculo) podem carregar só `tokens.css` para adotar a paleta.
 
 ### Atalhos do Hub
 - `Ctrl+K`: paleta de comandos (abrir módulos, instalar, atualizar, ir para telas)
 - `Ctrl+1` … `Ctrl+9`: ir direto para um módulo · `Ctrl+,`: Configurações
 
-Funcionam também com o foco dentro de um módulo. Um módulo pode ficar com alguns desses atalhos para ele: `"reservedKeys": ["ctrl+1", "ctrl+2"]` no `module.json` (o Piphin LLM reserva `Ctrl+1…4` para os modos dele).
+Funcionam também com o foco dentro de um módulo. Um módulo pode ficar com alguns desses atalhos para ele: `"reservedKeys": ["ctrl+1", "ctrl+2"]` no `module.json` (o Oráculo reserva `Ctrl+1…4` para os modos dele).
 
 ## Adicionar um app novo
 Há dois jeitos:
@@ -208,12 +208,12 @@ npm install
 npm start          # roda o Hub
 npm run check      # teste rápido sem interface: catálogo, detecção e GitHub
 npm run icon       # redesenha icons/hub.png e hub.ico
-npm run dist       # gera dist\Piphin-Hub-X-win-x64.zip e dist\hub-app-X.zip
+npm run dist       # gera dist\Central-X-win-x64.zip e dist\hub-app-X.zip
 ```
 
 ### Publicar uma versão do Hub
 1. Aumente `"version"` no `package.json`, faça o commit e rode `npm run dist`.
-2. Rode `npm run release -- notas.md` (o arquivo de notas é opcional). Ele envia o código, cria a tag `vX.Y.Z` e o Release com `Piphin-Hub-X.Y.Z-win-x64.zip` (instalação nova) e `hub-app-X.Y.Z.zip` (atualização automática). Usa a variável `GH_TOKEN` ou, sem ela, o login do GitHub salvo no Git.
+2. Rode `npm run release -- notas.md` (o arquivo de notas é opcional). Ele envia o código, cria a tag `vX.Y.Z` e o Release com `Central-X.Y.Z-win-x64.zip` (instalação nova) e `hub-app-X.Y.Z.zip` (atualização automática). Usa a variável `GH_TOKEN` ou, sem ela, o login do GitHub salvo no Git.
 
 Em até uma hora, todos os Hubs abertos baixam a versão nova e perguntam se podem reiniciar.
 

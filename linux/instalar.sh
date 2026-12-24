@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Arasaka Central no Linux: prepara a pasta extraída e abre a Central (ele cria o atalho no menu de aplicativos).
+# Central no Linux: prepara a pasta extraída e abre a Central (ele cria o atalho no menu de aplicativos).
 # Uso: bash instalar.sh     (rode de dentro da pasta extraída; deixe a pasta onde ela está)
 set -e
 cd "$(dirname "$(readlink -f "$0")")"
@@ -25,5 +25,5 @@ for tool in unzip tar; do
   command -v "$tool" >/dev/null 2>&1 || echo "Aviso: instale o $tool (sudo apt install $tool) para a Central extrair os apps."
 done
 
-echo "Abrindo a Arasaka Central de $DIR"
+echo "Abrindo a Central de $DIR"
 nohup "$DIR/piphin-hub" >/dev/null 2>&1 &

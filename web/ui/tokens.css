@@ -1,50 +1,54 @@
-/* Tema Arasaka · tokens (cores, forma, tipografia). Também usado sozinho por módulos que já têm o próprio CSS
-   (ex.: Piphin LLM), para adotarem a paleta do Hub sem trocar os componentes. */
+/* Central · tokens (cores, forma, tipografia). Também usado sozinho por módulos que já têm o próprio CSS
+   (ex.: a IA local), para adotarem a paleta da Central sem trocar os componentes.
+   A ideia do visual: um lago à noite. As superfícies são a água (azul-petróleo), o texto é papel e o destaque é a chama. */
+@import url("fonts/fonts.css");
 :root {
   color-scheme: dark;
-  /* camadas: do fundo para a frente */
-  --p-bg: #050505;
-  --p-bg-2: #09090a;
-  --p-surface-1: #0f0f11;
-  --p-surface-2: #161618;
-  --p-surface-3: #212124;
-  --p-hover: rgba(255, 0, 0, .08);
-  --p-active: rgba(255, 0, 0, .15);
-  --p-line: rgba(255, 60, 60, .16);
-  --p-line-2: rgba(255, 60, 60, .32);
-  /* texto */
-  --p-text: #f4f0f0;
-  --p-text-2: #b9adad;
-  --p-text-3: #8d8080;
-  /* destaque */
-  --p-accent: #ff0000;
-  --p-accent-2: #ff5252;
-  --p-accent-soft: rgba(255, 0, 0, .13);
-  --p-accent-line: rgba(255, 0, 0, .55);
-  --p-grad: linear-gradient(100deg, #e00000 0%, #ff0000 100%);
-  --p-module: var(--p-accent);
+  /* camadas: do fundo da água para a superfície */
+  --p-bg: #0c2630;
+  --p-bg-2: #102f3a;
+  --p-surface-1: #163a46;
+  --p-surface-2: #1d4753;
+  --p-surface-3: #295864;
+  --p-hover: rgba(255, 241, 214, .07);
+  --p-line: rgba(196, 228, 222, .13);
+  --p-line-2: rgba(196, 228, 222, .26);
+  /* texto: papel */
+  --p-text: #fbf1df;
+  --p-text-2: #c0d3ce;
+  --p-text-3: #96b1b1;
+  /* destaque: a chama. Cada módulo acende tudo com a cor da lanterna dele: basta definir --p-module no :root da página.
+     --p-ink é o texto em cima do destaque */
+  --p-module: #ffb454;
+  --p-accent: var(--p-module);
+  --p-accent-2: color-mix(in srgb, var(--p-accent) 66%, #fff3dc);
+  --p-accent-soft: color-mix(in srgb, var(--p-accent) 14%, transparent);
+  --p-accent-line: color-mix(in srgb, var(--p-accent) 50%, transparent);
+  --p-active: color-mix(in srgb, var(--p-accent) 16%, transparent);
+  --p-ink: #2b1906;
+  --p-grad: linear-gradient(180deg, color-mix(in srgb, var(--p-accent) 58%, #fff3dc), var(--p-accent));
   /* estados */
-  --p-ok: #19e6a4;   --p-ok-soft: rgba(25, 230, 164, .12);
-  --p-warn: #ffc21a; --p-warn-soft: rgba(255, 194, 26, .12);
-  --p-err: #ff4fa0;  --p-err-soft: rgba(255, 79, 160, .13);
-  --p-info: #29d9ff; --p-info-soft: rgba(41, 217, 255, .12);
-  /* paleta de dados (gráficos e sensores) */
-  --p-c1: #ff2a2a; --p-c2: #29d9ff; --p-c3: #ff4fa0; --p-c4: #19e6a4; --p-c5: #ffc21a; --p-c6: #7d8cff; --p-c7: #f4f0f0; --p-c8: #ff8a3d;
+  --p-ok: #7edca8;   --p-ok-soft: rgba(126, 220, 168, .14);
+  --p-warn: #f4e06a; --p-warn-soft: rgba(244, 224, 106, .13);
+  --p-err: #ff8f7a;  --p-err-soft: rgba(255, 143, 122, .14);
+  --p-info: #86d0f2; --p-info-soft: rgba(134, 208, 242, .13);
+  /* paleta de dados (gráficos e sensores): ordem conferida para daltonismo */
+  --p-c1: #c98420; --p-c2: #dc6a8c; --p-c3: #9a7fe0; --p-c4: #46a067; --p-c5: #5b8de6; --p-c6: #d26a45; --p-c7: #2a97bd; --p-c8: #a8931c;
   /* forma */
-  --p-r-s: 0; --p-r-m: 2px; --p-r-l: 2px; --p-r-xl: 3px;
-  --p-shadow: 0 12px 30px -16px rgba(0, 0, 0, .9);
-  --p-shadow-pop: 0 24px 60px -12px rgba(0, 0, 0, .85), 0 0 0 1px var(--p-accent-line), 0 0 34px -10px rgba(255, 0, 0, .4);
-  --p-ring: 0 0 0 1px #050505, 0 0 0 2px var(--p-accent);
+  --p-r-s: 8px; --p-r-m: 12px; --p-r-l: 18px; --p-r-xl: 26px;
+  --p-shadow: none;
+  --p-shadow-pop: 0 30px 70px -20px rgba(2, 14, 20, .8), 0 4px 14px rgba(2, 14, 20, .35);
+  --p-ring: 0 0 0 2px var(--p-bg), 0 0 0 4px var(--p-accent);
   /* tipografia */
-  --p-font: "Bahnschrift", "Ubuntu", "Segoe UI", system-ui, sans-serif;
-  --p-font-display: "Bahnschrift", "Ubuntu Condensed", "Ubuntu", "Segoe UI", system-ui, sans-serif;
+  --p-font: "Alegreya Sans", "Segoe UI", "Ubuntu", system-ui, sans-serif;
+  --p-font-display: "Alegreya", "Georgia", "Noto Serif", serif;
   --p-mono: "Cascadia Mono", "Ubuntu Mono", Consolas, monospace;
   --p-ease: cubic-bezier(.2, .8, .2, 1);
 
-  /* nomes antigos (Hub, Macro, InfoHardware e LLM antes do kit) */
+  /* nomes antigos (módulos feitos antes do kit) */
   --bg: var(--p-bg); --bg2: var(--p-bg-2); --panel: var(--p-surface-1); --panel2: var(--p-surface-2); --line: var(--p-line); --line2: var(--p-line-2);
   --text: var(--p-text); --muted: var(--p-text-2); --dim: var(--p-text-3);
-  --accent: var(--p-accent); --accent2: var(--p-accent-2); --glow: 0 0 0 1px var(--p-accent-line), 0 0 18px rgba(255, 0, 0, .28);
+  --accent: var(--p-accent); --accent2: var(--p-accent-2); --glow: 0 0 0 1px var(--p-accent-line), 0 0 18px color-mix(in srgb, var(--p-accent) 28%, transparent);
   --ok: var(--p-ok); --warn: var(--p-warn); --err: var(--p-err); --radius: var(--p-r-m);
-  --purple: var(--p-c1); --cyan: var(--p-c2); --pink: var(--p-c3); --green: var(--p-c4); --orange: var(--p-c5); --blue: var(--p-c6); --yellow: var(--p-c7); --red: var(--p-c8);
+  --purple: var(--p-c3); --cyan: var(--p-c7); --pink: var(--p-c2); --green: var(--p-c4); --orange: var(--p-c1); --blue: var(--p-c5); --yellow: var(--p-c8); --red: var(--p-c6);
 }

@@ -1,5 +1,4 @@
-// Gera o ícone da Arasaka Central a partir de icons/hub.svg: icons/hub.png (256) e icons/hub.ico (16-256).
-// (icons/logo.png continua sendo a logo da marca, usada dentro da Central)
+// Gera o ícone da Central a partir de icons/hub.svg: icons/hub.png (256) e icons/hub.ico (16-256).
 // Uso: npm run icon   (usa o próprio Electron para desenhar; sem dependências)
 const { app, BrowserWindow } = require("electron");
 const fs = require("fs");

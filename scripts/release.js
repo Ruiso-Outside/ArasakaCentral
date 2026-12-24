@@ -10,11 +10,11 @@ const ROOT = path.join(__dirname, "..");
 const V = require(path.join(ROOT, "package.json")).version;
 const OWNER = "Ruiso-Outside", REPO = "ArasakaCentral", TAG = "v" + V;
 // o pacote do Linux (npm run dist:linux) entra quando existir
-const LINUX = `Arasaka-Central-${V}-linux-x64.tar.gz`;
-const ASSETS = [`Arasaka-Central-${V}-win-x64.zip`, `hub-app-${V}.zip`, ...(fs.existsSync(path.join(ROOT, "dist", LINUX)) ? [LINUX] : [])];
+const LINUX = `Central-${V}-linux-x64.tar.gz`;
+const ASSETS = [`Central-${V}-win-x64.zip`, `hub-app-${V}.zip`, ...(fs.existsSync(path.join(ROOT, "dist", LINUX)) ? [LINUX] : [])];
 const notesFile = process.argv[2];
 const NOTES = (notesFile ? fs.readFileSync(notesFile, "utf8").trim() + "\n\n" : "") +
-  `**Instalar:** baixe \`Arasaka-Central-${V}-win-x64.zip\`, extraia numa pasta fixa e abra o \`Arasaka Central.exe\`.\n` +
+  `**Instalar:** baixe \`Central-${V}-win-x64.zip\`, extraia numa pasta fixa e abra o \`Central.exe\`.\n` +
   "**Antes de extrair:** clique com o botão direito no `.zip`, escolha **Propriedades**, marque **Desbloquear** e clique em OK. " +
   "Sem isso, com o Controle Inteligente de Aplicativos ligado, o Windows bloqueia os atalhos da Central (dá para desbloquear depois pelo aviso na tela Início).\n" +
   (ASSETS.includes(LINUX) ? `**Linux:** baixe \`${LINUX}\`, extraia numa pasta fixa (ex.: \`~/Aplicativos\`) e rode \`bash instalar.sh\` dentro dela.\n` : "") +
@@ -66,7 +66,7 @@ function upload(uploadUrl, file) {
 
   // rascunho até todos os arquivos subirem: ninguém vê a versão nova pela metade
   let rel = (await api("GET", `https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=30`)).find((r) => r.tag_name === TAG);
-  if (!rel) rel = await api("POST", `https://api.github.com/repos/${OWNER}/${REPO}/releases`, JSON.stringify({ tag_name: TAG, name: "Arasaka Central " + V, body: NOTES, draft: true }));
+  if (!rel) rel = await api("POST", `https://api.github.com/repos/${OWNER}/${REPO}/releases`, JSON.stringify({ tag_name: TAG, name: "Central " + V, body: NOTES, draft: true }));
   console.log("release:", rel.html_url);
   for (const name of ASSETS) {
     const old = (rel.assets || []).find((a) => a.name === name);
