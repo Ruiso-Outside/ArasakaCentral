@@ -1,17 +1,17 @@
 // Guitarra: músicas, ajustes e resultados. Módulo da Central.
 // O som da guitarra é ouvido e avaliado na tela (web/js); nada é gravado nem sai do PC.
+// O que foi copiado só é lido quando a pessoa volta de uma busca no Cifra Club ou cola na tela.
 const fs = require("fs");
 const path = require("path");
 const { readJson, writeJson } = require("./safe-file");
 const M = require("./musicas");
+const T = require("./tablatura");
 
 exports.activate = async (ctx) => {
   const CONFIG = path.join(ctx.dataDir, "config.json"), TREINO = path.join(ctx.dataDir, "treino.json");
   const cfg = { afinacao: [64, 59, 55, 50, 45, 40], entrada: null, entradaNome: null, saida: null, ouvir: true, volumes: {}, atraso: null, metronomo: true, graveEmCima: false, ...readJson(CONFIG, {}) };
   const treino = readJson(TREINO, {}); // id da música ou "aula:<id>" -> { melhor: { pct, vel }, ultimo, vezes }
   const musicas = M.criarMusicas(ctx.dataDir);
-  let parar = null;
-  ctx.onStop(() => parar && parar());
 
   const estado = () => ({ cfg, treino, musicas: musicas.lista() });
   ctx.handle("estado", estado);
@@ -31,15 +31,16 @@ exports.activate = async (ctx) => {
   ctx.handle("completar", (id, dados) => musicas.completar(id, dados || {}));
   ctx.handle("remover", (id) => { musicas.remover(id); delete treino[id]; writeJson(TREINO, treino); return estado(); });
   ctx.handle("sons-da-banda", () => new Uint8Array(fs.readFileSync(path.join(ctx.dir, "banda.sf3"))));
-  ctx.handle("esperar-download", async () => {
-    const pasta = await M.downloads();
-    if (!pasta) return false;
-    if (parar) parar();
-    parar = M.vigiar(pasta, (p) => {
-      try { const m = musicas.adicionar(p); ctx.emit("chegou", m); ctx.host.focus(); } catch (e) { ctx.log("download", e); }
-    });
-    return true;
-  });
+  // Cifra Club: a pessoa abre a música no navegador e copia a página; aqui o texto copiado vira tablatura
+  let copiaVelha = null;
+  const copiado = async () => ((await ctx.host.readClipboard()) || {}).text || "";
+  ctx.handle("esperar-copia", async () => { copiaVelha = await copiado(); return true; });
+  const daCopia = (texto, procurada) => {
+    const r = texto.length < 2e6 && T.daPagina(texto, String(procurada || "").slice(0, 120));
+    return r ? musicas.adicionarCifra({ ...r, titulo: r.titulo || "Sem nome", faixa: r.notas && r.notas < r.acordes ? 1 : 0 }) : null;
+  };
+  ctx.handle("ver-copia", async (procurada) => { const t = await copiado(); if (!t || t === copiaVelha) return null; const m = daCopia(t, procurada); if (m) copiaVelha = t; return m; });
+  ctx.handle("colar", (texto, procurada) => daCopia(String(texto || ""), procurada));
   ctx.handle("resultado", (id, r) => {
     const t = treino[id] || { vezes: 0, melhor: null };
     const pct = Math.max(0, Math.min(100, Math.round(r.pct))), vel = Math.round(r.vel);

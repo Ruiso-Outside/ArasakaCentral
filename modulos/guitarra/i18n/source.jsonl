@@ -1,3 +1,4 @@
+{"pt":", para copiar tudo.","en":" to copy everything."}
 {"pt":"({0}.L {1}.M){2}.{3}"}
 {"pt":"(KickHit HiHatClosed).4 (SnareHit HiHatClosed).4 (KickHit HiHatClosed).4 (SnareHit HiHatClosed).4"}
 {"pt":"(KickHit HiHatClosed).8 HiHatClosed.8 (SnareHit HiHatClosed).8 HiHatClosed.8 (KickHit HiHatClosed).8 (KickHit HiHatClosed).8 (SnareHit HiHatClosed).8 HiHatClosed.8"}
@@ -14,13 +15,15 @@
 {"pt":"1 casa abaixo","en":"1 fret too low"}
 {"pt":"1 casa acima","en":"1 fret too high"}
 {"pt":"5.K.8 7.K.8 5.4.8 7.4.8 5.3.8 7.3.8 5.2.8 8.2.8 | 5.1.8 8.1.8 5.1.8 8.2.8 5.2.8 7.3.8 5.3.8 7.4.8 | 5.4.8 7.K.8 5.K.8 7.K.8 5.4.8 7.4.8 5.3.8 7.3.8 | 5.K.1"}
-{"pt":"A busca abre o Ultimate Guitar no navegador. As tablaturas são feitas pela comunidade e ficam guardadas só no seu PC.","en":"The search opens Ultimate Guitar in your browser. Tabs are made by the community and are stored only on your PC."}
+{"pt":"A busca abre no navegador, só com músicas do Cifra Club. É de graça e em português.","en":"The search opens in your browser, showing only songs from Cifra Club. It is free and in Portuguese."}
 {"pt":"A guitarra foi desconectada","en":"The guitar was disconnected"}
 {"pt":"A música espera você acertar cada nota","en":"The song waits until you get each note right"}
 {"pt":"A sua primeira melodia, só nas duas cordas mais agudas. Cante junto antes de tocar.","en":"Your first melody, on just the two highest strings. Sing along before you play."}
 {"pt":"Abaixe a guitarra da música quando já souber tocar sozinho.","en":"Turn the song's guitar down once you can play on your own."}
+{"pt":"Abra a música no Cifra Club, que apareceu no navegador. Se tiver escolha, prefira a versão com tablatura.","en":"Open the song on Cifra Club, now in your browser. If you can choose, pick the version with tablature."}
 {"pt":"Abrir arquivo","en":"Open file"}
 {"pt":"Acertar o tempo","en":"Adjust timing"}
+{"pt":"Acordes","en":"Chords"}
 {"pt":"Afinação","en":"Tuning"}
 {"pt":"Afinação da música","en":"Song tuning"}
 {"pt":"Afinação da sua guitarra","en":"Your guitar's tuning"}
@@ -43,18 +46,20 @@
 {"pt":"Cancelar","en":"Cancel"}
 {"pt":"Capotraste na casa {0}","en":"Capo on fret {0}"}
 {"pt":"certas","en":"right"}
+{"pt":"ch \"{0}\""}
 {"pt":"Cinco notas que servem para quase todo solo de rock. Indicador na casa 5 e a mão parada.","en":"Five notes that fit almost any rock solo. Index finger on fret 5, hand still."}
 {"pt":"Com a banda","en":"With the band"}
 {"pt":"Começa calma e pede pressa. Suba a velocidade aos poucos, como na música original.","en":"It starts calm and begs for speed. Speed up little by little, as in the original."}
 {"pt":"Começar","en":"Start"}
 {"pt":"Corda grave em cima","en":"Low string on top"}
 {"pt":"Cordas soltas","en":"Open strings"}
+{"pt":"Ctrl A"}
+{"pt":"Ctrl C"}
 {"pt":"D padrão","en":"D standard"}
 {"pt":"de acerto","en":"accuracy"}
 {"pt":"Diferente da sua guitarra","en":"Different from your guitar"}
 {"pt":"Do meu jeito","en":"Custom"}
 {"pt":"Dois sons juntos, a base do rock e do metal. Toque só as duas cordas mais graves e deixe soar.","en":"Two notes together, the foundation of rock and metal. Play only the two lowest strings and let them ring."}
-{"pt":"Downloads"}
 {"pt":"Drop A"}
 {"pt":"Drop A (7 cordas)","en":"Drop A (7 strings)"}
 {"pt":"Drop A#"}
@@ -62,6 +67,7 @@
 {"pt":"Drop C"}
 {"pt":"Drop C#"}
 {"pt":"Drop D"}
+{"pt":"e depois","en":"and then"}
 {"pt":"E padrão","en":"E standard"}
 {"pt":"Eb padrão","en":"Eb standard"}
 {"pt":"Ela também foi escrita para uma guitarra com mais cordas que a sua.","en":"It was also written for a guitar with more strings than yours."}
@@ -88,6 +94,7 @@
 {"pt":"HiHatClosed.4 HiHatClosed.4 HiHatClosed.4 HiHatClosed.4"}
 {"pt":"Igual à da sua guitarra","en":"Same as your guitar"}
 {"pt":"Indicador na casa 1, médio na 2, anelar na 3 e mínimo na 4. Aperte perto do traste de metal, sem força demais.","en":"Index on fret 1, middle on 2, ring on 3 and pinky on 4. Press close to the metal fret, without too much force."}
+{"pt":"Já copiei","en":"I copied it"}
 {"pt":"Ligar a guitarra","en":"Connect the guitar"}
 {"pt":"Ligar guitarra","en":"Connect guitar"}
 {"pt":"Ligue a guitarra para tocar nota por nota","en":"Connect the guitar to play note by note"}
@@ -108,6 +115,8 @@
 {"pt":"Música inteira","en":"Whole song"}
 {"pt":"Músicas","en":"Songs"}
 {"pt":"Na Gruta do Rei da Montanha","en":"In the Hall of the Mountain King"}
+{"pt":"Na página, aperte","en":"On the page, press"}
+{"pt":"Não achei tablatura nem acordes no que foi copiado. Na página da música, aperte Ctrl A e depois Ctrl C.","en":"No tablature or chords found in what was copied. On the song page, press Ctrl A and then Ctrl C."}
 {"pt":"Não consegui abrir esta entrada. Confira o cabo e se outro programa não está usando ela.","en":"Couldn't open this input. Check the cable and whether another program is using it."}
 {"pt":"Não consegui ler esta tablatura. Tente baixar outra versão da música.","en":"Couldn't read this tab. Try downloading another version of the song."}
 {"pt":"Não consegui usar esta saída de som","en":"Couldn't use this sound output"}
@@ -115,12 +124,13 @@
 {"pt":"não tocadas","en":"not played"}
 {"pt":"nav .nav"}
 {"pt":"Nenhuma música ainda","en":"No songs yet"}
-{"pt":"No site, abra uma tablatura do tipo Guitar Pro e baixe. Assim que ela cair em Downloads, entra aqui sozinha.","en":"On the site, open a Guitar Pro tab and download it. As soon as it lands in Downloads, it shows up here by itself."}
+{"pt":"No tempo","en":"In time"}
 {"pt":"Nota por nota","en":"Note by note"}
 {"pt":"Notas abafadas entre acordes abertos. O peso vem da diferença entre os dois: abafe bem e solte de uma vez.","en":"Muted notes between open chords. The weight comes from the contrast: mute hard, then let go at once."}
 {"pt":"O aparelho onde a guitarra está ligada.","en":"The device your guitar is plugged into."}
 {"pt":"O app usa esta afinação para saber qual nota cada casa faz.","en":"The app uses this tuning to know which note each fret makes."}
 {"pt":"O arquivo é grande demais para ser uma tablatura","en":"The file is too big to be a tab"}
+{"pt":"O Cifra Club não informa o ritmo, então ele aqui é aproximado. Ouça a música e comece por Nota por nota.","en":"Cifra Club does not give the rhythm, so here it is approximate. Listen to the song and start with Note by note."}
 {"pt":"O sistema não deixou usar a entrada de som. No Windows: Configurações, Privacidade, Microfone, e permita os aplicativos da área de trabalho.","en":"The system blocked the sound input. On Windows: Settings, Privacy, Microphone, and allow desktop apps."}
 {"pt":"O som da guitarra sai junto com a banda.","en":"The guitar plays through along with the band."}
 {"pt":"O som leva cerca de {0} ms para chegar ao fone.","en":"The sound takes about {0} ms to reach your headphones."}
@@ -137,8 +147,8 @@
 {"pt":"Parar","en":"Stop"}
 {"pt":"Power chords"}
 {"pt":"Primeiros passos","en":"First steps"}
-{"pt":"Procurar tablatura","en":"Find tab"}
-{"pt":"Procure uma acima ou solte aqui um arquivo do Guitar Pro. Enquanto isso, as aulas já estão prontas para tocar.","en":"Search above or drop a Guitar Pro file here. Meanwhile, the lessons are ready to play."}
+{"pt":"Procurar no Cifra Club","en":"Search Cifra Club"}
+{"pt":"Procure uma acima. Enquanto isso, as aulas já estão prontas para tocar.","en":"Search for one above. Meanwhile, the lessons are ready to play."}
 {"pt":"Pronto","en":"Done"}
 {"pt":"Qual música você quer tocar?","en":"What song do you want to play?"}
 {"pt":"Quase perfeito","en":"Almost perfect"}
@@ -148,20 +158,22 @@
 {"pt":"Riff arrastado","en":"Dragging riff"}
 {"pt":"Saída","en":"Output"}
 {"pt":"Se preferir, toque do jeito que está: as casas são as mesmas e a banda muda de tom para acompanhar você.","en":"Or play it as is: the frets are the same and the band changes key to follow you."}
-{"pt":"Se tocar do jeito que está, algumas notas vão soar diferentes da banda.","en":"If you play it as is, some notes will clash with the band."}
+{"pt":"Se tocar do jeito que está, algumas notas vão soar diferentes da música.","en":"If you play it as is, some notes will sound different from the song."}
 {"pt":"seguidas","en":"in a row"}
 {"pt":"Sem apertar nada: toque uma corda por vez, da mais grave para a mais aguda. O número 0 quer dizer corda solta.","en":"Without pressing anything: play one string at a time, from lowest to highest. The number 0 means open string."}
 {"pt":"Sem nome","en":"Unnamed"}
 {"pt":"Seu melhor resultado até agora","en":"Your best result so far"}
+{"pt":"site:cifraclub.com.br {0}"}
 {"pt":"Slipknot, Duality..."}
 {"pt":"Solte a tablatura aqui","en":"Drop the tab here"}
 {"pt":"Solte a tarraxa: está aguda","en":"Loosen the peg: too high"}
 {"pt":"Som","en":"Sound"}
 {"pt":"Som pesado","en":"Heavy sound"}
 {"pt":"Sua guitarra","en":"Your guitar"}
-{"pt":"System32"}
+{"pt":"Tablatura","en":"Tablature"}
 {"pt":"Tablaturas","en":"Tabs"}
 {"pt":"Tempo acertado","en":"Timing adjusted"}
+{"pt":"text/plain"}
 {"pt":"Tocar","en":"Play"}
 {"pt":"Tocar a {0}%","en":"Play at {0}%"}
 {"pt":"Tocar assim mesmo","en":"Play anyway"}
@@ -170,6 +182,7 @@
 {"pt":"Toque uma corda solta","en":"Play an open string"}
 {"pt":"Trecho: {0}% de acerto","en":"Section: {0}% right"}
 {"pt":"Treinar compassos {0} a {1}","en":"Practice bars {0} to {1}"}
+{"pt":"txt \"{0}\""}
 {"pt":"Um dedo por casa","en":"One finger per fret"}
 {"pt":"Uma nota longa e duas curtas, sempre alternando a palheta para baixo e para cima. Comece devagar.","en":"One long note and two short ones, always alternating down and up. Start slowly."}
 {"pt":"use strict"}
@@ -182,4 +195,5 @@
 {"pt":"Você vai ouvir {0} batidas. Escute as quatro primeiras e, nas outras, toque uma corda solta junto com cada batida.","en":"You'll hear {0} beats. Listen to the first four, then play an open string along with each of the others."}
 {"pt":"Voltar","en":"Back"}
 {"pt":"Voltar ao começo","en":"Back to the start"}
+{"pt":"Volte para cá: a música entra sozinha.","en":"Come back here: the song is added by itself."}
 {"pt":"Volumes","en":"Volume"}

@@ -38,7 +38,7 @@
     return { titulo: score.title || "", artista: score.artist || "", bpm: Math.round(score.tempo), duracao: seg(barras.at(-1).end), compassos: score.masterBars.length, faixas };
   }
 
-  function faixa({ score, barras, seg }, i, k) {
+  function faixa({ score, barras, seg }, i, k, { aparar } = {}) {
     const staff = score.tracks[i].staves[k], n = staff.tuning.length;
     const compassos = [], pulsos = [], porTick = new Map();
     let fim = 0;
@@ -53,7 +53,7 @@
         if (be.isEmpty || !be.notes.length || be.graceType) continue;
         const a = b.start + be.playbackStart, z = Math.min(b.end, a + be.playbackDuration);
         if (a >= b.end) continue;
-        const e = porTick.get(a) || { tick: a, fim: z, notas: [], pm: true, ligada: true, livre: false, folga: 0, tremulo: false };
+        const e = porTick.get(a) || { tick: a, fim: z, notas: [], pm: true, ligada: true, livre: false, folga: 0, tremulo: false, nome: be.chord ? be.chord.name : "", letra: be.text || "" };
         for (const x of be.notes) {
           const c = n - x.string;
           if (c < 0 || c >= n) continue;
@@ -78,13 +78,17 @@
     });
     const notas = [...porTick.values()].sort((a, b) => a.tick - b.tick).map((e, j) => {
       const soam = e.notas.filter((x) => !x.morta);
-      return { i: j, t: seg(e.tick), fim: seg(e.fim), notas: e.notas.sort((a, b) => a.c - b.c), pm: e.pm, ligada: e.ligada, folga: e.folga, livre: e.livre || !soam.length };
+      return { i: j, t: seg(e.tick), fim: seg(e.fim), notas: e.notas.sort((a, b) => a.c - b.c), pm: e.pm, ligada: e.ligada, folga: e.folga, livre: e.livre || !soam.length, nome: e.nome, letra: e.letra };
     });
+    if (aparar && notas.length) { // as faixas de uma cifra têm tamanhos diferentes: cada uma acaba na sua última nota
+      while (compassos.at(-1).t > notas.at(-1).t) compassos.pop();
+      fim = compassos.at(-1).tickFim; while (pulsos.at(-1).t >= seg(fim) - 0.001) pulsos.pop();
+    }
     return { cordas: staff.tuning.map((m) => m + (staff.capo || 0)), capo: staff.capo || 0, compassos, pulsos, notas, duracao: seg(fim) };
   }
 
   // Som em pedaços, em duas partes separadas: a banda e a guitarra que a pessoa está aprendendo (volumes independentes na tela)
-  function somDaBanda(m, { faixa: alvo, velocidade = 1, transpor = 0, de = 0, ate = 0, taxa, sf }) {
+  function somDaBanda(m, { faixa: alvo, velocidade = 1, transpor = 0, de = 0, ate = 0, sozinha = false, taxa, sf }) {
     const midi = new at.midi.MidiFile();
     new at.midi.MidiFileGenerator(m.score, m.ajustes, new at.midi.AlphaSynthMidiFileHandler(midi, true)).generate();
     for (const t of midi.tracks) for (const e of t.events) if (e instanceof at.midi.TempoChangeEvent) e.beatsPerMinute *= velocidade;
@@ -94,7 +98,7 @@
       o.sampleRate = taxa; o.soundFonts = [sf]; o.metronomeVolume = 0;
       m.score.tracks.forEach((t, i) => {
         for (const c of canais(t)) {
-          o.trackVolume.set(c, (i === alvo) === guia ? 1 : 0);
+          o.trackVolume.set(c, (i === alvo) === guia && !(sozinha && i !== alvo) ? 1 : 0);
           if (transpor && !t.staves[0].isPercussion) o.trackTranspositionPitches.set(c, transpor);
         }
       });

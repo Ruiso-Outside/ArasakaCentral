@@ -2645,7 +2645,7 @@
     {
       "id": "guitarra",
       "name": "Guitarra",
-      "description": "Aprenda guitarra tocando junto. Mostra qual corda e casa tocar, ouve a sua guitarra pela placa de som (Cube Baby e outras) e diz na hora se cada nota saiu certa. Com banda, aulas, afinador e arquivos do Guitar Pro. Roda dentro da Central (cerca de 4 MB).",
+      "description": "Aprenda guitarra tocando junto. Mostra qual corda e casa tocar, ouve a sua guitarra pela placa de som (Cube Baby e outras) e diz na hora se cada nota saiu certa. Com músicas do Cifra Club, aulas, afinador e arquivos do Guitar Pro com a banda. Roda dentro da Central (cerca de 4 MB).",
       "category": "Mídia",
       "icon": "https://raw.githubusercontent.com/Ruiso-Outside/ArasakaCentral/main/modulos/guitarra/icons/guitarra.png",
       "accent": "#2a2fff",
@@ -2658,7 +2658,7 @@
       "t": {
         "en": {
           "name": "Guitar",
-          "description": "Learn guitar by playing along. Shows which string and fret to play, listens to your guitar through an audio interface and tells you right away whether each note was right. With a backing band, lessons, a tuner and Guitar Pro files."
+          "description": "Learn guitar by playing along. Shows which string and fret to play, listens to your guitar through an audio interface and tells you right away whether each note was right. With songs from Cifra Club, lessons, a tuner and Guitar Pro files with the full band."
         }
       }
     }
