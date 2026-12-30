@@ -2641,6 +2641,26 @@
           "description": "Показывает, сколько часов ушло на каждый проект и каждую программу. Считает, только пока вы за ПК, различает проекты по заголовкам окон, добавляет время вне ПК и экспортирует таблицу. Всё остаётся на вашем ПК."
         }
       }
+    },
+    {
+      "id": "guitarra",
+      "name": "Guitarra",
+      "description": "Aprenda guitarra tocando junto. Mostra qual corda e casa tocar, ouve a sua guitarra pela placa de som (Cube Baby e outras) e diz na hora se cada nota saiu certa. Com banda, aulas, afinador e arquivos do Guitar Pro. Roda dentro da Central (cerca de 4 MB).",
+      "category": "Mídia",
+      "icon": "https://raw.githubusercontent.com/Ruiso-Outside/ArasakaCentral/main/modulos/guitarra/icons/guitarra.png",
+      "accent": "#2a2fff",
+      "source": {
+        "type": "github",
+        "repo": "Ruiso-Outside/ArasakaCentral",
+        "canal": "Guitarra",
+        "asset": "^piphin-module-guitarra-.*\\.zip$"
+      },
+      "t": {
+        "en": {
+          "name": "Guitar",
+          "description": "Learn guitar by playing along. Shows which string and fret to play, listens to your guitar through an audio interface and tells you right away whether each note was right. With a backing band, lessons, a tuner and Guitar Pro files."
+        }
+      }
     }
   ],
   "themes": [

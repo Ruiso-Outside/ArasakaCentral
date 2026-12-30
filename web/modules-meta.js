@@ -20,6 +20,7 @@
     organizador: { glyph: "folder-tree", what: "Pastas arrumadas" },
     transcricao: { glyph: "mic", what: "Fala vira texto e legenda" },
     tempo: { glyph: "timer", what: "Horas por projeto" },
+    guitarra: { glyph: "guitar", what: "Aprenda tocando junto" },
     netwatch: { glyph: "radio", what: "Central de segurança" },
     holo: { glyph: "message-square", what: "Salas de conversa" },
     audio: { glyph: "volume-2", what: "Volume sob controle" },

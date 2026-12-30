@@ -1,0 +1,78 @@
+/* Guitarra (sobre o kit da Central: piphin://ui/kit.css) */
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; overflow: hidden; }
+main { flex: 1; overflow-y: auto; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 36px 28px 48px; }
+.wrap.estreita { max-width: 800px; }
+.trunc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.lead { color: var(--p-text-2); margin: 12px 0 28px; max-width: 72ch; }
+.grande { font: 300 40px/1.15 var(--p-font-display); letter-spacing: -.02em; margin-bottom: 22px; }
+.secao { font: 300 24px/1.2 var(--p-font-display); margin: 34px 0 14px; } .secao:first-child { margin-top: 0; }
+.p-banner { margin-bottom: 24px; }
+.settings { max-width: none; }
+
+.entrada { display: flex; align-items: center; gap: 9px; max-width: 280px; height: 34px; padding: 0 10px; border: 0; border-radius: var(--p-r-s); background: none; color: var(--p-text-2); font-size: 13px; cursor: pointer; }
+.entrada:hover { background: var(--p-hover); color: var(--p-text); }
+.mini { width: 56px; height: 4px; border-radius: 9px; background: var(--p-surface-3); overflow: hidden; flex: none; }
+.mini i, .medidor i { display: block; height: 100%; width: 0; background: var(--p-ok); transition: width .09s linear; } .mini i.alto, .medidor i.alto { background: var(--p-warn); }
+
+.procurar { display: flex; gap: 10px; } .procurar .search { display: flex; } .procurar input { width: 100%; height: 42px; font-size: 15px; }
+.espera { display: inline-flex; align-items: center; gap: 12px; color: var(--p-text); }
+
+.lista { border: 1px solid var(--p-line); border-radius: var(--p-r-l); overflow: hidden; background: var(--p-surface-1); }
+.linha { display: flex; align-items: center; padding-right: 10px; } .linha + .linha { border-top: 1px solid var(--p-line); }
+.linha:hover { background: var(--p-hover); }
+.linha > .btn { opacity: 0; } .linha:hover > .btn, .linha > .btn:focus-visible { opacity: 1; }
+.abre { flex: 1; min-width: 0; display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 10px 8px 10px 16px; border: 0; background: none; text-align: left; cursor: pointer; }
+.abre:focus-visible { box-shadow: inset 0 0 0 2px var(--p-accent-2); }
+.abre .txt { flex: 1; min-width: 0; display: grid; gap: 2px; } .abre .txt b { font-weight: 600; font-size: 14.5px; } .abre .txt span { font-size: 13px; }
+.play { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--p-surface-3); flex: none; } .play .i { font-size: 15px; margin-left: 2px; }
+.linha:hover .play { background: var(--p-accent); }
+.melhor { min-width: 120px; text-align: right; font-size: 13px; color: var(--p-text-2); } .melhor.ok { color: var(--p-ok); } .melhor .i { margin-left: 5px; }
+
+/* afinação */
+#afinacao { min-width: 210px; }
+.afinador { text-align: center; padding: 26px 0 6px; }
+.afinador .nota { font: 300 112px/1 var(--p-font-display); height: 116px; } .afinador .nota.ok { color: var(--p-ok); }
+.regua { position: relative; height: 34px; margin: 22px auto 0; max-width: 560px; border-radius: var(--p-r-s); background: repeating-linear-gradient(90deg, var(--p-line-2) 0 1px, transparent 1px 10%) 0 50% / 100% 12px no-repeat, var(--p-surface-1); }
+.regua .meio { position: absolute; left: calc(50% - 5%); width: 10%; top: 0; bottom: 0; background: var(--p-ok-soft); border-inline: 1px solid color-mix(in srgb, var(--p-ok) 50%, transparent); }
+.regua .agulha { position: absolute; top: -5px; bottom: -5px; width: 4px; margin-left: -2px; border-radius: 3px; background: var(--p-warn); left: 50%; opacity: 0; transition: left .12s, opacity .2s; } .regua .agulha.ok { background: var(--p-ok); }
+.afinador .lead { margin: 18px auto 30px; }
+.cordas { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 10px; }
+.corda { border: 1px solid var(--p-line); border-radius: var(--p-r-l); background: var(--p-surface-1); overflow: hidden; text-align: center; padding-bottom: 8px; }
+.corda.soando { border-color: var(--p-text-2); } .corda.certa { border-color: var(--p-ok); }
+.corda .nome { width: 100%; border: 0; border-top: 4px solid var(--c); background: none; padding: 14px 0 6px; cursor: pointer; display: grid; gap: 6px; justify-items: center; color: var(--p-text-3); }
+.corda .nome:hover { background: var(--p-hover); color: var(--p-text); } .corda .nome:focus-visible { box-shadow: inset 0 0 0 2px var(--p-accent-2); }
+.corda .nome b { font: 400 26px/1.1 var(--p-font-display); color: var(--p-text); } .corda sub { font-size: 12px; color: var(--p-text-3); margin-left: 2px; vertical-align: baseline; }
+.passo { display: flex; justify-content: center; }
+
+/* som */
+.set select { width: 280px; flex: none; }
+.set.col { display: block; } .set.col .row { gap: 18px; } .set.col > p { margin-top: 8px; }
+.medidor { height: 6px; border-radius: 9px; background: var(--p-surface-3); overflow: hidden; margin-top: 16px; }
+.batidas { display: flex; gap: 8px; margin: 22px 0 6px; } .batidas i { flex: 1; height: 10px; border-radius: 3px; background: var(--p-surface-3); } .batidas i.so { opacity: .5; } .batidas i.on { background: var(--p-accent-2); }
+
+/* tocar */
+#tocar { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--p-bg-2); }
+#tocar header { display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 20px 0 12px; border-bottom: 1px solid var(--p-line); flex: none; }
+#tocar header .txt { display: grid; min-width: 0; line-height: 1.3; } #tocar header .txt b { font-size: 15px; } #tocar header .txt span { font-size: 12.5px; }
+#tocar header select { height: 32px; max-width: 220px; font-size: 13px; }
+.placar { display: flex; align-items: baseline; gap: 6px; color: var(--p-text-2); font-size: 12.5px; white-space: nowrap; } .placar b { font: 300 26px/1 var(--p-font-display); color: var(--p-text); margin-left: 14px; }
+#tocar > .p-banner { margin: 12px 20px 0; flex: none; }
+.dica-aula { margin: 14px 24px 0; color: var(--p-text-2); flex: none; }
+#pista { flex: 1; min-height: 160px; width: 100%; display: block; }
+#braco { height: clamp(130px, 24vh, 220px); width: 100%; flex: none; display: block; border-top: 1px solid var(--p-line); background: var(--p-bg); padding: 0; }
+#mapa { height: 34px; width: calc(100% - 40px); margin: 10px 20px 4px; flex: none; display: block; cursor: col-resize; touch-action: none; }
+#tocar footer { display: flex; align-items: center; gap: 12px; height: 70px; padding: 0 20px; flex: none; }
+#play { min-width: 118px; }
+.vel { display: flex; align-items: center; } .vel #vel { min-width: 52px; text-align: center; font-weight: 600; } .vel.off { opacity: .35; pointer-events: none; }
+#metro.ligado { background: var(--p-active); color: var(--p-text); }
+
+.trocas { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; } .troca { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border-radius: var(--p-r-s); background: var(--p-surface-3); border-left: 3px solid var(--c); font-weight: 600; }
+.vols { display: grid; gap: 16px; margin: 18px 0; } .vols label { display: grid; grid-template-columns: 170px 1fr; align-items: center; }
+.resultado { text-align: center; padding-top: 6px; } .resultado .pct { font: 300 84px/1 var(--p-font-display); margin-bottom: 12px; } .resultado .pct.ok { color: var(--p-ok); }
+.contas { display: flex; justify-content: center; gap: 34px; margin: 20px 0 14px; } .contas > span { display: grid; color: var(--p-text-2); font-size: 12.5px; } .contas b { font: 400 24px/1.2 var(--p-font-display); color: var(--p-text); }
+.solta { position: fixed; inset: 12px; z-index: 70; display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 20px; border: 2px dashed var(--p-accent-2); border-radius: var(--p-r-xl); background: rgba(7, 7, 15, .88); pointer-events: none; }
+.tradutor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 900px) { .cordas { gap: 6px; } .set select { width: 200px; } .placar span { display: none; } #tocar footer { gap: 6px; padding: 0 12px; } }
+.modal-box .kv { margin: 14px 0; } .modal-box .kv dd { font-weight: 600; }
