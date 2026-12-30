@@ -43,6 +43,7 @@
 | 🛡️ | **Proteção** *(deprecated, now part of Segurança)* | Checks your PC for intrusion signs and security holes. It only looks: nothing changes unless you say so |
 | 🗂️ | **Organizador** | Tidies Downloads and other folders by your own rules, with a preview, undo, automatic mode and duplicate finder. Nothing is deleted |
 | ⏱️ | **Tempo de trabalho** | Shows how many hours went to each project and program, from the window you are using. Stops when you leave the PC, exports a spreadsheet, and everything stays on your PC |
+| 🎸 | **Guitarra** | Teaches you to play guitar: shows which string and fret to play, listens to your guitar through an audio interface and tells you whether each note was right, with a backing band, lessons, a tuner and your own Guitar Pro files |
 | 💰 | **Finanças** | Personal and business finances in separate wallets: accounts, cards, bills with reminders, budgets, goals and reports |
 | ⌨️ | **Macros** | Keyboard and mouse macros, recorder, autoclicker and an anti-macro analyzer to test your own games |
 | 🖥️ | **Hardware** | Hardware info, live sensors, a quick benchmark and an in-game FPS overlay |

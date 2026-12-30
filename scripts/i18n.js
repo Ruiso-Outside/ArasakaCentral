@@ -5,7 +5,7 @@
 //   node scripts/i18n.js merge <pasta> <arq.jsonl> junta traduções ({"pt": ..., "en": ..., "th": ...} por linha)
 //   node scripts/i18n.js build <pasta>            gera <pasta>/i18n/<código>.json e confere os {0} {1}
 //
-// Onde procurar: <pasta>/i18n/config.json  { "src": ["module", "web"], "skip": ["vendor"] }  (padrão: module e web).
+// Onde procurar: <pasta>/i18n/config.json  { "src": ["module", "web"], "skip": ["vendor"], "langs": ["en"] }  (padrão: module e web, todos os idiomas).
 // Os módulos usam esta mesma ferramenta: node ../Hub/scripts/i18n.js extract .
 const fs = require("fs");
 const path = require("path");
@@ -13,11 +13,13 @@ const acorn = require("acorn");
 const walk = require("acorn-walk");
 const { LANGS } = require("../lib/i18n");
 
-const CODES = Object.keys(LANGS).filter((c) => c !== "pt");
 const [, , cmd, rootArg, extra] = process.argv;
 const root = path.resolve(rootArg || ".");
 const dir = path.join(root, "i18n");
 const SOURCE = path.join(dir, "source.jsonl");
+// "langs" no config.json limita os idiomas do módulo (ex.: ["en"]); nos outros a tela fica em português.
+const only = fs.existsSync(path.join(dir, "config.json")) ? JSON.parse(fs.readFileSync(path.join(dir, "config.json"), "utf8")).langs : null;
+const CODES = Object.keys(LANGS).filter((c) => c !== "pt" && (!only || only.includes(c)));
 
 function readSource() {
   if (!fs.existsSync(SOURCE)) return new Map();

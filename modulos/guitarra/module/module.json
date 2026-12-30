@@ -1,0 +1,21 @@
+{
+  "id": "guitarra",
+  "name": "Guitarra",
+  "version": "0.0.0",
+  "description": "Mostra o que tocar, ouve a sua guitarra e diz se saiu certo.",
+  "main": "backend.js",
+  "ui": "web/index.html",
+  "icon": "icons/guitarra.png",
+  "accent": "#2a2fff",
+  "minHub": "1.8.0",
+  "i18nSkip": ".notranslate",
+  "tools": [
+    {
+      "name": "guitar_progress",
+      "title": "Ver o progresso na guitarra",
+      "readOnly": true,
+      "description": "Lista as músicas e aulas do app Guitarra com o melhor resultado de cada uma (porcentagem de notas certas e velocidade), a afinação da guitarra da pessoa e a data do último treino.",
+      "input": { "type": "object", "properties": {} }
+    }
+  ]
+}
