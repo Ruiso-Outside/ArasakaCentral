@@ -553,7 +553,7 @@
   },
   "Organizador": {
    "version": "1.0.0",
-   "commit": "a91b359e6d8af861ad328a023000e6a223165fb4",
+   "commit": "a404e646fda4e212d5598d47ce2a94e428a9061f",
    "impressao": "e0462c1dd306496f0325d823e18d594c271e034a1ae21f9ad837cb1e1403394d",
    "publishedAt": "2026-12-24T22:20:07.005Z",
    "notes": "- Organizador: ordem do histórico certa com duas organizações no mesmo instante\n- Organizador: módulo novo que arruma pastas por regras, com prévia e desfazer",
@@ -570,7 +570,7 @@
   },
   "Transcricao": {
    "version": "1.0.0",
-   "commit": "a91b359e6d8af861ad328a023000e6a223165fb4",
+   "commit": "a404e646fda4e212d5598d47ce2a94e428a9061f",
    "impressao": "a8f72ddeae3e3c13614f60b2c873cc7ee60a4037c49e52c3a21b63806918fdc8",
    "publishedAt": "2026-12-24T22:22:06.971Z",
    "notes": "- Transcrição: horário das palavras certo quando o detector pula silêncios\n- Transcrição: módulo novo que transforma gravações, reuniões e vídeos em texto e legenda",
@@ -587,7 +587,7 @@
   },
   "Tempo": {
    "version": "1.0.0",
-   "commit": "a91b359e6d8af861ad328a023000e6a223165fb4",
+   "commit": "a404e646fda4e212d5598d47ce2a94e428a9061f",
    "impressao": "a4b65b354485dafe9fa3f2dc53f63a18f5bf4474b46772218a596754dd7fa308",
    "publishedAt": "2026-12-24T23:29:23.854Z",
    "notes": "- Tempo de trabalho: leitor de janelas compila no Windows, e a tela avisa se ele parar\n- Tempo de trabalho: módulo novo que mostra as horas por projeto e por programa",
@@ -601,8 +601,25 @@
     }
    ],
    "anterior": []
+  },
+  "Guitarra": {
+   "version": "1.0.0",
+   "commit": "a404e646fda4e212d5598d47ce2a94e428a9061f",
+   "impressao": "f79de90dde38349dc99e7a434c98a50ee53d0c7be478e00e401e2a7df89e50ea",
+   "publishedAt": "2026-12-30T20:35:24.592Z",
+   "notes": "- Guitarra: módulo novo que ensina a tocar e avalia o som da guitarra",
+   "page": "https://github.com/Ruiso-Outside/ArasakaCentral/commits/a404e646fda4e212d5598d47ce2a94e428a9061f/modulos/guitarra",
+   "files": [
+    {
+     "name": "piphin-module-guitarra-1.0.0.zip",
+     "url": "https://github.com/Ruiso-Outside/ArasakaCentral/releases/download/canal/piphin-module-guitarra-1.0.0.zip",
+     "size": 4246135,
+     "sha256": "b8109fab2e2233e08a6c398ae4d53eec9363dfce40ab703c23786ae28e4911b0"
+    }
+   ],
+   "anterior": []
   }
  },
  "falhas": {},
- "gerado": "2026-12-24T23:29:26.004Z"
+ "gerado": "2026-12-30T20:35:27.356Z"
 }
