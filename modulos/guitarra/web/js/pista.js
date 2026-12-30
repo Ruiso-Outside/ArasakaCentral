@@ -62,6 +62,11 @@ const Pista = (() => {
       }
       else if (e.ligada && dentro) { g.strokeStyle = TXT2; g.lineWidth = 1.5; const ant = p.notas[k - 1]; if (ant) { const xa = x(ant.t); g.beginPath(); g.moveTo(xa + 6, alto - 3); g.quadraticCurveTo((xa + X0) / 2, alto - 16, X0 - 6, alto - 3); g.stroke(); } }
       else if (e.pm) { g.fillStyle = TXT3; g.fillText("PM", X0, alto - 8); }
+      if (e.nome || e.letra) { // acorde e o pedaço da letra que se canta nele
+        const Y = H - base / 2; g.save(); g.beginPath(); g.rect(X0 - 14, H - base, Math.max(40, x(e.fim) - X0 - 6), base); g.clip(); g.textAlign = "left";
+        g.font = `650 14px ${FONTE}`; g.fillStyle = TXT; g.fillText(e.nome, X0 - 14, Y); const w = e.nome ? g.measureText(e.nome).width + 10 : 0;
+        g.font = `500 13px ${FONTE}`; g.fillStyle = TXT2; g.fillText(e.letra || "", X0 - 14 + w, Y); g.restore();
+      }
       g.globalAlpha = 1;
     }
     // nome das cordas

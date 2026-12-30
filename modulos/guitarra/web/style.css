@@ -30,6 +30,9 @@ main { flex: 1; overflow-y: auto; }
 .linha:hover .play { background: var(--p-accent); }
 .melhor { min-width: 120px; text-align: right; font-size: 13px; color: var(--p-text-2); } .melhor.ok { color: var(--p-ok); } .melhor .i { margin-left: 5px; }
 
+.passos { border: 1px solid var(--p-line); border-radius: var(--p-r-l); background: var(--p-surface-1); padding: 20px 22px; margin-bottom: 28px; }
+.passos ol { margin: 0 0 18px; padding-left: 20px; display: grid; gap: 10px; } .passos li::marker { color: var(--p-text-3); } .passos .row { display: flex; gap: 8px; }
+
 /* afinação */
 #afinacao { min-width: 210px; }
 .afinador { text-align: center; padding: 26px 0 6px; }

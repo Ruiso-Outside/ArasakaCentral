@@ -5,7 +5,7 @@ let musica = null, som = null, sf = null;
 const FAZER = {
   sons: ({ dados }) => { sf = dados; },
   abrir: ({ dados }) => { musica = Partitura.abrir(dados); som = null; return Partitura.resumo(musica); },
-  faixa: ({ i, k }) => Partitura.faixa(musica, i, k),
+  faixa: ({ i, k, aparar }) => Partitura.faixa(musica, i, k, { aparar }),
   tocar: (o) => { som = Partitura.somDaBanda(musica, { ...o, sf }); },
   pedaco: ({ ms }) => som && som.pedaco(ms),
 };

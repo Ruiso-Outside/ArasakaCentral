@@ -1,7 +1,7 @@
 {
   "name": "central-guitarra",
   "productName": "Guitarra",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Aprender guitarra tocando junto: módulo da Central",
   "author": "Piphin Studio",
   "private": true,

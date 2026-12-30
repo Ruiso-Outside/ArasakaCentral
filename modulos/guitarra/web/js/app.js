@@ -6,7 +6,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const call = async (ch, ...a) => { const r = await piphin.invoke(ch, ...a); if (!r.ok) throw new Error(r.error); return r.data; };
 const guard = (fn) => async (...a) => { try { return await fn(...a); } catch (e) { toast(e.message, "err"); } };
 
-const S = { aba: "musicas", cfg: null, treino: {}, musicas: [], busca: "", procurando: false, ap: { entradas: [], saidas: [] }, nivel: 0, freq: null, cordaFixa: null };
+const S = { aba: "musicas", cfg: null, treino: {}, musicas: [], busca: "", esperando: false, ap: { entradas: [], saidas: [] }, nivel: 0, freq: null, cordaFixa: null };
 let T = null; // a música aberta
 
 // ---------------------------------------------------------------- avisos e janelas
@@ -46,18 +46,33 @@ function semGuitarra() {
 }
 function listaMusicas() {
   const q = S.busca.trim().toLowerCase(), l = S.musicas.filter((m) => !q || `${m.titulo} ${m.artista}`.toLowerCase().includes(q));
-  if (!l.length) return q ? "" : `<div class="p-empty"><i class="i i-music"></i><h3>Nenhuma música ainda</h3><p>Procure uma acima ou solte aqui um arquivo do Guitar Pro. Enquanto isso, as aulas já estão prontas para tocar.</p><button class="btn" data-act="aba" data-v="aulas">Ver as aulas</button></div>`;
+  if (!l.length) return q ? "" : `<div class="p-empty"><i class="i i-music"></i><h3>Nenhuma música ainda</h3><p>Procure uma acima. Enquanto isso, as aulas já estão prontas para tocar.</p><button class="btn" data-act="aba" data-v="aulas">Ver as aulas</button></div>`;
   return `<div class="lista">${l.map((m) => { const c = m.cordas && comparar(m.cordas); return `<div class="linha"><button class="abre" data-act="tocar" data-id="${m.id}"><span class="play"><i class="i i-play"></i></span>
     <span class="txt"><b class="trunc" data-noi18n>${esc(m.titulo)}</b><span class="muted trunc" data-noi18n>${esc(m.artista)}</span></span>
     ${m.cordas ? `<span class="badge ${c.igual ? "ok" : ""}" title="${c.igual ? "Igual à da sua guitarra" : "Diferente da sua guitarra"}">${esc(nomeAfinacao(m.cordas))}</span>` : ""}${melhorTxt(m.id)}</button>
     <button class="btn ghost icon" data-act="remover" data-id="${m.id}" title="Remover da lista"><i class="i i-trash-2"></i></button></div>`; }).join("")}</div>`;
 }
+const passos = () => (!S.esperando ? "" : `<div class="passos"><ol><li>Abra a música no Cifra Club, que apareceu no navegador. Se tiver escolha, prefira a versão com tablatura.</li><li><span>Na página, aperte</span> <kbd data-noi18n>Ctrl A</kbd> <span>e depois</span> <kbd data-noi18n>Ctrl C</kbd><span>, para copiar tudo.</span></li><li>Volte para cá: a música entra sozinha.</li></ol>
+  <div class="row"><button class="btn primary" data-act="ja-copiei">Já copiei</button><button class="btn ghost" data-act="desistir">Cancelar</button></div></div>`);
+let lendo = false;
+async function trazer(pedir, avisa) { // a música copiada, da área de transferência ou colada na tela
+  if (lendo || T) return;
+  lendo = true;
+  try {
+    const m = await pedir();
+    if (!m) { if (avisa) toast("Não achei tablatura nem acordes no que foi copiado. Na página da música, aperte Ctrl A e depois Ctrl C.", "err"); return; }
+    Object.assign(S, await call("estado")); S.esperando = false; S.busca = ""; S.aba = "musicas"; pintar();
+    await abrirMusica(m);
+  } finally { lendo = false; }
+}
+const verCopia = (avisa) => trazer(() => call("ver-copia", S.busca), avisa);
+const abrirMusica = async (m) => { const d = await call("ler", m.id); await abrir(m.id, m.titulo, m.artista, m.tipo === "cifra" ? new TextDecoder().decode(d) : d, m.faixa, null, m.tipo === "cifra"); };
 const TELAS = {
   musicas: () => `<div class="wrap"><h1 class="grande">Qual música você quer tocar?</h1>
     <form id="procurar" class="procurar"><div class="search grow"><i class="i i-search"></i><input id="busca" type="search" placeholder="Slipknot, Duality..." value="${esc(S.busca)}" autocomplete="off"></div>
-      <button class="btn primary lg">Procurar tablatura</button><button type="button" class="btn lg" data-act="escolher"><i class="i i-folder-open"></i>Abrir arquivo</button></form>
-    <p class="lead">${S.procurando ? `<span class="espera"><span class="spin"></span><span>No site, abra uma tablatura do tipo Guitar Pro e baixe. Assim que ela cair em Downloads, entra aqui sozinha.</span></span>` : "A busca abre o Ultimate Guitar no navegador. As tablaturas são feitas pela comunidade e ficam guardadas só no seu PC."}</p>
-    ${semGuitarra()}<div id="lista">${listaMusicas()}</div></div>`,
+      <button class="btn primary lg">Procurar no Cifra Club</button><button type="button" class="btn lg" data-act="escolher"><i class="i i-folder-open"></i>Abrir arquivo</button></form>
+    <p class="lead">A busca abre no navegador, só com músicas do Cifra Club. É de graça e em português.</p>
+    ${passos()}${semGuitarra()}<div id="lista">${listaMusicas()}</div></div>`,
   aulas: () => { const niveis = [...new Set(Aulas.LISTA.map((a) => a.nivel))];
     return `<div class="wrap">${semGuitarra()}${niveis.map((n) => `<h2 class="secao">${n}</h2><div class="lista">${Aulas.LISTA.filter((a) => a.nivel === n).map((a) => `<div class="linha"><button class="abre aula" data-act="aula" data-id="${a.id}"><span class="play"><i class="i i-play"></i></span>
       <span class="txt"><b>${a.nome}</b><span class="muted">${a.dica}</span></span>${melhorTxt("aula:" + a.id)}</button></div>`).join("")}</div>`).join("")}</div>`; },
@@ -147,17 +162,17 @@ async function guardar(lista) { // lê cada arquivo novo para descobrir título,
     } catch (e) { await call("remover", m.id); toast(/tablatura de guitarra/.test(e.message) ? "Este arquivo não tem tablatura de guitarra" : "Não consegui ler esta tablatura. Tente baixar outra versão da música.", "err"); }
   }
   Object.assign(S, await call("estado"));
-  if (novas) { S.procurando = false; S.busca = ""; toast(novas > 1 ? `${novas} músicas adicionadas` : "Música adicionada", "ok"); }
+  if (novas) { S.esperando = false; S.busca = ""; toast(novas > 1 ? `${novas} músicas adicionadas` : "Música adicionada", "ok"); }
   if (!T) pintar();
   return ultima;
 }
 let abrindo = false;
-async function abrir(chave, titulo, artista, dados, faixa, aula) {
+async function abrir(chave, titulo, artista, dados, faixa, aula, cifra) {
   if (abrindo) return;
   abrindo = true;
   try {
     const resumo = await Som.pedir("abrir", { dados });
-    T = { chave, titulo, artista, resumo, aula, vel: 100, modo: "tocar", tocando: false, julgadas: new Map(), sessao: 0, pos: 0 };
+    T = { chave, titulo, artista, resumo, aula, cifra, vel: 100, modo: cifra && Som.temEntrada() ? "passo" : "tocar", tocando: false, julgadas: new Map(), sessao: 0, pos: 0 };
     const t = S.treino[chave]; if (!t || !t.melhor || t.melhor.pct < 80) T.vel = 70; else T.vel = t.melhor.vel;
     await trocarFaixa(Math.min(faixa || 0, resumo.faixas.length - 1));
   } finally { abrindo = false; }
@@ -168,7 +183,7 @@ async function abrir(chave, titulo, artista, dados, faixa, aula) {
 async function trocarFaixa(i) {
   const f = T.resumo.faixas[i];
   parar(); T.faixa = i; T.trilha = f.i;
-  T.p = await Som.pedir("faixa", { i: f.i, k: f.k });
+  T.p = await Som.pedir("faixa", { i: f.i, k: f.k, aparar: !!T.cifra });
   T.px = Pista.escala(T.p.notas); T.de = 0; T.ate = T.p.compassos.length - 1; T.pos = 0; T.julgadas = new Map();
   T.casas = Math.max(12, ...T.p.notas.flatMap((e) => e.notas.map((n) => n.casa))); T.casas = T.casas > 15 ? 24 : T.casas > 12 ? 15 : 12;
   acertarAfinacao();
@@ -183,7 +198,7 @@ function avisoAfinacao() {
   const mudar = c.dif.map((d, i) => (d ? `<span class="troca" data-noi18n style="--c:${Pista.CORES[i]}">${nomeNota(S.cfg.afinacao[i])} <i class="i i-arrow-right"></i> ${nomeNota(cruas[i])}</span>` : "")).reverse().join("");
   abrirModal(`<h3>Esta música usa outra afinação</h3><dl class="kv"><dt>Música</dt><dd>${esc(nomeAfinacao(cruas))}</dd><dt>Sua guitarra</dt><dd>${esc(nomeAfinacao(S.cfg.afinacao))}</dd></dl>
     ${c.falta ? `<p>Ela também foi escrita para uma guitarra com mais cordas que a sua.</p>` : ""}<p>Para soar igual à original, mude:</p><div class="trocas">${mudar}</div>
-    <p>${c.toda != null ? "Se preferir, toque do jeito que está: as casas são as mesmas e a banda muda de tom para acompanhar você." : "Se tocar do jeito que está, algumas notas vão soar diferentes da banda."}</p>
+    <p>${c.toda != null ? "Se preferir, toque do jeito que está: as casas são as mesmas e a banda muda de tom para acompanhar você." : "Se tocar do jeito que está, algumas notas vão soar diferentes da música."}</p>
     <div class="modal-actions"><button class="btn" data-act="fechar" autofocus>Tocar assim mesmo</button><button class="btn primary" data-act="afinar-para">Afinar a guitarra</button></div>`);
 }
 function sair() { parar(); T = null; cancelAnimationFrame(quadro); $("#tocar").hidden = true; $("#content").hidden = false; }
@@ -194,11 +209,11 @@ function pintarTocar() {
       ${f.length > 1 ? `<select id="faixa" aria-label="Guitarra da música" data-noi18n>${f.map((x, i) => `<option value="${i}" ${i === T.faixa ? "selected" : ""}>${esc(x.nome)}</option>`).join("")}</select>` : ""}
       <span class="badge" title="Afinação da música">${esc(nomeAfinacao(cruas))}</span>${T.p.capo ? `<span class="badge">Capotraste na casa ${T.p.capo}</span>` : ""}<span class="grow"></span>
       <div class="placar"><b class="num" id="pct" data-noi18n>–</b><span>de acerto</span><b class="num" id="seguidas" data-noi18n>0</b><span>seguidas</span></div></header>
-    ${T.aula ? `<p class="dica-aula">${T.aula.dica}</p>` : ""}${semGuitarra()}
+    ${T.aula ? `<p class="dica-aula">${T.aula.dica}</p>` : ""}${T.cifra ? `<p class="dica-aula"><span>O Cifra Club não informa o ritmo, então ele aqui é aproximado. Ouça a música e comece por Nota por nota.</span></p>` : ""}${semGuitarra()}
     <canvas id="pista"></canvas><canvas id="braco"></canvas>
     <canvas id="mapa" title="Arraste para repetir só um trecho"></canvas>
     <footer><button class="btn primary lg" data-act="play" id="play"></button><button class="btn ghost icon" data-act="inicio" title="Voltar ao começo"><i class="i i-skip-back"></i></button>
-      <div class="seg"><button data-act="modo" data-v="tocar" class="${T.modo === "tocar" ? "on" : ""}">Com a banda</button><button data-act="modo" data-v="passo" class="${T.modo === "passo" ? "on" : ""}" title="A música espera você acertar cada nota">Nota por nota</button></div>
+      <div class="seg"><button data-act="modo" data-v="tocar" class="${T.modo === "tocar" ? "on" : ""}">${T.cifra ? "No tempo" : "Com a banda"}</button><button data-act="modo" data-v="passo" class="${T.modo === "passo" ? "on" : ""}" title="A música espera você acertar cada nota">Nota por nota</button></div>
       <div class="vel ${T.modo === "passo" ? "off" : ""}"><button class="btn ghost icon sm" data-act="vel" data-d="-5" title="Mais devagar"><i class="i i-minus"></i></button><span class="num" id="vel"></span><button class="btn ghost icon sm" data-act="vel" data-d="5" title="Mais rápido"><i class="i i-plus"></i></button></div>
       <span class="grow"></span><button class="btn ghost" data-act="tudo" id="tudo">Música inteira</button><button class="btn ghost icon" data-act="metronomo" id="metro" title="Metrônomo"><i class="i i-timer"></i></button><button class="btn ghost" data-act="volumes"><i class="i i-sliders-horizontal"></i>Volumes</button></footer>`;
   pintarControles();
@@ -236,7 +251,7 @@ async function comecar() {
   const passo = pul.length > 1 ? pul[1].t - pul[0].t : 0.5, n = Math.max(2, Math.min(8, pul.findIndex((p, i) => i && p.forte) > 0 ? pul.findIndex((p, i) => i && p.forte) : 4));
   const contagem = Array.from({ length: n }, (_, i) => ({ t: i * passo, forte: !i, fim: n * passo }));
   Som.volumes({ metronomo: 0.5 });
-  const t0 = await Som.tocar({ faixa: T.trilha, velocidade: v, transpor: T.transpor, de: T.p.compassos[T.de].tick, ate: T.p.compassos[T.ate].tickFim, contagem, cliques: pul });
+  const t0 = await Som.tocar({ faixa: T.trilha, velocidade: v, transpor: T.transpor, sozinha: !!T.cifra, de: T.p.compassos[T.de].tick, ate: T.p.compassos[T.ate].tickFim, contagem, cliques: pul });
   if (t0 == null || !T || T.sessao !== eu) return;
   setTimeout(() => aplicarVolumes(), Math.max(0, (t0 - Som.agora()) * 1000 - 40)); // a contagem se ouve sempre; o metrônomo, só se estiver ligado
   T.inicio = t0; T.base = a; T.v = v;
@@ -341,7 +356,9 @@ Som.on("aparelhos", guard(aparelhos));
 const mudarVel = (d) => { T.vel = Math.max(25, Math.min(150, T.vel + d)); pintarControles(); if (T.tocando && T.modo === "tocar") { clearTimeout(T.reinicio); parar(); T.reinicio = setTimeout(guard(comecar), 500); } };
 const ACOES = {
   aba: (b) => ir(b.dataset.v), fechar: fecharModal, voltar: () => { sair(); pintar(); },
-  tocar: async (b) => { const m = S.musicas.find((x) => x.id === b.dataset.id); await abrir(m.id, m.titulo, m.artista, await call("ler", m.id), m.faixa); },
+  tocar: async (b) => { const m = S.musicas.find((x) => x.id === b.dataset.id); await abrirMusica(m); },
+  "ja-copiei": () => verCopia(true),
+  desistir: () => { S.esperando = false; pintar(); },
   aula: (b) => { const a = Aulas.LISTA.find((x) => x.id === b.dataset.id); return abrir("aula:" + a.id, a.nome, a.autor || "", Aulas.tex(a, S.cfg.afinacao), 0, a); },
   escolher: async () => { await guardar(await call("escolher")); },
   remover: (b) => { const m = S.musicas.find((x) => x.id === b.dataset.id);
@@ -370,9 +387,9 @@ document.addEventListener("click", guard(async (e) => {
 document.addEventListener("submit", guard(async (e) => {
   e.preventDefault();
   const q = $("#busca").value.trim(); if (!q) return $("#busca").focus();
-  S.procurando = await call("esperar-download");
-  window.open(`https://www.ultimate-guitar.com/search.php?search_type=title&type=500&value=${encodeURIComponent(q)}`);
-  pintar();
+  S.busca = q;
+  S.esperando = true; pintar(); await call("esperar-copia");
+  window.open(`https://www.google.com/search?q=${encodeURIComponent(`site:cifraclub.com.br ${q}`)}`);
 }));
 document.addEventListener("input", (e) => {
   if (e.target.id === "busca") { S.busca = e.target.value; $("#lista").innerHTML = listaMusicas(); }
@@ -404,9 +421,13 @@ addEventListener("dragenter", (e) => { e.preventDefault(); sobre++; $("#solta").
 addEventListener("dragover", (e) => e.preventDefault());
 addEventListener("dragleave", () => { if (--sobre <= 0) { sobre = 0; $("#solta").hidden = true; } });
 addEventListener("drop", guard(async (e) => { e.preventDefault(); sobre = 0; $("#solta").hidden = true; if (T || !piphin.pathForFile) return; const l = [...e.dataTransfer.files].map((f) => piphin.pathForFile(f)).filter(Boolean); if (l.length) await guardar(await call("adicionar", l)); }));
+addEventListener("focus", guard(async () => { if (S.esperando) await verCopia(false); }));
+document.addEventListener("paste", guard(async (e) => { // colar a página copiada em qualquer lugar da tela de músicas
+  const t = e.clipboardData ? e.clipboardData.getData("text/plain") : "";
+  if (T || S.aba !== "musicas" || !modal.hidden || !t.includes("\n")) return;
+  e.preventDefault(); await trazer(() => call("colar", t, S.busca), true);
+}));
 document.addEventListener("visibilitychange", () => { if (document.hidden && T && T.tocando) parar(); });
-
-piphin.on("chegou", guard(async (m) => { const x = await guardar([m]); if (x && !T) { S.aba = "musicas"; pintar(); } }));
 
 guard(async () => {
   Object.assign(S, await call("estado"));

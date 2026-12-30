@@ -1,9 +1,7 @@
 // As músicas da pessoa: cópias dos arquivos de tablatura e o que foi treinado em cada uma.
 const fs = require("fs");
-const os = require("os");
 const path = require("path");
 const crypto = require("crypto");
-const { execFile } = require("child_process");
 const { readJson, writeJson } = require("./safe-file");
 
 const TIPOS = ["gp", "gp3", "gp4", "gp5", "gpx", "musicxml", "mxl"];
@@ -33,6 +31,16 @@ function criarMusicas(dir) {
       lista = [m, ...lista]; salvar();
       return m;
     },
+    // tablatura copiada do Cifra Club, já convertida
+    adicionarCifra({ tex, titulo, artista, cordas, faixa }) {
+      const marca = crypto.createHash("sha256").update(tex).digest("hex"), igual = lista.find((x) => x.marca === marca);
+      if (igual) return igual;
+      const m = { id: crypto.randomBytes(6).toString("hex"), tipo: "cifra", marca, titulo, artista, cordas, faixa, quando: Date.now() };
+      fs.mkdirSync(pasta, { recursive: true });
+      fs.writeFileSync(arquivo(m), tex);
+      lista = [m, ...lista]; salvar();
+      return m;
+    },
     ler: (id) => new Uint8Array(fs.readFileSync(arquivo(achar(id)))),
     // o que a leitura do arquivo descobriu, ou a escolha da faixa
     completar(id, { titulo, artista, cordas, faixa, duracao }) {
@@ -49,32 +57,4 @@ function criarMusicas(dir) {
   };
 }
 
-// A pessoa pode ter levado os Downloads para outro disco: vale o que o sistema diz
-const rodar = (exe, args) => new Promise((ok) => execFile(exe, args, { windowsHide: true, timeout: 8000, encoding: "utf8" }, (e, out) => ok(e ? "" : out)));
-async function downloads() {
-  let p = "";
-  if (process.platform === "win32") {
-    const reg = path.join(process.env.SystemRoot || "C:\\Windows", "System32", "reg.exe");
-    const m = /REG_(?:EXPAND_)?SZ\s+(.+)/.exec(await rodar(reg, ["query", "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders", "/v", "{374DE290-123F-4565-9164-39C4925E467B}"]));
-    if (m) p = m[1].trim().replace(/%([^%]+)%/g, (t, v) => process.env[v] || t);
-  } else p = (await rodar("xdg-user-dir", ["DOWNLOAD"])).trim();
-  const casa = os.homedir();
-  for (const c of [p, path.join(casa, "Downloads")]) if (c && path.resolve(c) !== path.resolve(casa) && fs.existsSync(c)) return c;
-  return null;
-}
-
-// Depois de "Procurar", espera a tablatura cair na pasta de Downloads. Só olha nomes novos e para sozinho
-function vigiar(pasta, aoChegar, { cada = 1500, por = 20 * 60000 } = {}) {
-  const ver = () => { const r = new Map(); try { for (const n of fs.readdirSync(pasta)) if (tipoDe(n)) { const s = fs.statSync(path.join(pasta, n)); if (s.isFile()) r.set(n, `${s.size}:${s.mtimeMs}`); } } catch { /* pasta sumiu */ } return r; };
-  let antes = ver();
-  const vistos = new Map(antes), fim = Date.now() + por;
-  const relogio = setInterval(() => {
-    const agora = ver();
-    for (const [n, marca] of agora) if (vistos.get(n) !== marca && antes.get(n) === marca && !marca.startsWith("0:")) { vistos.set(n, marca); aoChegar(path.join(pasta, n)); } // tamanho parado: terminou de baixar
-    antes = agora;
-    if (Date.now() > fim) clearInterval(relogio);
-  }, cada);
-  return () => clearInterval(relogio);
-}
-
-module.exports = { criarMusicas, downloads, vigiar, tipoDe, TIPOS };
+module.exports = { criarMusicas, tipoDe, TIPOS };

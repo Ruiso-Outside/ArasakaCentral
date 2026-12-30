@@ -7,7 +7,7 @@ const path = require("path");
 const web = (f) => path.join(__dirname, "..", "web", f);
 const Ouvido = require(web("js/ouvido.js")), Avaliador = require(web("js/avaliador.js")), Aulas = require(web("js/aulas.js"));
 const at = require(web("vendor/alphaTab.min.js")), Partitura = require(web("js/partitura.js"))(at);
-const M = require("../module/musicas.js");
+const M = require("../module/musicas.js"), T = require("../module/tablatura.js");
 
 const R = 48000, E6 = [64, 59, 55, 50, 45, 40], DROPB = [61, 56, 52, 47, 42, 35];
 let semente = 7; const acaso = () => (semente = (semente * 16807) % 2147483647) / 2147483647;
@@ -105,18 +105,77 @@ test("lê Guitar Pro: repetições, mudança de andamento, ligadas e afinação;
   }
 });
 
-test("músicas: guarda uma cópia, não repete, recusa o que não é tablatura e pega o que cai em Downloads", async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "guitarra-")), baixados = path.join(dir, "Downloads"); fs.mkdirSync(baixados);
+test("músicas: guarda uma cópia, não repete e recusa o que não é tablatura", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "guitarra-"));
   const l = M.criarMusicas(path.join(dir, "dados")), a = path.join(dir, "minha_musica.gp5"); fs.writeFileSync(a, "abc");
   const m = l.adicionar(a); assert.equal(m.titulo, "minha musica"); assert.ok(l.adicionar(a).repetida); assert.equal(l.lista().length, 1);
   assert.throws(() => l.adicionar(path.join(dir, "foto.png")), /tablatura/);
   fs.rmSync(a); assert.equal(Buffer.from(l.ler(m.id)).toString(), "abc");
-  fs.writeFileSync(path.join(baixados, "velha.gp"), "1");
-  const chegou = []; const parar = M.vigiar(baixados, (p) => chegou.push(path.basename(p)), { cada: 40 });
-  fs.writeFileSync(path.join(baixados, "nova.gp.crdownload"), "2"); fs.writeFileSync(path.join(baixados, "nota.txt"), "3");
-  await new Promise((r) => setTimeout(r, 120)); fs.renameSync(path.join(baixados, "nova.gp.crdownload"), path.join(baixados, "nova.gp"));
-  await new Promise((r) => setTimeout(r, 250)); parar();
-  assert.deepEqual(chegou, ["nova.gp"]);
   l.remover(m.id); assert.equal(l.lista().length, 0); assert.equal(fs.readdirSync(path.join(dir, "dados", "musicas")).length, 0);
   fs.rmSync(dir, { recursive: true, force: true });
+});
+
+// ---- Cifra Club: páginas inventadas, com a mesma ordem de textos das de verdade
+const pagina = (miolo, afinacao = "") => `Cifra Club\nEntrar\nMúsica de Teste\nBanda Inventada\nCifra: Principal (violão e guitarra)\nSelo Cifra Club: esta cifra foi revisada.\ntom: A\n${miolo}\nOutros vídeos desta música\n61.992 exibições\n½ Tom\nA\nBb\nB\nC\nAdicionar à lista\nAfinação da cifra\n${afinacao}\nAfinador online\n`;
+const abrirCifra = (r, i = 0) => { const m = Partitura.abrir(r.tex), f = Partitura.resumo(m).faixas[i]; return Partitura.faixa(m, f.i, f.k, { aparar: true }); };
+const curto = (p) => p.notas.map((e) => e.notas.map((n) => `${n.c + 1}:${n.morta ? "x" : n.casa}`).join("+"));
+
+test("tablatura copiada: título, afinação, acordes, notas coladas, casas de dois números, técnicas e repetição", () => {
+  const r = T.daPagina(pagina(`Tuning: Drop B
+[Intro]
+   PM--------
+C#|----------------|----------------|
+G#|----------------|----------------|
+E |----------------|----------------|
+B |-4444-----------|----------------|
+F#|-4444-----------|-7h9--7b9--5/7--|  2x
+B |-2222-----------|----------------|
+
+Refrão
+e|----------------------|
+B|--10--12--------------|
+G|--9---11--------------|
+D|----------------------|
+A|----------------------|
+E|----------------------|`));
+  assert.deepEqual([r.titulo, r.artista, r.cordas, r.faixas], ["Música de Teste", "Banda Inventada", DROPB, ["Tablatura"]]);
+  const f = abrirCifra(r), n = curto(f), riff = [...Array(4).fill("4:4+5:4+6:2"), "5:7", "5:9", "5:7", "5:5", "5:7"];
+  assert.deepEqual(n, [...riff, ...riff, "2:10+3:9", "2:12+3:11"]);
+  assert.deepEqual([f.notas[0].pm, f.notas[4].pm, f.notas[5].ligada, f.notas[6].folga], [true, false, true, 2]);
+  assert.deepEqual(f.compassos.map((c) => c.parte), ["Intro", "", "", "", "Refrão"]);
+  for (let i = 1; i < f.notas.length; i++) assert.ok(f.notas[i].t > f.notas[i - 1].t);
+});
+
+test("tablatura copiada: afinação do site ou do texto, 7 cordas, baixo e página sem música", () => {
+  const seis = ["|--0--3--|", "|--1--3--|", "|--0--0--|", "|--2--0--|", "|--3--2--|", "|-----3--|"].map((l) => l.replace(/^\|/, "|----")).join("\n");
+  assert.deepEqual(T.daPagina(pagina(seis, "D A D G B E")).cordas, [64, 59, 55, 50, 45, 38]);
+  assert.deepEqual(T.daPagina(pagina(seis)).cordas, E6);
+  assert.deepEqual(T.daPagina(pagina("Afinação: meio tom abaixo\n" + seis)).cordas, E6.map((x) => x - 1));
+  assert.deepEqual(T.daPagina(pagina("Drop C\n" + seis)).cordas, [62, 57, 53, 48, 43, 36]);
+  assert.deepEqual(T.daPagina(pagina(seis + "\n|-----0--0-----|", "")).cordas, [...E6, 35]);
+  assert.equal(T.daPagina(pagina(["G|--2--2--2--|", "D|--2--2--2--|", "A|--0--0--0--|", "E|-----------|"].join("\n"))), null);
+  assert.equal(T.daPagina("Um texto qualquer\ncom duas linhas\ne - um traço"), null);
+  assert.equal(T.daPagina(pagina("")), null);
+});
+
+test("cifra com letra: cada acorde vira um compasso, com o nome e o pedaço da letra", () => {
+  const r = T.daPagina(pagina(`[Intro] Am  F7M  C  G/B
+
+Am            F#m7(b5)
+Palavras de teste aqui
+A noite é um "verso" sem acordes`)), f = abrirCifra(r);
+  assert.deepEqual(f.notas.map((e) => e.nome), ["Am", "F7M", "C", "G/B", "Am", "F#m7(b5)"]);
+  assert.deepEqual(curto(f).slice(0, 1), ["1:0+2:1+3:2+4:2+5:0"]);
+  assert.equal(f.notas[4].letra + " " + f.notas[5].letra, "Palavras de teste aqui");
+  // tablatura e cifra na mesma página: duas faixas, cada uma com o seu tamanho
+  const d = T.daPagina(pagina(`Am  G  F  C\n\n${E6.map(() => "|--1--1--|----|").join("\n")}`));
+  assert.deepEqual(d.faixas, ["Tablatura", "Acordes"]); assert.ok(abrirCifra(d, 0).compassos.length < abrirCifra(d, 1).compassos.length);
+});
+
+test("acordes inteiros da cifra são reconhecidos, e o acorde errado não passa", () => {
+  const nomes = ["Am", "F", "C", "G", "Em", "D", "Bm", "A7", "E", "Dm"], midis = (n, d = 0) => T.formaDoAcorde(n).map((c, i) => (c < 0 ? null : E6[5 - i] + c + d)).filter((x) => x != null);
+  const ev = eventos(nomes.map((n) => midis(n)), 0.8);
+  assert.ok(tocar(ev, (e) => e.midis).certa >= 9);
+  assert.ok(tocar(ev, (e) => e.midis.map((m) => m + 1)).certa <= 1);
+  assert.ok(tocar(ev, (e, k) => midis(nomes[(k + 1) % nomes.length])).certa <= 3);
 });
